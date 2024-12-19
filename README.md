@@ -47,16 +47,16 @@ Due to hardware constraints, we only offer a command that runs locally on a sing
 
 ```
 # R50
-python main.py --config_file /home/ov_dquo/config/OV_COCO/OVDQUO_RN50.py --resume /home/ov_dquo/ckpt/OVDQUO_RN50_COCO.pth --batch_size 4 --output_dir /home/ov_dquo/logs/test_rn50 --eval
+python main.py /home/amumu_paper2/config/OV_COCO/OVDQUO_RN50.py  --output_dir /home/amumu_paper2/logs/test_RN50 --resume /home/ov_dquo_logs/ckpt/OVDQUO_RN50_COCO.pth --eval
 # R50x4
-python main.py --config_file /home/ov_dquo/config/OV_COCO/OVDQUO_RN50x4.py --resume /home/ov_dquo/ckpt/OVDQUO_RN50x4_COCO.pth --batch_size 4 --output_dir /home/ov_dquo/logs/test_rn50x4 --eval
+python main.py /home/amumu_paper2/config/OV_COCO/OVDQUO_RN50x4.py --output_dir /home/amumu_paper2/logs/test_RN50x4 --resume /home/ov_dquo_logs/ckpt/OVDQUO_RN50x4_COCO.pth --eval
 ```
 
 ```
 # vit-b
-python main.py --config_file /home/ov_dquo/config/OV_LVIS/OVDQUO_ViTB16.py --resume /home/ov_dquo/ckpt/OVDQUO_ViTB16_LVIS.pth --batch_size 40 --output_dir /home/ov_dquo/logs/test_vitb16 --eval
+python main.py /home/amumu_paper2/config/OV_LVIS/OVDQUO_ViTB16.py --output_dir /home/amumu_paper2/logs/test_VITB16 --resume /home/ov_dquo_logs/ckpt/OVDQUO_ViT-B16_LVIS.pth --eval
 # vit-l
-python main.py --config_file /home/ov_dquo/config/OV_LVIS/OVDQUO_ViTL14.py --resume /home/ov_dquo/ckpt/OVDQUO_ViTL14_LVIS.pth --batch_size 40 --output_dir /home/ov_dquo/logs/test_vitl14 --eval
+python main.py /home/amumu_paper2/config/OV_LVIS/OVDQUO_ViTL14.py --output_dir /home/amumu_paper2/logs/test_VITL14 --resume /home/ov_dquo_logs/ckpt/OVDQUO_ViT-L14_LVIS.pth --eval
 ```
 
 ## Training OVD
