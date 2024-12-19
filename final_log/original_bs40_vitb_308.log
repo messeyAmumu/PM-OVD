@@ -1,0 +1,403 @@
+nohup: ignoring input
+fatal: detected dubious ownership in repository at '/home/ov_dquo'
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory /home/ov_dquo
+Not using distributed mode
+Loading config file from /home/ov_dquo/config/OV_LVIS/OVDQUO_ViTB16.py
+[10/03 02:32:33.528]: git:
+  sha: N/A, status: clean, branch: N/A
+
+[10/03 02:32:33.528]: Command: main.py
+[10/03 02:32:33.529]: Full config saved to /home/ov_dquo/logs/vitb_ovlvis_eval/1003_test_cp03/config_args_all.json
+[10/03 02:32:33.529]: world size: 1
+[10/03 02:32:33.529]: rank: 0
+[10/03 02:32:33.529]: local_rank: 0
+[10/03 02:32:33.529]: args: Namespace(config_file='/home/ov_dquo/config/OV_LVIS/OVDQUO_ViTB16.py', options={'batch_size': 40}, output_dir='/home/ov_dquo/logs/vitb_ovlvis_eval/1003_test_cp03', device='cuda', seed=42, resume='/home/ov_dquo/logs/vitb_ovlvis_train/train0931/checkpoint0003.pth', start_epoch=0, eval=True, num_workers=4, debug=False, find_unused_params=False, eval_every_epoch=5, eval_start_epoch=1, amp=True, analysis=False, world_size=1, dist_url='env://', rank=0, local_rank=0, distributed=False, param_dict_type='default', lr_backbone_names=['backbone.0'], lr_linear_proj_names=['reference_points', 'sampling_offsets'], lr_linear_proj_mult=0.1, ddetr_lr_param=False, weight_decay=0.0001, clip_max_norm=0.1, use_checkpoint=False, position_embedding='sine', pe_temperatureH=20, pe_temperatureW=20, enc_layers=6, dec_layers=6, unic_layers=0, pre_norm=False, dim_feedforward=2048, hidden_dim=256, dropout=0.0, nheads=8, num_queries=1000, query_dim=4, num_patterns=0, pdetr3_bbox_embed_diff_each_layer=False, pdetr3_refHW=-1, random_refpoints_xy=False, fix_refpoints_hw=-1, dabdetr_yolo_like_anchor_update=False, dabdetr_deformable_encoder=False, dabdetr_deformable_decoder=False, use_deformable_box_attn=False, box_attn_type='roi_align', dec_layer_number=None, enc_n_points=4, dec_n_points=4, decoder_layer_noise=False, dln_xy_noise=0.2, dln_hw_noise=0.2, add_channel_attention=False, add_pos_value=False, two_stage_type='standard', two_stage_pat_embed=0, two_stage_add_query_num=0, two_stage_bbox_embed_share=False, two_stage_class_embed_share=False, two_stage_learn_wh=False, two_stage_default_hw=0.05, two_stage_keep_all_tokens=False, transformer_activation='relu', batch_norm_type='FrozenBatchNorm2d', masks=False, aux_loss=True, dec_pred_bbox_embed_share=False, dec_pred_class_embed_share=True, use_detached_boxes_dec_out=False, set_cost_class=2.0, set_cost_bbox=5.0, set_cost_giou=2.0, cls_loss_coef=2.0, bbox_loss_coef=5.0, giou_loss_coef=2.0, enc_loss_coef=1.0, interm_loss_coef=1.0, no_interm_box_loss=False, focal_alpha=0.25, decoder_sa_type='sa', decoder_module_seq=['sa', 'ca', 'ffn'], use_dn=True, dn_number=100, dn_box_noise_scale=1.0, dn_label_noise_ratio=0.5, embed_init_tgt=True, use_ema=True, ema_decay=0.99996, ema_epoch=0, lr=0.0001, epochs=35, lr_drop=50, batch_size=40, save_checkpoint_interval=1, num_feature_levels=3, modelname='ov_dquo', text_dim=512, lr_backbone=1e-05, backbone='EVA02-CLIP-B-16', pretrained='/home/ov_dquo/pretrained/eva_vitb16_lvis_clipself_patches.pt', text_embed='/home/ov_dquo/pretrained/lvis_with_background_evaclip_vitb_16.pt', all_classes='/home/ov_dquo/pretrained/lvis_v1_all_classes.json', backbone_out_indice=[5, 7, 11], pseudo_box='/home/ov_dquo/ow_labels/OW_LVIS_R3.json', object_embbed='/home/ov_dquo/pretrained/vitb16_object_embbed.pt', resolution=[1024, 1024], in_channel=[768, 768, 768], eval_tau=100, objectness_alpha=1.0, nms_iou_threshold=0.5, target_class_factor=8.0, lvis_path='/home/ov_dquo/data', label_version='', dataset_file='ovlvis', repeat_factor_sampling=True, repeat_threshold=0.001, label_map=True, num_label_sampled=100)
+
+/opt/miniconda/envs/ovdquo/lib/python3.9/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+Please 'pip install apex'
+Freeze text encoder parameters
+Freeze text encoder parameters
+<All keys matched successfully>
+Set train mode for EVA: False
+[10/03 02:33:07.287]: number of params:21198366
+[10/03 02:33:07.290]: params:
+{
+  "transformer.level_embed": 768,
+  "transformer.encoder.layers.0.self_attn.sampling_offsets.weight": 49152,
+  "transformer.encoder.layers.0.self_attn.sampling_offsets.bias": 192,
+  "transformer.encoder.layers.0.self_attn.attention_weights.weight": 24576,
+  "transformer.encoder.layers.0.self_attn.attention_weights.bias": 96,
+  "transformer.encoder.layers.0.self_attn.value_proj.weight": 65536,
+  "transformer.encoder.layers.0.self_attn.value_proj.bias": 256,
+  "transformer.encoder.layers.0.self_attn.output_proj.weight": 65536,
+  "transformer.encoder.layers.0.self_attn.output_proj.bias": 256,
+  "transformer.encoder.layers.0.norm1.weight": 256,
+  "transformer.encoder.layers.0.norm1.bias": 256,
+  "transformer.encoder.layers.0.linear1.weight": 524288,
+  "transformer.encoder.layers.0.linear1.bias": 2048,
+  "transformer.encoder.layers.0.linear2.weight": 524288,
+  "transformer.encoder.layers.0.linear2.bias": 256,
+  "transformer.encoder.layers.0.norm2.weight": 256,
+  "transformer.encoder.layers.0.norm2.bias": 256,
+  "transformer.encoder.layers.1.self_attn.sampling_offsets.weight": 49152,
+  "transformer.encoder.layers.1.self_attn.sampling_offsets.bias": 192,
+  "transformer.encoder.layers.1.self_attn.attention_weights.weight": 24576,
+  "transformer.encoder.layers.1.self_attn.attention_weights.bias": 96,
+  "transformer.encoder.layers.1.self_attn.value_proj.weight": 65536,
+  "transformer.encoder.layers.1.self_attn.value_proj.bias": 256,
+  "transformer.encoder.layers.1.self_attn.output_proj.weight": 65536,
+  "transformer.encoder.layers.1.self_attn.output_proj.bias": 256,
+  "transformer.encoder.layers.1.norm1.weight": 256,
+  "transformer.encoder.layers.1.norm1.bias": 256,
+  "transformer.encoder.layers.1.linear1.weight": 524288,
+  "transformer.encoder.layers.1.linear1.bias": 2048,
+  "transformer.encoder.layers.1.linear2.weight": 524288,
+  "transformer.encoder.layers.1.linear2.bias": 256,
+  "transformer.encoder.layers.1.norm2.weight": 256,
+  "transformer.encoder.layers.1.norm2.bias": 256,
+  "transformer.encoder.layers.2.self_attn.sampling_offsets.weight": 49152,
+  "transformer.encoder.layers.2.self_attn.sampling_offsets.bias": 192,
+  "transformer.encoder.layers.2.self_attn.attention_weights.weight": 24576,
+  "transformer.encoder.layers.2.self_attn.attention_weights.bias": 96,
+  "transformer.encoder.layers.2.self_attn.value_proj.weight": 65536,
+  "transformer.encoder.layers.2.self_attn.value_proj.bias": 256,
+  "transformer.encoder.layers.2.self_attn.output_proj.weight": 65536,
+  "transformer.encoder.layers.2.self_attn.output_proj.bias": 256,
+  "transformer.encoder.layers.2.norm1.weight": 256,
+  "transformer.encoder.layers.2.norm1.bias": 256,
+  "transformer.encoder.layers.2.linear1.weight": 524288,
+  "transformer.encoder.layers.2.linear1.bias": 2048,
+  "transformer.encoder.layers.2.linear2.weight": 524288,
+  "transformer.encoder.layers.2.linear2.bias": 256,
+  "transformer.encoder.layers.2.norm2.weight": 256,
+  "transformer.encoder.layers.2.norm2.bias": 256,
+  "transformer.encoder.layers.3.self_attn.sampling_offsets.weight": 49152,
+  "transformer.encoder.layers.3.self_attn.sampling_offsets.bias": 192,
+  "transformer.encoder.layers.3.self_attn.attention_weights.weight": 24576,
+  "transformer.encoder.layers.3.self_attn.attention_weights.bias": 96,
+  "transformer.encoder.layers.3.self_attn.value_proj.weight": 65536,
+  "transformer.encoder.layers.3.self_attn.value_proj.bias": 256,
+  "transformer.encoder.layers.3.self_attn.output_proj.weight": 65536,
+  "transformer.encoder.layers.3.self_attn.output_proj.bias": 256,
+  "transformer.encoder.layers.3.norm1.weight": 256,
+  "transformer.encoder.layers.3.norm1.bias": 256,
+  "transformer.encoder.layers.3.linear1.weight": 524288,
+  "transformer.encoder.layers.3.linear1.bias": 2048,
+  "transformer.encoder.layers.3.linear2.weight": 524288,
+  "transformer.encoder.layers.3.linear2.bias": 256,
+  "transformer.encoder.layers.3.norm2.weight": 256,
+  "transformer.encoder.layers.3.norm2.bias": 256,
+  "transformer.encoder.layers.4.self_attn.sampling_offsets.weight": 49152,
+  "transformer.encoder.layers.4.self_attn.sampling_offsets.bias": 192,
+  "transformer.encoder.layers.4.self_attn.attention_weights.weight": 24576,
+  "transformer.encoder.layers.4.self_attn.attention_weights.bias": 96,
+  "transformer.encoder.layers.4.self_attn.value_proj.weight": 65536,
+  "transformer.encoder.layers.4.self_attn.value_proj.bias": 256,
+  "transformer.encoder.layers.4.self_attn.output_proj.weight": 65536,
+  "transformer.encoder.layers.4.self_attn.output_proj.bias": 256,
+  "transformer.encoder.layers.4.norm1.weight": 256,
+  "transformer.encoder.layers.4.norm1.bias": 256,
+  "transformer.encoder.layers.4.linear1.weight": 524288,
+  "transformer.encoder.layers.4.linear1.bias": 2048,
+  "transformer.encoder.layers.4.linear2.weight": 524288,
+  "transformer.encoder.layers.4.linear2.bias": 256,
+  "transformer.encoder.layers.4.norm2.weight": 256,
+  "transformer.encoder.layers.4.norm2.bias": 256,
+  "transformer.encoder.layers.5.self_attn.sampling_offsets.weight": 49152,
+  "transformer.encoder.layers.5.self_attn.sampling_offsets.bias": 192,
+  "transformer.encoder.layers.5.self_attn.attention_weights.weight": 24576,
+  "transformer.encoder.layers.5.self_attn.attention_weights.bias": 96,
+  "transformer.encoder.layers.5.self_attn.value_proj.weight": 65536,
+  "transformer.encoder.layers.5.self_attn.value_proj.bias": 256,
+  "transformer.encoder.layers.5.self_attn.output_proj.weight": 65536,
+  "transformer.encoder.layers.5.self_attn.output_proj.bias": 256,
+  "transformer.encoder.layers.5.norm1.weight": 256,
+  "transformer.encoder.layers.5.norm1.bias": 256,
+  "transformer.encoder.layers.5.linear1.weight": 524288,
+  "transformer.encoder.layers.5.linear1.bias": 2048,
+  "transformer.encoder.layers.5.linear2.weight": 524288,
+  "transformer.encoder.layers.5.linear2.bias": 256,
+  "transformer.encoder.layers.5.norm2.weight": 256,
+  "transformer.encoder.layers.5.norm2.bias": 256,
+  "transformer.decoder.layers.0.cross_attn.sampling_offsets.weight": 49152,
+  "transformer.decoder.layers.0.cross_attn.sampling_offsets.bias": 192,
+  "transformer.decoder.layers.0.cross_attn.attention_weights.weight": 24576,
+  "transformer.decoder.layers.0.cross_attn.attention_weights.bias": 96,
+  "transformer.decoder.layers.0.cross_attn.value_proj.weight": 65536,
+  "transformer.decoder.layers.0.cross_attn.value_proj.bias": 256,
+  "transformer.decoder.layers.0.cross_attn.output_proj.weight": 65536,
+  "transformer.decoder.layers.0.cross_attn.output_proj.bias": 256,
+  "transformer.decoder.layers.0.norm1.weight": 256,
+  "transformer.decoder.layers.0.norm1.bias": 256,
+  "transformer.decoder.layers.0.self_attn.in_proj_weight": 196608,
+  "transformer.decoder.layers.0.self_attn.in_proj_bias": 768,
+  "transformer.decoder.layers.0.self_attn.out_proj.weight": 65536,
+  "transformer.decoder.layers.0.self_attn.out_proj.bias": 256,
+  "transformer.decoder.layers.0.norm2.weight": 256,
+  "transformer.decoder.layers.0.norm2.bias": 256,
+  "transformer.decoder.layers.0.linear1.weight": 524288,
+  "transformer.decoder.layers.0.linear1.bias": 2048,
+  "transformer.decoder.layers.0.linear2.weight": 524288,
+  "transformer.decoder.layers.0.linear2.bias": 256,
+  "transformer.decoder.layers.0.norm3.weight": 256,
+  "transformer.decoder.layers.0.norm3.bias": 256,
+  "transformer.decoder.layers.1.cross_attn.sampling_offsets.weight": 49152,
+  "transformer.decoder.layers.1.cross_attn.sampling_offsets.bias": 192,
+  "transformer.decoder.layers.1.cross_attn.attention_weights.weight": 24576,
+  "transformer.decoder.layers.1.cross_attn.attention_weights.bias": 96,
+  "transformer.decoder.layers.1.cross_attn.value_proj.weight": 65536,
+  "transformer.decoder.layers.1.cross_attn.value_proj.bias": 256,
+  "transformer.decoder.layers.1.cross_attn.output_proj.weight": 65536,
+  "transformer.decoder.layers.1.cross_attn.output_proj.bias": 256,
+  "transformer.decoder.layers.1.norm1.weight": 256,
+  "transformer.decoder.layers.1.norm1.bias": 256,
+  "transformer.decoder.layers.1.self_attn.in_proj_weight": 196608,
+  "transformer.decoder.layers.1.self_attn.in_proj_bias": 768,
+  "transformer.decoder.layers.1.self_attn.out_proj.weight": 65536,
+  "transformer.decoder.layers.1.self_attn.out_proj.bias": 256,
+  "transformer.decoder.layers.1.norm2.weight": 256,
+  "transformer.decoder.layers.1.norm2.bias": 256,
+  "transformer.decoder.layers.1.linear1.weight": 524288,
+  "transformer.decoder.layers.1.linear1.bias": 2048,
+  "transformer.decoder.layers.1.linear2.weight": 524288,
+  "transformer.decoder.layers.1.linear2.bias": 256,
+  "transformer.decoder.layers.1.norm3.weight": 256,
+  "transformer.decoder.layers.1.norm3.bias": 256,
+  "transformer.decoder.layers.2.cross_attn.sampling_offsets.weight": 49152,
+  "transformer.decoder.layers.2.cross_attn.sampling_offsets.bias": 192,
+  "transformer.decoder.layers.2.cross_attn.attention_weights.weight": 24576,
+  "transformer.decoder.layers.2.cross_attn.attention_weights.bias": 96,
+  "transformer.decoder.layers.2.cross_attn.value_proj.weight": 65536,
+  "transformer.decoder.layers.2.cross_attn.value_proj.bias": 256,
+  "transformer.decoder.layers.2.cross_attn.output_proj.weight": 65536,
+  "transformer.decoder.layers.2.cross_attn.output_proj.bias": 256,
+  "transformer.decoder.layers.2.norm1.weight": 256,
+  "transformer.decoder.layers.2.norm1.bias": 256,
+  "transformer.decoder.layers.2.self_attn.in_proj_weight": 196608,
+  "transformer.decoder.layers.2.self_attn.in_proj_bias": 768,
+  "transformer.decoder.layers.2.self_attn.out_proj.weight": 65536,
+  "transformer.decoder.layers.2.self_attn.out_proj.bias": 256,
+  "transformer.decoder.layers.2.norm2.weight": 256,
+  "transformer.decoder.layers.2.norm2.bias": 256,
+  "transformer.decoder.layers.2.linear1.weight": 524288,
+  "transformer.decoder.layers.2.linear1.bias": 2048,
+  "transformer.decoder.layers.2.linear2.weight": 524288,
+  "transformer.decoder.layers.2.linear2.bias": 256,
+  "transformer.decoder.layers.2.norm3.weight": 256,
+  "transformer.decoder.layers.2.norm3.bias": 256,
+  "transformer.decoder.layers.3.cross_attn.sampling_offsets.weight": 49152,
+  "transformer.decoder.layers.3.cross_attn.sampling_offsets.bias": 192,
+  "transformer.decoder.layers.3.cross_attn.attention_weights.weight": 24576,
+  "transformer.decoder.layers.3.cross_attn.attention_weights.bias": 96,
+  "transformer.decoder.layers.3.cross_attn.value_proj.weight": 65536,
+  "transformer.decoder.layers.3.cross_attn.value_proj.bias": 256,
+  "transformer.decoder.layers.3.cross_attn.output_proj.weight": 65536,
+  "transformer.decoder.layers.3.cross_attn.output_proj.bias": 256,
+  "transformer.decoder.layers.3.norm1.weight": 256,
+  "transformer.decoder.layers.3.norm1.bias": 256,
+  "transformer.decoder.layers.3.self_attn.in_proj_weight": 196608,
+  "transformer.decoder.layers.3.self_attn.in_proj_bias": 768,
+  "transformer.decoder.layers.3.self_attn.out_proj.weight": 65536,
+  "transformer.decoder.layers.3.self_attn.out_proj.bias": 256,
+  "transformer.decoder.layers.3.norm2.weight": 256,
+  "transformer.decoder.layers.3.norm2.bias": 256,
+  "transformer.decoder.layers.3.linear1.weight": 524288,
+  "transformer.decoder.layers.3.linear1.bias": 2048,
+  "transformer.decoder.layers.3.linear2.weight": 524288,
+  "transformer.decoder.layers.3.linear2.bias": 256,
+  "transformer.decoder.layers.3.norm3.weight": 256,
+  "transformer.decoder.layers.3.norm3.bias": 256,
+  "transformer.decoder.layers.4.cross_attn.sampling_offsets.weight": 49152,
+  "transformer.decoder.layers.4.cross_attn.sampling_offsets.bias": 192,
+  "transformer.decoder.layers.4.cross_attn.attention_weights.weight": 24576,
+  "transformer.decoder.layers.4.cross_attn.attention_weights.bias": 96,
+  "transformer.decoder.layers.4.cross_attn.value_proj.weight": 65536,
+  "transformer.decoder.layers.4.cross_attn.value_proj.bias": 256,
+  "transformer.decoder.layers.4.cross_attn.output_proj.weight": 65536,
+  "transformer.decoder.layers.4.cross_attn.output_proj.bias": 256,
+  "transformer.decoder.layers.4.norm1.weight": 256,
+  "transformer.decoder.layers.4.norm1.bias": 256,
+  "transformer.decoder.layers.4.self_attn.in_proj_weight": 196608,
+  "transformer.decoder.layers.4.self_attn.in_proj_bias": 768,
+  "transformer.decoder.layers.4.self_attn.out_proj.weight": 65536,
+  "transformer.decoder.layers.4.self_attn.out_proj.bias": 256,
+  "transformer.decoder.layers.4.norm2.weight": 256,
+  "transformer.decoder.layers.4.norm2.bias": 256,
+  "transformer.decoder.layers.4.linear1.weight": 524288,
+  "transformer.decoder.layers.4.linear1.bias": 2048,
+  "transformer.decoder.layers.4.linear2.weight": 524288,
+  "transformer.decoder.layers.4.linear2.bias": 256,
+  "transformer.decoder.layers.4.norm3.weight": 256,
+  "transformer.decoder.layers.4.norm3.bias": 256,
+  "transformer.decoder.layers.5.cross_attn.sampling_offsets.weight": 49152,
+  "transformer.decoder.layers.5.cross_attn.sampling_offsets.bias": 192,
+  "transformer.decoder.layers.5.cross_attn.attention_weights.weight": 24576,
+  "transformer.decoder.layers.5.cross_attn.attention_weights.bias": 96,
+  "transformer.decoder.layers.5.cross_attn.value_proj.weight": 65536,
+  "transformer.decoder.layers.5.cross_attn.value_proj.bias": 256,
+  "transformer.decoder.layers.5.cross_attn.output_proj.weight": 65536,
+  "transformer.decoder.layers.5.cross_attn.output_proj.bias": 256,
+  "transformer.decoder.layers.5.norm1.weight": 256,
+  "transformer.decoder.layers.5.norm1.bias": 256,
+  "transformer.decoder.layers.5.self_attn.in_proj_weight": 196608,
+  "transformer.decoder.layers.5.self_attn.in_proj_bias": 768,
+  "transformer.decoder.layers.5.self_attn.out_proj.weight": 65536,
+  "transformer.decoder.layers.5.self_attn.out_proj.bias": 256,
+  "transformer.decoder.layers.5.norm2.weight": 256,
+  "transformer.decoder.layers.5.norm2.bias": 256,
+  "transformer.decoder.layers.5.linear1.weight": 524288,
+  "transformer.decoder.layers.5.linear1.bias": 2048,
+  "transformer.decoder.layers.5.linear2.weight": 524288,
+  "transformer.decoder.layers.5.linear2.bias": 256,
+  "transformer.decoder.layers.5.norm3.weight": 256,
+  "transformer.decoder.layers.5.norm3.bias": 256,
+  "transformer.decoder.norm.weight": 256,
+  "transformer.decoder.norm.bias": 256,
+  "transformer.decoder.ref_point_head.layers.0.weight": 131072,
+  "transformer.decoder.ref_point_head.layers.0.bias": 256,
+  "transformer.decoder.ref_point_head.layers.1.weight": 65536,
+  "transformer.decoder.ref_point_head.layers.1.bias": 256,
+  "transformer.decoder.bbox_embed.0.layers.0.weight": 65536,
+  "transformer.decoder.bbox_embed.0.layers.0.bias": 256,
+  "transformer.decoder.bbox_embed.0.layers.1.weight": 65536,
+  "transformer.decoder.bbox_embed.0.layers.1.bias": 256,
+  "transformer.decoder.bbox_embed.0.layers.2.weight": 1024,
+  "transformer.decoder.bbox_embed.0.layers.2.bias": 4,
+  "transformer.decoder.bbox_embed.1.layers.0.weight": 65536,
+  "transformer.decoder.bbox_embed.1.layers.0.bias": 256,
+  "transformer.decoder.bbox_embed.1.layers.1.weight": 65536,
+  "transformer.decoder.bbox_embed.1.layers.1.bias": 256,
+  "transformer.decoder.bbox_embed.1.layers.2.weight": 1024,
+  "transformer.decoder.bbox_embed.1.layers.2.bias": 4,
+  "transformer.decoder.bbox_embed.2.layers.0.weight": 65536,
+  "transformer.decoder.bbox_embed.2.layers.0.bias": 256,
+  "transformer.decoder.bbox_embed.2.layers.1.weight": 65536,
+  "transformer.decoder.bbox_embed.2.layers.1.bias": 256,
+  "transformer.decoder.bbox_embed.2.layers.2.weight": 1024,
+  "transformer.decoder.bbox_embed.2.layers.2.bias": 4,
+  "transformer.decoder.bbox_embed.3.layers.0.weight": 65536,
+  "transformer.decoder.bbox_embed.3.layers.0.bias": 256,
+  "transformer.decoder.bbox_embed.3.layers.1.weight": 65536,
+  "transformer.decoder.bbox_embed.3.layers.1.bias": 256,
+  "transformer.decoder.bbox_embed.3.layers.2.weight": 1024,
+  "transformer.decoder.bbox_embed.3.layers.2.bias": 4,
+  "transformer.decoder.bbox_embed.4.layers.0.weight": 65536,
+  "transformer.decoder.bbox_embed.4.layers.0.bias": 256,
+  "transformer.decoder.bbox_embed.4.layers.1.weight": 65536,
+  "transformer.decoder.bbox_embed.4.layers.1.bias": 256,
+  "transformer.decoder.bbox_embed.4.layers.2.weight": 1024,
+  "transformer.decoder.bbox_embed.4.layers.2.bias": 4,
+  "transformer.decoder.bbox_embed.5.layers.0.weight": 65536,
+  "transformer.decoder.bbox_embed.5.layers.0.bias": 256,
+  "transformer.decoder.bbox_embed.5.layers.1.weight": 65536,
+  "transformer.decoder.bbox_embed.5.layers.1.bias": 256,
+  "transformer.decoder.bbox_embed.5.layers.2.weight": 1024,
+  "transformer.decoder.bbox_embed.5.layers.2.bias": 4,
+  "transformer.decoder.class_embed.0.weight": 256,
+  "transformer.decoder.class_embed.0.bias": 1,
+  "transformer.tgt_embed.weight": 256000,
+  "transformer.enc_output.weight": 65536,
+  "transformer.enc_output.bias": 256,
+  "transformer.enc_output_norm.weight": 256,
+  "transformer.enc_output_norm.bias": 256,
+  "transformer.text_proj.layers.0.weight": 65536,
+  "transformer.text_proj.layers.0.bias": 128,
+  "transformer.text_proj.layers.1.weight": 32768,
+  "transformer.text_proj.layers.1.bias": 256,
+  "transformer.enc_out_bbox_embed.layers.0.weight": 65536,
+  "transformer.enc_out_bbox_embed.layers.0.bias": 256,
+  "transformer.enc_out_bbox_embed.layers.1.weight": 65536,
+  "transformer.enc_out_bbox_embed.layers.1.bias": 256,
+  "transformer.enc_out_bbox_embed.layers.2.weight": 1024,
+  "transformer.enc_out_bbox_embed.layers.2.bias": 4,
+  "transformer.enc_out_class_embed.weight": 256,
+  "transformer.enc_out_class_embed.bias": 1,
+  "label_enc.weight": 25856,
+  "input_proj.0.0.weight": 196608,
+  "input_proj.0.0.bias": 256,
+  "input_proj.0.1.weight": 256,
+  "input_proj.0.1.bias": 256,
+  "input_proj.1.0.weight": 196608,
+  "input_proj.1.0.bias": 256,
+  "input_proj.1.1.weight": 256,
+  "input_proj.1.1.bias": 256,
+  "input_proj.2.0.weight": 196608,
+  "input_proj.2.0.bias": 256,
+  "input_proj.2.1.weight": 256,
+  "input_proj.2.1.bias": 256,
+  "backbone.0.interpolate1.0.weight": 2359296,
+  "backbone.0.interpolate1.0.bias": 768
+}
+Set train mode for EVA: False
+Add a new rope freq of shape: torch.Size([4096, 64])
+/opt/miniconda/envs/ovdquo/lib/python3.9/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3483.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Test:  [  0/496]  eta: 3:13:57  loss: 34.9050 (34.9050)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 10.3071 (10.3071)  loss_bbox: 0.2307 (0.2307)  loss_giou: 0.4496 (0.4496)  loss_ce_0: 2.1749 (2.1749)  loss_bbox_0: 0.3041 (0.3041)  loss_giou_0: 0.4977 (0.4977)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.6586 (2.6586)  loss_bbox_1: 0.2871 (0.2871)  loss_giou_1: 0.4946 (0.4946)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.7356 (2.7356)  loss_bbox_2: 0.2671 (0.2671)  loss_giou_2: 0.4826 (0.4826)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.6367 (2.6367)  loss_bbox_3: 0.3021 (0.3021)  loss_giou_3: 0.5289 (0.5289)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.5445 (2.5445)  loss_bbox_4: 0.2701 (0.2701)  loss_giou_4: 0.4745 (0.4745)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 5.4724 (5.4724)  loss_bbox_interm: 0.4044 (0.4044)  loss_giou_interm: 1.3818 (1.3818)  class_error: 0.0000 (0.0000)  time: 23.4626  data: 2.3468  max mem: 23740
+Test:  [ 10/496]  eta: 2:27:54  loss: 32.9669 (32.4743)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.3231 (9.1111)  loss_bbox: 0.2431 (0.2440)  loss_giou: 0.5356 (0.5655)  loss_ce_0: 2.0634 (1.9924)  loss_bbox_0: 0.3451 (0.3560)  loss_giou_0: 0.6379 (0.6687)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.3776 (2.3285)  loss_bbox_1: 0.2871 (0.3012)  loss_giou_1: 0.5693 (0.6149)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.4024 (2.3575)  loss_bbox_2: 0.2757 (0.2869)  loss_giou_2: 0.5502 (0.5967)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.3633 (2.2898)  loss_bbox_3: 0.2898 (0.2988)  loss_giou_3: 0.6545 (0.6338)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.2986 (2.2037)  loss_bbox_4: 0.2956 (0.2847)  loss_giou_4: 0.6209 (0.6202)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.8117 (4.7406)  loss_bbox_interm: 0.4132 (0.4478)  loss_giou_interm: 1.3974 (1.5314)  class_error: 0.0000 (0.0000)  time: 18.2611  data: 0.3800  max mem: 23931
+Test:  [ 20/496]  eta: 2:26:22  loss: 32.9669 (32.5971)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.3958 (9.3971)  loss_bbox: 0.2330 (0.2391)  loss_giou: 0.4987 (0.5318)  loss_ce_0: 2.0212 (2.0160)  loss_bbox_0: 0.3348 (0.3441)  loss_giou_0: 0.6210 (0.6361)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.3577 (2.3580)  loss_bbox_1: 0.2891 (0.2975)  loss_giou_1: 0.5767 (0.5903)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.3450 (2.3843)  loss_bbox_2: 0.2684 (0.2856)  loss_giou_2: 0.5502 (0.5737)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.3038 (2.3327)  loss_bbox_3: 0.2887 (0.3010)  loss_giou_3: 0.5600 (0.5978)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.2177 (2.2532)  loss_bbox_4: 0.2546 (0.2780)  loss_giou_4: 0.5611 (0.5817)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.8117 (4.7018)  loss_bbox_interm: 0.4132 (0.4355)  loss_giou_interm: 1.3362 (1.4619)  class_error: 0.0000 (0.0000)  time: 18.1992  data: 0.2058  max mem: 23931
+Test:  [ 30/496]  eta: 2:24:01  loss: 32.7133 (32.2984)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.3958 (9.3483)  loss_bbox: 0.2330 (0.2424)  loss_giou: 0.5163 (0.5315)  loss_ce_0: 2.0212 (1.9991)  loss_bbox_0: 0.3361 (0.3405)  loss_giou_0: 0.5829 (0.6287)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.2633 (2.3264)  loss_bbox_1: 0.3001 (0.2996)  loss_giou_1: 0.5828 (0.5892)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.3335 (2.3606)  loss_bbox_2: 0.2807 (0.2921)  loss_giou_2: 0.5821 (0.5801)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.2772 (2.3143)  loss_bbox_3: 0.2824 (0.2974)  loss_giou_3: 0.5880 (0.5986)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.1732 (2.2371)  loss_bbox_4: 0.2788 (0.2816)  loss_giou_4: 0.5639 (0.5845)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.5000 (4.5944)  loss_bbox_interm: 0.3991 (0.4265)  loss_giou_interm: 1.2245 (1.4256)  class_error: 0.0000 (0.0000)  time: 18.7006  data: 0.1964  max mem: 23931
+Test:  [ 40/496]  eta: 2:21:14  loss: 30.9851 (31.7380)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.0469 (9.2418)  loss_bbox: 0.2305 (0.2420)  loss_giou: 0.5384 (0.5418)  loss_ce_0: 1.8166 (1.9363)  loss_bbox_0: 0.3175 (0.3335)  loss_giou_0: 0.6404 (0.6376)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.1560 (2.2447)  loss_bbox_1: 0.2983 (0.2959)  loss_giou_1: 0.5965 (0.6006)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.1866 (2.2766)  loss_bbox_2: 0.2798 (0.2848)  loss_giou_2: 0.5906 (0.5850)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.1824 (2.2398)  loss_bbox_3: 0.2753 (0.2927)  loss_giou_3: 0.6003 (0.6062)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.0952 (2.1729)  loss_bbox_4: 0.2693 (0.2784)  loss_giou_4: 0.5833 (0.5940)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.1686 (4.4983)  loss_bbox_interm: 0.3847 (0.4150)  loss_giou_interm: 1.2245 (1.4199)  class_error: 0.0000 (0.0000)  time: 18.7238  data: 0.1915  max mem: 23931
+Test:  [ 50/496]  eta: 2:18:49  loss: 30.9851 (32.0335)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.2449 (9.2806)  loss_bbox: 0.1953 (0.2348)  loss_giou: 0.5188 (0.5362)  loss_ce_0: 1.8166 (1.9641)  loss_bbox_0: 0.2929 (0.3287)  loss_giou_0: 0.6387 (0.6377)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.1560 (2.2851)  loss_bbox_1: 0.2698 (0.2887)  loss_giou_1: 0.5882 (0.5987)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.1866 (2.3121)  loss_bbox_2: 0.2477 (0.2791)  loss_giou_2: 0.5750 (0.5862)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.1824 (2.2788)  loss_bbox_3: 0.2446 (0.2836)  loss_giou_3: 0.5817 (0.6015)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.1447 (2.2052)  loss_bbox_4: 0.2416 (0.2709)  loss_giou_4: 0.5766 (0.5884)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.4464 (4.6131)  loss_bbox_interm: 0.4053 (0.4202)  loss_giou_interm: 1.2924 (1.4397)  class_error: 0.0000 (0.0000)  time: 18.8773  data: 0.1948  max mem: 23931
+Test:  [ 60/496]  eta: 2:16:02  loss: 31.5535 (31.7072)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.5816 (9.2603)  loss_bbox: 0.1902 (0.2314)  loss_giou: 0.4753 (0.5384)  loss_ce_0: 1.9100 (1.9410)  loss_bbox_0: 0.2821 (0.3211)  loss_giou_0: 0.6241 (0.6362)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.2387 (2.2507)  loss_bbox_1: 0.2545 (0.2852)  loss_giou_1: 0.5666 (0.6020)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.2373 (2.2757)  loss_bbox_2: 0.2433 (0.2763)  loss_giou_2: 0.5750 (0.5895)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.2342 (2.2482)  loss_bbox_3: 0.2431 (0.2782)  loss_giou_3: 0.5674 (0.6026)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.2398 (2.1796)  loss_bbox_4: 0.2340 (0.2665)  loss_giou_4: 0.5199 (0.5891)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.5816 (4.5222)  loss_bbox_interm: 0.4205 (0.4094)  loss_giou_interm: 1.2194 (1.4035)  class_error: 0.0000 (0.0000)  time: 19.0071  data: 0.1974  max mem: 23931
+Test:  [ 70/496]  eta: 2:13:20  loss: 31.4035 (31.7119)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 8.8186 (9.2402)  loss_bbox: 0.2346 (0.2330)  loss_giou: 0.5564 (0.5409)  loss_ce_0: 1.8970 (1.9390)  loss_bbox_0: 0.3150 (0.3245)  loss_giou_0: 0.6376 (0.6399)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.2155 (2.2457)  loss_bbox_1: 0.2811 (0.2887)  loss_giou_1: 0.6290 (0.6056)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.2001 (2.2731)  loss_bbox_2: 0.2732 (0.2781)  loss_giou_2: 0.5831 (0.5924)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.2046 (2.2467)  loss_bbox_3: 0.2786 (0.2802)  loss_giou_3: 0.6011 (0.6054)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.1423 (2.1797)  loss_bbox_4: 0.2671 (0.2685)  loss_giou_4: 0.6197 (0.5916)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.3570 (4.5185)  loss_bbox_interm: 0.3958 (0.4104)  loss_giou_interm: 1.2598 (1.4098)  class_error: 0.0000 (0.0000)  time: 19.0509  data: 0.1969  max mem: 23931
+Test:  [ 80/496]  eta: 2:10:07  loss: 30.5506 (31.5040)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.1690 (9.2388)  loss_bbox: 0.2348 (0.2316)  loss_giou: 0.5539 (0.5387)  loss_ce_0: 1.8711 (1.9297)  loss_bbox_0: 0.3298 (0.3238)  loss_giou_0: 0.6702 (0.6402)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.1453 (2.2280)  loss_bbox_1: 0.3029 (0.2886)  loss_giou_1: 0.6230 (0.6059)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.1636 (2.2493)  loss_bbox_2: 0.2794 (0.2771)  loss_giou_2: 0.5889 (0.5915)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.1275 (2.2236)  loss_bbox_3: 0.2786 (0.2775)  loss_giou_3: 0.6199 (0.6035)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.0809 (2.1594)  loss_bbox_4: 0.2738 (0.2673)  loss_giou_4: 0.5903 (0.5899)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.1611 (4.4466)  loss_bbox_interm: 0.3714 (0.4042)  loss_giou_interm: 1.3079 (1.3889)  class_error: 0.0000 (0.0000)  time: 18.9108  data: 0.1965  max mem: 23931
+Test:  [ 90/496]  eta: 2:07:03  loss: 30.4052 (31.5022)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.2099 (9.2129)  loss_bbox: 0.2149 (0.2304)  loss_giou: 0.5409 (0.5399)  loss_ce_0: 1.8487 (1.9231)  loss_bbox_0: 0.3100 (0.3241)  loss_giou_0: 0.6385 (0.6425)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.1106 (2.2252)  loss_bbox_1: 0.2912 (0.2889)  loss_giou_1: 0.6233 (0.6103)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.0874 (2.2484)  loss_bbox_2: 0.2655 (0.2760)  loss_giou_2: 0.5971 (0.5942)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.0778 (2.2222)  loss_bbox_3: 0.2581 (0.2766)  loss_giou_3: 0.6199 (0.6049)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.0252 (2.1575)  loss_bbox_4: 0.2518 (0.2663)  loss_giou_4: 0.5903 (0.5920)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 3.9457 (4.4555)  loss_bbox_interm: 0.3544 (0.4054)  loss_giou_interm: 1.2502 (1.4058)  class_error: 0.0000 (0.0000)  time: 18.7594  data: 0.1947  max mem: 23931
+Test:  [100/496]  eta: 2:03:45  loss: 31.1715 (31.5347)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.1295 (9.1960)  loss_bbox: 0.2219 (0.2308)  loss_giou: 0.5409 (0.5419)  loss_ce_0: 1.9002 (1.9202)  loss_bbox_0: 0.3100 (0.3252)  loss_giou_0: 0.6385 (0.6426)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.1353 (2.2248)  loss_bbox_1: 0.2845 (0.2897)  loss_giou_1: 0.6274 (0.6110)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.1268 (2.2496)  loss_bbox_2: 0.2655 (0.2764)  loss_giou_2: 0.5810 (0.5952)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.1068 (2.2234)  loss_bbox_3: 0.2724 (0.2760)  loss_giou_3: 0.5983 (0.6052)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.0623 (2.1583)  loss_bbox_4: 0.2546 (0.2665)  loss_giou_4: 0.5943 (0.5935)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.5552 (4.4875)  loss_bbox_interm: 0.4293 (0.4088)  loss_giou_interm: 1.3427 (1.4121)  class_error: 0.0000 (0.0000)  time: 18.6844  data: 0.1955  max mem: 23931
+Test:  [110/496]  eta: 2:00:35  loss: 30.7860 (31.5306)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.4933 (9.2207)  loss_bbox: 0.2093 (0.2275)  loss_giou: 0.4934 (0.5388)  loss_ce_0: 1.8718 (1.9208)  loss_bbox_0: 0.3090 (0.3220)  loss_giou_0: 0.6291 (0.6417)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.1203 (2.2255)  loss_bbox_1: 0.2637 (0.2858)  loss_giou_1: 0.6108 (0.6097)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.1193 (2.2503)  loss_bbox_2: 0.2454 (0.2722)  loss_giou_2: 0.5439 (0.5917)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.1139 (2.2245)  loss_bbox_3: 0.2422 (0.2722)  loss_giou_3: 0.5618 (0.6021)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.0623 (2.1600)  loss_bbox_4: 0.2383 (0.2625)  loss_giou_4: 0.5501 (0.5902)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.3723 (4.4921)  loss_bbox_interm: 0.4195 (0.4073)  loss_giou_interm: 1.4226 (1.4133)  class_error: 0.0000 (0.0000)  time: 18.6026  data: 0.1998  max mem: 23931
+Test:  [120/496]  eta: 1:57:24  loss: 30.7057 (31.5058)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.4933 (9.2360)  loss_bbox: 0.2044 (0.2266)  loss_giou: 0.4934 (0.5362)  loss_ce_0: 1.8273 (1.9175)  loss_bbox_0: 0.2873 (0.3208)  loss_giou_0: 0.6291 (0.6401)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.1461 (2.2202)  loss_bbox_1: 0.2546 (0.2846)  loss_giou_1: 0.5806 (0.6071)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.1444 (2.2439)  loss_bbox_2: 0.2280 (0.2719)  loss_giou_2: 0.5425 (0.5906)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.0833 (2.2163)  loss_bbox_3: 0.2421 (0.2723)  loss_giou_3: 0.5762 (0.6014)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.0224 (2.1526)  loss_bbox_4: 0.2264 (0.2617)  loss_giou_4: 0.5460 (0.5879)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.2214 (4.4947)  loss_bbox_interm: 0.3947 (0.4064)  loss_giou_interm: 1.4226 (1.4170)  class_error: 0.0000 (0.0000)  time: 18.6538  data: 0.1979  max mem: 23931
+Test:  [130/496]  eta: 1:54:20  loss: 31.0553 (31.4422)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.3403 (9.2510)  loss_bbox: 0.2053 (0.2251)  loss_giou: 0.5012 (0.5336)  loss_ce_0: 1.8816 (1.9163)  loss_bbox_0: 0.3077 (0.3189)  loss_giou_0: 0.6144 (0.6388)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.1461 (2.2175)  loss_bbox_1: 0.2623 (0.2835)  loss_giou_1: 0.5806 (0.6067)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.1444 (2.2406)  loss_bbox_2: 0.2517 (0.2706)  loss_giou_2: 0.5624 (0.5891)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.0833 (2.2122)  loss_bbox_3: 0.2458 (0.2704)  loss_giou_3: 0.5659 (0.5993)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.0224 (2.1486)  loss_bbox_4: 0.2366 (0.2605)  loss_giou_4: 0.5413 (0.5854)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.4373 (4.4650)  loss_bbox_interm: 0.3947 (0.4041)  loss_giou_interm: 1.3328 (1.4049)  class_error: 0.0000 (0.0000)  time: 18.7372  data: 0.1973  max mem: 23931
+Test:  [140/496]  eta: 1:51:18  loss: 29.4886 (31.3572)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.2239 (9.2356)  loss_bbox: 0.2099 (0.2245)  loss_giou: 0.5316 (0.5354)  loss_ce_0: 1.7922 (1.9064)  loss_bbox_0: 0.2923 (0.3172)  loss_giou_0: 0.6488 (0.6408)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.0384 (2.2067)  loss_bbox_1: 0.2544 (0.2817)  loss_giou_1: 0.6204 (0.6082)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.0136 (2.2298)  loss_bbox_2: 0.2486 (0.2692)  loss_giou_2: 0.5797 (0.5911)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 1.9847 (2.2039)  loss_bbox_3: 0.2458 (0.2691)  loss_giou_3: 0.5818 (0.6009)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 1.9376 (2.1412)  loss_bbox_4: 0.2407 (0.2597)  loss_giou_4: 0.5555 (0.5877)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.2876 (4.4411)  loss_bbox_interm: 0.3902 (0.4027)  loss_giou_interm: 1.3169 (1.4045)  class_error: 0.0000 (0.0000)  time: 18.9144  data: 0.2010  max mem: 23931
+Test:  [150/496]  eta: 1:48:10  loss: 31.0366 (31.4572)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.0614 (9.2322)  loss_bbox: 0.2195 (0.2241)  loss_giou: 0.5528 (0.5360)  loss_ce_0: 1.8827 (1.9150)  loss_bbox_0: 0.2767 (0.3169)  loss_giou_0: 0.6528 (0.6419)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.1252 (2.2193)  loss_bbox_1: 0.2544 (0.2822)  loss_giou_1: 0.6204 (0.6096)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.2033 (2.2443)  loss_bbox_2: 0.2502 (0.2688)  loss_giou_2: 0.6142 (0.5917)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.1310 (2.2163)  loss_bbox_3: 0.2536 (0.2690)  loss_giou_3: 0.5984 (0.6010)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.0867 (2.1520)  loss_bbox_4: 0.2567 (0.2596)  loss_giou_4: 0.6077 (0.5886)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.4211 (4.4687)  loss_bbox_interm: 0.3901 (0.4045)  loss_giou_interm: 1.4013 (1.4156)  class_error: 0.0000 (0.0000)  time: 18.8551  data: 0.1981  max mem: 23931
+Test:  [160/496]  eta: 1:45:11  loss: 32.8201 (31.5651)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.0670 (9.2341)  loss_bbox: 0.2277 (0.2243)  loss_giou: 0.5052 (0.5349)  loss_ce_0: 2.0398 (1.9203)  loss_bbox_0: 0.3323 (0.3188)  loss_giou_0: 0.6490 (0.6436)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.3281 (2.2284)  loss_bbox_1: 0.3104 (0.2838)  loss_giou_1: 0.5892 (0.6101)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.3910 (2.2529)  loss_bbox_2: 0.2788 (0.2702)  loss_giou_2: 0.5640 (0.5909)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.3516 (2.2245)  loss_bbox_3: 0.2794 (0.2704)  loss_giou_3: 0.5666 (0.5998)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.2732 (2.1603)  loss_bbox_4: 0.2622 (0.2608)  loss_giou_4: 0.5717 (0.5881)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.6435 (4.4956)  loss_bbox_interm: 0.4015 (0.4110)  loss_giou_interm: 1.4236 (1.4421)  class_error: 0.0000 (0.0000)  time: 18.9530  data: 0.1964  max mem: 23931
+Test:  [170/496]  eta: 1:42:07  loss: 31.8610 (31.5739)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.4545 (9.2320)  loss_bbox: 0.2277 (0.2254)  loss_giou: 0.4920 (0.5360)  loss_ce_0: 1.9600 (1.9196)  loss_bbox_0: 0.3160 (0.3177)  loss_giou_0: 0.6413 (0.6419)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.2882 (2.2289)  loss_bbox_1: 0.2841 (0.2831)  loss_giou_1: 0.5866 (0.6089)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.2931 (2.2527)  loss_bbox_2: 0.2788 (0.2702)  loss_giou_2: 0.5479 (0.5906)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.2230 (2.2231)  loss_bbox_3: 0.2590 (0.2700)  loss_giou_3: 0.5550 (0.5994)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.1704 (2.1591)  loss_bbox_4: 0.2622 (0.2615)  loss_giou_4: 0.5681 (0.5893)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.4925 (4.5038)  loss_bbox_interm: 0.4157 (0.4138)  loss_giou_interm: 1.4230 (1.4469)  class_error: 0.0000 (0.0000)  time: 19.0917  data: 0.2015  max mem: 23931
+Test:  [180/496]  eta: 1:38:54  loss: 31.0616 (31.5460)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.1130 (9.2176)  loss_bbox: 0.1929 (0.2231)  loss_giou: 0.5206 (0.5377)  loss_ce_0: 1.9074 (1.9172)  loss_bbox_0: 0.2868 (0.3150)  loss_giou_0: 0.5954 (0.6425)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.2882 (2.2283)  loss_bbox_1: 0.2578 (0.2804)  loss_giou_1: 0.5864 (0.6101)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.2577 (2.2516)  loss_bbox_2: 0.2439 (0.2683)  loss_giou_2: 0.5770 (0.5921)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.1981 (2.2201)  loss_bbox_3: 0.2427 (0.2679)  loss_giou_3: 0.5911 (0.6008)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.1302 (2.1560)  loss_bbox_4: 0.2367 (0.2596)  loss_giou_4: 0.5742 (0.5915)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.2134 (4.4980)  loss_bbox_interm: 0.4157 (0.4129)  loss_giou_interm: 1.4230 (1.4550)  class_error: 0.0000 (0.0000)  time: 18.7418  data: 0.1983  max mem: 23931
+Test:  [190/496]  eta: 1:35:46  loss: 31.0616 (31.5705)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 8.9037 (9.2077)  loss_bbox: 0.1950 (0.2232)  loss_giou: 0.5510 (0.5386)  loss_ce_0: 1.9074 (1.9187)  loss_bbox_0: 0.2945 (0.3165)  loss_giou_0: 0.6450 (0.6444)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.2781 (2.2323)  loss_bbox_1: 0.2557 (0.2807)  loss_giou_1: 0.6049 (0.6106)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.2583 (2.2557)  loss_bbox_2: 0.2383 (0.2686)  loss_giou_2: 0.5854 (0.5932)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.1981 (2.2235)  loss_bbox_3: 0.2377 (0.2680)  loss_giou_3: 0.6076 (0.6021)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.1302 (2.1595)  loss_bbox_4: 0.2380 (0.2598)  loss_giou_4: 0.6054 (0.5928)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.2134 (4.5047)  loss_bbox_interm: 0.4153 (0.4136)  loss_giou_interm: 1.4323 (1.4562)  class_error: 0.0000 (0.0000)  time: 18.6214  data: 0.1950  max mem: 23931
+Test:  [200/496]  eta: 1:32:47  loss: 32.3330 (31.6531)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.2879 (9.2245)  loss_bbox: 0.2079 (0.2228)  loss_giou: 0.5194 (0.5364)  loss_ce_0: 1.9314 (1.9258)  loss_bbox_0: 0.3169 (0.3175)  loss_giou_0: 0.6569 (0.6451)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.3123 (2.2406)  loss_bbox_1: 0.2799 (0.2811)  loss_giou_1: 0.5983 (0.6095)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.3327 (2.2647)  loss_bbox_2: 0.2583 (0.2687)  loss_giou_2: 0.5734 (0.5911)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.2745 (2.2323)  loss_bbox_3: 0.2768 (0.2682)  loss_giou_3: 0.5820 (0.6000)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.2258 (2.1668)  loss_bbox_4: 0.2462 (0.2597)  loss_giou_4: 0.5783 (0.5905)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.6074 (4.5214)  loss_bbox_interm: 0.4222 (0.4172)  loss_giou_interm: 1.4907 (1.4694)  class_error: 0.0000 (0.0000)  time: 19.0745  data: 0.1962  max mem: 23931
+Test:  [210/496]  eta: 1:29:34  loss: 32.6369 (31.6554)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.4395 (9.2331)  loss_bbox: 0.2034 (0.2229)  loss_giou: 0.4911 (0.5356)  loss_ce_0: 1.9573 (1.9257)  loss_bbox_0: 0.3169 (0.3183)  loss_giou_0: 0.6477 (0.6443)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.3093 (2.2391)  loss_bbox_1: 0.2809 (0.2813)  loss_giou_1: 0.5583 (0.6080)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.3327 (2.2639)  loss_bbox_2: 0.2549 (0.2689)  loss_giou_2: 0.5505 (0.5902)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.2976 (2.2321)  loss_bbox_3: 0.2526 (0.2684)  loss_giou_3: 0.5506 (0.5989)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.2469 (2.1662)  loss_bbox_4: 0.2462 (0.2602)  loss_giou_4: 0.5391 (0.5900)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.6561 (4.5253)  loss_bbox_interm: 0.4283 (0.4170)  loss_giou_interm: 1.5172 (1.4659)  class_error: 0.0000 (0.0000)  time: 18.9058  data: 0.1953  max mem: 23931
+Test:  [220/496]  eta: 1:26:28  loss: 30.5454 (31.5608)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.2111 (9.2260)  loss_bbox: 0.2034 (0.2226)  loss_giou: 0.5104 (0.5357)  loss_ce_0: 1.8547 (1.9191)  loss_bbox_0: 0.2999 (0.3177)  loss_giou_0: 0.6141 (0.6444)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.0338 (2.2276)  loss_bbox_1: 0.2753 (0.2810)  loss_giou_1: 0.5735 (0.6082)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 1.9969 (2.2522)  loss_bbox_2: 0.2433 (0.2684)  loss_giou_2: 0.5800 (0.5906)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 1.9576 (2.2204)  loss_bbox_3: 0.2469 (0.2678)  loss_giou_3: 0.5617 (0.5992)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 1.9580 (2.1553)  loss_bbox_4: 0.2415 (0.2596)  loss_giou_4: 0.5634 (0.5898)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.2986 (4.4961)  loss_bbox_interm: 0.4049 (0.4163)  loss_giou_interm: 1.3311 (1.4628)  class_error: 0.0000 (0.0000)  time: 18.6843  data: 0.1972  max mem: 23931
+Test:  [230/496]  eta: 1:23:17  loss: 30.7340 (31.6102)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.3156 (9.2297)  loss_bbox: 0.2159 (0.2229)  loss_giou: 0.5104 (0.5355)  loss_ce_0: 1.8807 (1.9222)  loss_bbox_0: 0.3049 (0.3194)  loss_giou_0: 0.6383 (0.6453)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.1395 (2.2329)  loss_bbox_1: 0.2602 (0.2819)  loss_giou_1: 0.5747 (0.6084)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.1591 (2.2579)  loss_bbox_2: 0.2424 (0.2692)  loss_giou_2: 0.5756 (0.5905)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.1325 (2.2263)  loss_bbox_3: 0.2469 (0.2684)  loss_giou_3: 0.5796 (0.5991)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.0373 (2.1602)  loss_bbox_4: 0.2441 (0.2602)  loss_giou_4: 0.5827 (0.5901)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.1793 (4.5070)  loss_bbox_interm: 0.3913 (0.4174)  loss_giou_interm: 1.3311 (1.4656)  class_error: 0.0000 (0.0000)  time: 18.7514  data: 0.1950  max mem: 23931
+Test:  [240/496]  eta: 1:20:13  loss: 32.3213 (31.6704)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.2285 (9.2268)  loss_bbox: 0.2219 (0.2239)  loss_giou: 0.5317 (0.5357)  loss_ce_0: 1.9854 (1.9268)  loss_bbox_0: 0.3350 (0.3199)  loss_giou_0: 0.6486 (0.6453)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.3172 (2.2396)  loss_bbox_1: 0.2660 (0.2822)  loss_giou_1: 0.5877 (0.6078)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.2930 (2.2652)  loss_bbox_2: 0.2652 (0.2696)  loss_giou_2: 0.5683 (0.5899)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.2270 (2.2331)  loss_bbox_3: 0.2611 (0.2691)  loss_giou_3: 0.6077 (0.5993)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.1336 (2.1668)  loss_bbox_4: 0.2615 (0.2607)  loss_giou_4: 0.5879 (0.5895)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.9045 (4.5239)  loss_bbox_interm: 0.3930 (0.4199)  loss_giou_interm: 1.4326 (1.4751)  class_error: 0.0000 (0.0000)  time: 18.8626  data: 0.1955  max mem: 23931
+Test:  [250/496]  eta: 1:17:08  loss: 32.2706 (31.6619)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.3755 (9.2255)  loss_bbox: 0.2428 (0.2240)  loss_giou: 0.5130 (0.5360)  loss_ce_0: 1.9573 (1.9259)  loss_bbox_0: 0.3307 (0.3206)  loss_giou_0: 0.6459 (0.6463)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.3172 (2.2400)  loss_bbox_1: 0.2790 (0.2824)  loss_giou_1: 0.5981 (0.6084)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.3243 (2.2667)  loss_bbox_2: 0.2652 (0.2694)  loss_giou_2: 0.5778 (0.5906)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.2657 (2.2344)  loss_bbox_3: 0.2674 (0.2689)  loss_giou_3: 0.6051 (0.6003)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.2168 (2.1687)  loss_bbox_4: 0.2615 (0.2608)  loss_giou_4: 0.5783 (0.5903)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.6383 (4.5184)  loss_bbox_interm: 0.3930 (0.4182)  loss_giou_interm: 1.3406 (1.4660)  class_error: 0.0000 (0.0000)  time: 19.1344  data: 0.1970  max mem: 23931
+Test:  [260/496]  eta: 1:14:02  loss: 31.2925 (31.6528)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.3755 (9.2185)  loss_bbox: 0.2240 (0.2240)  loss_giou: 0.5130 (0.5370)  loss_ce_0: 1.8523 (1.9245)  loss_bbox_0: 0.3071 (0.3202)  loss_giou_0: 0.6462 (0.6466)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.2098 (2.2376)  loss_bbox_1: 0.2681 (0.2824)  loss_giou_1: 0.6170 (0.6090)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.2128 (2.2642)  loss_bbox_2: 0.2484 (0.2697)  loss_giou_2: 0.6036 (0.5914)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.2331 (2.2321)  loss_bbox_3: 0.2650 (0.2692)  loss_giou_3: 0.6051 (0.6010)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.1507 (2.1673)  loss_bbox_4: 0.2560 (0.2609)  loss_giou_4: 0.5876 (0.5911)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.4796 (4.5173)  loss_bbox_interm: 0.4057 (0.4189)  loss_giou_interm: 1.3652 (1.4699)  class_error: 0.0000 (0.0000)  time: 19.0886  data: 0.1951  max mem: 23931
+Test:  [270/496]  eta: 1:10:53  loss: 32.2399 (31.6746)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.3637 (9.2234)  loss_bbox: 0.2127 (0.2235)  loss_giou: 0.4947 (0.5359)  loss_ce_0: 1.9588 (1.9252)  loss_bbox_0: 0.3077 (0.3219)  loss_giou_0: 0.6383 (0.6484)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.2741 (2.2393)  loss_bbox_1: 0.2620 (0.2821)  loss_giou_1: 0.6170 (0.6090)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.2128 (2.2662)  loss_bbox_2: 0.2561 (0.2694)  loss_giou_2: 0.6031 (0.5910)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.2228 (2.2343)  loss_bbox_3: 0.2650 (0.2684)  loss_giou_3: 0.5907 (0.6002)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.1507 (2.1696)  loss_bbox_4: 0.2514 (0.2604)  loss_giou_4: 0.5815 (0.5906)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.6859 (4.5218)  loss_bbox_interm: 0.4272 (0.4199)  loss_giou_interm: 1.5987 (1.4739)  class_error: 0.0000 (0.0000)  time: 18.8935  data: 0.1950  max mem: 23931
+Test:  [280/496]  eta: 1:07:48  loss: 33.1978 (31.7115)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.5069 (9.2232)  loss_bbox: 0.2127 (0.2240)  loss_giou: 0.4930 (0.5357)  loss_ce_0: 1.9959 (1.9269)  loss_bbox_0: 0.3377 (0.3223)  loss_giou_0: 0.6265 (0.6487)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.4406 (2.2429)  loss_bbox_1: 0.2680 (0.2829)  loss_giou_1: 0.5918 (0.6095)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.4826 (2.2706)  loss_bbox_2: 0.2564 (0.2703)  loss_giou_2: 0.5838 (0.5912)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.4852 (2.2395)  loss_bbox_3: 0.2566 (0.2695)  loss_giou_3: 0.5907 (0.6008)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.4172 (2.1744)  loss_bbox_4: 0.2505 (0.2614)  loss_giou_4: 0.5815 (0.5906)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.8382 (4.5272)  loss_bbox_interm: 0.4249 (0.4206)  loss_giou_interm: 1.4865 (1.4790)  class_error: 0.0000 (0.0000)  time: 18.9808  data: 0.2005  max mem: 23931
+Test:  [290/496]  eta: 1:04:41  loss: 31.4410 (31.6922)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.1942 (9.2201)  loss_bbox: 0.2443 (0.2244)  loss_giou: 0.5138 (0.5359)  loss_ce_0: 1.8400 (1.9242)  loss_bbox_0: 0.3490 (0.3224)  loss_giou_0: 0.6166 (0.6490)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.1717 (2.2394)  loss_bbox_1: 0.3013 (0.2832)  loss_giou_1: 0.5934 (0.6095)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.1365 (2.2667)  loss_bbox_2: 0.2812 (0.2707)  loss_giou_2: 0.5838 (0.5916)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.1074 (2.2360)  loss_bbox_3: 0.2698 (0.2701)  loss_giou_3: 0.6022 (0.6012)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.0626 (2.1714)  loss_bbox_4: 0.2778 (0.2620)  loss_giou_4: 0.5927 (0.5911)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.3080 (4.5226)  loss_bbox_interm: 0.3946 (0.4214)  loss_giou_interm: 1.3637 (1.4793)  class_error: 0.0000 (0.0000)  time: 19.1466  data: 0.2015  max mem: 23931
+Test:  [300/496]  eta: 1:01:30  loss: 29.8445 (31.6450)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.2231 (9.2194)  loss_bbox: 0.2022 (0.2238)  loss_giou: 0.5248 (0.5359)  loss_ce_0: 1.8157 (1.9226)  loss_bbox_0: 0.2978 (0.3209)  loss_giou_0: 0.6166 (0.6480)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.0317 (2.2352)  loss_bbox_1: 0.2657 (0.2825)  loss_giou_1: 0.5838 (0.6089)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.0083 (2.2612)  loss_bbox_2: 0.2577 (0.2703)  loss_giou_2: 0.5756 (0.5914)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.0168 (2.2306)  loss_bbox_3: 0.2436 (0.2695)  loss_giou_3: 0.5976 (0.6010)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.0068 (2.1663)  loss_bbox_4: 0.2492 (0.2615)  loss_giou_4: 0.5955 (0.5917)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.0022 (4.5124)  loss_bbox_interm: 0.3827 (0.4195)  loss_giou_interm: 1.2139 (1.4722)  class_error: 0.0000 (0.0000)  time: 18.7523  data: 0.1977  max mem: 23931
+Test:  [310/496]  eta: 0:58:23  loss: 30.7935 (31.6159)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 8.9901 (9.2117)  loss_bbox: 0.2018 (0.2241)  loss_giou: 0.5480 (0.5365)  loss_ce_0: 1.8157 (1.9204)  loss_bbox_0: 0.2982 (0.3214)  loss_giou_0: 0.6516 (0.6489)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.0135 (2.2312)  loss_bbox_1: 0.2667 (0.2830)  loss_giou_1: 0.6271 (0.6097)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.2121 (2.2568)  loss_bbox_2: 0.2627 (0.2709)  loss_giou_2: 0.6099 (0.5926)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.1376 (2.2263)  loss_bbox_3: 0.2434 (0.2698)  loss_giou_3: 0.6331 (0.6022)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.0679 (2.1629)  loss_bbox_4: 0.2439 (0.2618)  loss_giou_4: 0.6286 (0.5923)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.1241 (4.5016)  loss_bbox_interm: 0.3690 (0.4184)  loss_giou_interm: 1.4232 (1.4733)  class_error: 0.0000 (0.0000)  time: 18.7344  data: 0.1976  max mem: 23931
+Test:  [320/496]  eta: 0:55:20  loss: 30.9951 (31.6061)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 8.9901 (9.2077)  loss_bbox: 0.2146 (0.2240)  loss_giou: 0.5699 (0.5371)  loss_ce_0: 1.8296 (1.9199)  loss_bbox_0: 0.3214 (0.3216)  loss_giou_0: 0.6674 (0.6493)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.1927 (2.2306)  loss_bbox_1: 0.2667 (0.2828)  loss_giou_1: 0.6281 (0.6100)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.2157 (2.2558)  loss_bbox_2: 0.2544 (0.2708)  loss_giou_2: 0.6160 (0.5931)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.2410 (2.2251)  loss_bbox_3: 0.2589 (0.2697)  loss_giou_3: 0.6402 (0.6031)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.1758 (2.1616)  loss_bbox_4: 0.2524 (0.2618)  loss_giou_4: 0.6306 (0.5932)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.2482 (4.5009)  loss_bbox_interm: 0.3759 (0.4175)  loss_giou_interm: 1.3557 (1.4705)  class_error: 0.0000 (0.0000)  time: 19.3647  data: 0.1920  max mem: 23931
+Test:  [330/496]  eta: 0:52:10  loss: 31.2693 (31.6215)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.1442 (9.2153)  loss_bbox: 0.2271 (0.2246)  loss_giou: 0.5406 (0.5365)  loss_ce_0: 1.8844 (1.9207)  loss_bbox_0: 0.3212 (0.3220)  loss_giou_0: 0.6418 (0.6484)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.0719 (2.2301)  loss_bbox_1: 0.2841 (0.2838)  loss_giou_1: 0.6043 (0.6097)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.1303 (2.2552)  loss_bbox_2: 0.2886 (0.2716)  loss_giou_2: 0.5963 (0.5928)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.1027 (2.2247)  loss_bbox_3: 0.2652 (0.2706)  loss_giou_3: 0.6148 (0.6027)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.0442 (2.1616)  loss_bbox_4: 0.2636 (0.2623)  loss_giou_4: 0.5987 (0.5922)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.4739 (4.5074)  loss_bbox_interm: 0.4055 (0.4182)  loss_giou_interm: 1.3557 (1.4710)  class_error: 0.0000 (0.0000)  time: 19.2363  data: 0.1951  max mem: 23931
+Test:  [340/496]  eta: 0:49:01  loss: 31.2333 (31.6068)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.1016 (9.2050)  loss_bbox: 0.2319 (0.2249)  loss_giou: 0.5406 (0.5369)  loss_ce_0: 1.8426 (1.9190)  loss_bbox_0: 0.3212 (0.3215)  loss_giou_0: 0.6099 (0.6485)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.0661 (2.2264)  loss_bbox_1: 0.2926 (0.2838)  loss_giou_1: 0.5962 (0.6099)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.0428 (2.2511)  loss_bbox_2: 0.2941 (0.2718)  loss_giou_2: 0.5933 (0.5932)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.0095 (2.2215)  loss_bbox_3: 0.2747 (0.2708)  loss_giou_3: 0.6106 (0.6031)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 1.9853 (2.1587)  loss_bbox_4: 0.2670 (0.2626)  loss_giou_4: 0.5979 (0.5924)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.4739 (4.5085)  loss_bbox_interm: 0.4055 (0.4188)  loss_giou_interm: 1.3935 (1.4784)  class_error: 0.0000 (0.0000)  time: 18.7045  data: 0.2035  max mem: 23931
+Test:  [350/496]  eta: 0:45:51  loss: 30.4954 (31.6024)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 8.7661 (9.2007)  loss_bbox: 0.2235 (0.2249)  loss_giou: 0.5446 (0.5376)  loss_ce_0: 1.8321 (1.9179)  loss_bbox_0: 0.3259 (0.3221)  loss_giou_0: 0.6843 (0.6495)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.0623 (2.2246)  loss_bbox_1: 0.2834 (0.2840)  loss_giou_1: 0.6148 (0.6110)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.0850 (2.2495)  loss_bbox_2: 0.2636 (0.2720)  loss_giou_2: 0.5915 (0.5941)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.0342 (2.2202)  loss_bbox_3: 0.2624 (0.2707)  loss_giou_3: 0.5798 (0.6038)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 1.9929 (2.1572)  loss_bbox_4: 0.2529 (0.2624)  loss_giou_4: 0.5979 (0.5930)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.3084 (4.5026)  loss_bbox_interm: 0.4348 (0.4192)  loss_giou_interm: 1.4244 (1.4853)  class_error: 0.0000 (0.0000)  time: 18.5438  data: 0.2051  max mem: 23931
+Test:  [360/496]  eta: 0:42:43  loss: 30.7143 (31.5830)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.1042 (9.1989)  loss_bbox: 0.2223 (0.2259)  loss_giou: 0.4885 (0.5383)  loss_ce_0: 1.8122 (1.9143)  loss_bbox_0: 0.3340 (0.3223)  loss_giou_0: 0.6820 (0.6490)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.0736 (2.2210)  loss_bbox_1: 0.2874 (0.2847)  loss_giou_1: 0.6108 (0.6115)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.0903 (2.2453)  loss_bbox_2: 0.2636 (0.2724)  loss_giou_2: 0.5876 (0.5948)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.0529 (2.2161)  loss_bbox_3: 0.2624 (0.2714)  loss_giou_3: 0.5800 (0.6047)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 1.9990 (2.1531)  loss_bbox_4: 0.2583 (0.2631)  loss_giou_4: 0.5630 (0.5936)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.3084 (4.4983)  loss_bbox_interm: 0.4336 (0.4198)  loss_giou_interm: 1.5153 (1.4846)  class_error: 0.0000 (0.0000)  time: 18.7553  data: 0.2055  max mem: 23931
+Test:  [370/496]  eta: 0:39:34  loss: 30.8969 (31.5637)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.6193 (9.2074)  loss_bbox: 0.2226 (0.2256)  loss_giou: 0.4885 (0.5374)  loss_ce_0: 1.8464 (1.9135)  loss_bbox_0: 0.3134 (0.3223)  loss_giou_0: 0.5831 (0.6480)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.1486 (2.2184)  loss_bbox_1: 0.2570 (0.2841)  loss_giou_1: 0.5594 (0.6097)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.1679 (2.2421)  loss_bbox_2: 0.2633 (0.2718)  loss_giou_2: 0.5427 (0.5935)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.1468 (2.2135)  loss_bbox_3: 0.2568 (0.2707)  loss_giou_3: 0.5544 (0.6031)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.0694 (2.1506)  loss_bbox_4: 0.2548 (0.2628)  loss_giou_4: 0.5293 (0.5925)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.1661 (4.4956)  loss_bbox_interm: 0.3809 (0.4194)  loss_giou_interm: 1.3772 (1.4817)  class_error: 0.0000 (0.0000)  time: 18.9268  data: 0.2066  max mem: 23931
+Test:  [380/496]  eta: 0:36:27  loss: 30.8969 (31.5633)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.4199 (9.2052)  loss_bbox: 0.2247 (0.2263)  loss_giou: 0.5016 (0.5378)  loss_ce_0: 1.9138 (1.9122)  loss_bbox_0: 0.3190 (0.3227)  loss_giou_0: 0.6155 (0.6480)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.1787 (2.2178)  loss_bbox_1: 0.2781 (0.2843)  loss_giou_1: 0.5521 (0.6099)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.1659 (2.2408)  loss_bbox_2: 0.2668 (0.2724)  loss_giou_2: 0.5635 (0.5940)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.1131 (2.2130)  loss_bbox_3: 0.2565 (0.2713)  loss_giou_3: 0.5714 (0.6037)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.0809 (2.1506)  loss_bbox_4: 0.2548 (0.2633)  loss_giou_4: 0.5523 (0.5929)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.5154 (4.4974)  loss_bbox_interm: 0.3647 (0.4192)  loss_giou_interm: 1.3548 (1.4805)  class_error: 0.0000 (0.0000)  time: 19.0460  data: 0.2020  max mem: 23931
+Test:  [390/496]  eta: 0:33:17  loss: 30.6893 (31.5389)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.0385 (9.2035)  loss_bbox: 0.2204 (0.2257)  loss_giou: 0.5257 (0.5379)  loss_ce_0: 1.8131 (1.9111)  loss_bbox_0: 0.3266 (0.3225)  loss_giou_0: 0.6335 (0.6488)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.1056 (2.2147)  loss_bbox_1: 0.2861 (0.2841)  loss_giou_1: 0.6165 (0.6105)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.1056 (2.2375)  loss_bbox_2: 0.2668 (0.2720)  loss_giou_2: 0.6046 (0.5943)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.0975 (2.2104)  loss_bbox_3: 0.2565 (0.2710)  loss_giou_3: 0.6055 (0.6042)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.0530 (2.1478)  loss_bbox_4: 0.2483 (0.2629)  loss_giou_4: 0.5761 (0.5931)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.3503 (4.4902)  loss_bbox_interm: 0.3681 (0.4185)  loss_giou_interm: 1.3901 (1.4783)  class_error: 0.0000 (0.0000)  time: 18.8477  data: 0.1992  max mem: 23931
+Test:  [400/496]  eta: 0:30:08  loss: 30.9930 (31.5557)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.3388 (9.2105)  loss_bbox: 0.2115 (0.2260)  loss_giou: 0.5088 (0.5372)  loss_ce_0: 1.8131 (1.9118)  loss_bbox_0: 0.3459 (0.3233)  loss_giou_0: 0.6387 (0.6485)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.1514 (2.2160)  loss_bbox_1: 0.2861 (0.2848)  loss_giou_1: 0.6017 (0.6101)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.1231 (2.2387)  loss_bbox_2: 0.2695 (0.2725)  loss_giou_2: 0.5905 (0.5938)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.1382 (2.2121)  loss_bbox_3: 0.2399 (0.2713)  loss_giou_3: 0.5878 (0.6036)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.0756 (2.1489)  loss_bbox_4: 0.2547 (0.2633)  loss_giou_4: 0.5602 (0.5923)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.3503 (4.4938)  loss_bbox_interm: 0.3953 (0.4187)  loss_giou_interm: 1.4558 (1.4786)  class_error: 0.0000 (0.0000)  time: 18.4814  data: 0.1999  max mem: 23931
+Test:  [410/496]  eta: 0:27:01  loss: 31.4945 (31.5731)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.3950 (9.2149)  loss_bbox: 0.2176 (0.2260)  loss_giou: 0.5054 (0.5370)  loss_ce_0: 1.8596 (1.9128)  loss_bbox_0: 0.3331 (0.3236)  loss_giou_0: 0.6387 (0.6484)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.2331 (2.2189)  loss_bbox_1: 0.2951 (0.2847)  loss_giou_1: 0.5670 (0.6097)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.2642 (2.2415)  loss_bbox_2: 0.2755 (0.2725)  loss_giou_2: 0.5730 (0.5938)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.2912 (2.2146)  loss_bbox_3: 0.2697 (0.2714)  loss_giou_3: 0.5878 (0.6037)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.2077 (2.1499)  loss_bbox_4: 0.2617 (0.2633)  loss_giou_4: 0.5602 (0.5923)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.6105 (4.4981)  loss_bbox_interm: 0.4042 (0.4187)  loss_giou_interm: 1.3573 (1.4774)  class_error: 0.0000 (0.0000)  time: 18.9090  data: 0.1998  max mem: 23931
+Test:  [420/496]  eta: 0:23:52  loss: 31.0260 (31.5490)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.4573 (9.2175)  loss_bbox: 0.1983 (0.2256)  loss_giou: 0.4757 (0.5364)  loss_ce_0: 1.9394 (1.9125)  loss_bbox_0: 0.3113 (0.3231)  loss_giou_0: 0.6213 (0.6476)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.2074 (2.2166)  loss_bbox_1: 0.2480 (0.2840)  loss_giou_1: 0.5471 (0.6089)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.2371 (2.2394)  loss_bbox_2: 0.2260 (0.2719)  loss_giou_2: 0.5408 (0.5927)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.2373 (2.2130)  loss_bbox_3: 0.2355 (0.2711)  loss_giou_3: 0.5595 (0.6031)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.1616 (2.1489)  loss_bbox_4: 0.2311 (0.2628)  loss_giou_4: 0.5289 (0.5915)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.2781 (4.4908)  loss_bbox_interm: 0.3680 (0.4178)  loss_giou_interm: 1.2743 (1.4739)  class_error: 0.0000 (0.0000)  time: 18.9757  data: 0.2012  max mem: 23931
+Test:  [430/496]  eta: 0:20:44  loss: 30.0027 (31.5269)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.0365 (9.2021)  loss_bbox: 0.1999 (0.2257)  loss_giou: 0.5176 (0.5379)  loss_ce_0: 1.8160 (1.9107)  loss_bbox_0: 0.3051 (0.3237)  loss_giou_0: 0.6622 (0.6497)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.2053 (2.2150)  loss_bbox_1: 0.2594 (0.2845)  loss_giou_1: 0.5969 (0.6106)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.2079 (2.2371)  loss_bbox_2: 0.2515 (0.2724)  loss_giou_2: 0.5763 (0.5945)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.1647 (2.2106)  loss_bbox_3: 0.2465 (0.2714)  loss_giou_3: 0.5836 (0.6049)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.1314 (2.1467)  loss_bbox_4: 0.2365 (0.2630)  loss_giou_4: 0.5686 (0.5930)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.1930 (4.4843)  loss_bbox_interm: 0.3680 (0.4172)  loss_giou_interm: 1.2743 (1.4719)  class_error: 0.0000 (0.0000)  time: 18.9515  data: 0.2027  max mem: 23931
+Test:  [440/496]  eta: 0:17:35  loss: 30.0838 (31.5144)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.0088 (9.2043)  loss_bbox: 0.2035 (0.2255)  loss_giou: 0.5471 (0.5374)  loss_ce_0: 1.8675 (1.9111)  loss_bbox_0: 0.3051 (0.3236)  loss_giou_0: 0.6652 (0.6493)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.1072 (2.2134)  loss_bbox_1: 0.2736 (0.2846)  loss_giou_1: 0.6297 (0.6104)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.0905 (2.2348)  loss_bbox_2: 0.2688 (0.2723)  loss_giou_2: 0.5980 (0.5941)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.0326 (2.2080)  loss_bbox_3: 0.2555 (0.2712)  loss_giou_3: 0.5940 (0.6044)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.0271 (2.1444)  loss_bbox_4: 0.2403 (0.2630)  loss_giou_4: 0.5776 (0.5928)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.2408 (4.4819)  loss_bbox_interm: 0.3859 (0.4169)  loss_giou_interm: 1.3512 (1.4710)  class_error: 0.0000 (0.0000)  time: 18.7230  data: 0.2011  max mem: 23931[10/03 05:09:35] lvis.results WARNING: Assuming user provided the results in correct format.
+
+Test:  [450/496]  eta: 0:14:26  loss: 32.9184 (31.5482)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.2084 (9.2101)  loss_bbox: 0.2287 (0.2261)  loss_giou: 0.5252 (0.5368)  loss_ce_0: 2.0156 (1.9143)  loss_bbox_0: 0.3395 (0.3240)  loss_giou_0: 0.6265 (0.6488)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.3223 (2.2190)  loss_bbox_1: 0.2991 (0.2852)  loss_giou_1: 0.6215 (0.6100)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.3370 (2.2413)  loss_bbox_2: 0.2754 (0.2729)  loss_giou_2: 0.5825 (0.5936)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.2887 (2.2137)  loss_bbox_3: 0.2924 (0.2720)  loss_giou_3: 0.5786 (0.6041)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.2414 (2.1500)  loss_bbox_4: 0.2738 (0.2637)  loss_giou_4: 0.5740 (0.5921)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.6174 (4.4848)  loss_bbox_interm: 0.3859 (0.4171)  loss_giou_interm: 1.3259 (1.4683)  class_error: 0.0000 (0.0000)  time: 18.5163  data: 0.2014  max mem: 23931
+Test:  [460/496]  eta: 0:11:18  loss: 31.9189 (31.5458)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.4377 (9.2176)  loss_bbox: 0.2333 (0.2258)  loss_giou: 0.4876 (0.5357)  loss_ce_0: 2.0547 (1.9155)  loss_bbox_0: 0.3301 (0.3243)  loss_giou_0: 0.6225 (0.6479)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.3223 (2.2196)  loss_bbox_1: 0.2991 (0.2854)  loss_giou_1: 0.6111 (0.6093)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.2875 (2.2414)  loss_bbox_2: 0.2799 (0.2729)  loss_giou_2: 0.5782 (0.5929)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.2985 (2.2139)  loss_bbox_3: 0.3053 (0.2718)  loss_giou_3: 0.5574 (0.6032)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.2339 (2.1500)  loss_bbox_4: 0.2757 (0.2634)  loss_giou_4: 0.5664 (0.5914)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.4372 (4.4831)  loss_bbox_interm: 0.3813 (0.4165)  loss_giou_interm: 1.2014 (1.4643)  class_error: 0.0000 (0.0000)  time: 18.8946  data: 0.2059  max mem: 23931
+Test:  [470/496]  eta: 0:08:09  loss: 31.5356 (31.5532)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 9.4022 (9.2197)  loss_bbox: 0.2211 (0.2259)  loss_giou: 0.4876 (0.5353)  loss_ce_0: 1.9223 (1.9154)  loss_bbox_0: 0.3329 (0.3249)  loss_giou_0: 0.6135 (0.6478)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.1816 (2.2188)  loss_bbox_1: 0.3018 (0.2857)  loss_giou_1: 0.5780 (0.6092)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.2161 (2.2411)  loss_bbox_2: 0.2835 (0.2732)  loss_giou_2: 0.5486 (0.5927)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.1905 (2.2139)  loss_bbox_3: 0.2743 (0.2722)  loss_giou_3: 0.5488 (0.6031)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.1348 (2.1504)  loss_bbox_4: 0.2766 (0.2636)  loss_giou_4: 0.5536 (0.5909)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.3275 (4.4866)  loss_bbox_interm: 0.4192 (0.4174)  loss_giou_interm: 1.3790 (1.4655)  class_error: 0.0000 (0.0000)  time: 18.7748  data: 0.2009  max mem: 23931
+Test:  [480/496]  eta: 0:05:01  loss: 31.1942 (31.5373)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 8.9829 (9.2076)  loss_bbox: 0.2255 (0.2260)  loss_giou: 0.5261 (0.5367)  loss_ce_0: 1.9223 (1.9138)  loss_bbox_0: 0.3107 (0.3244)  loss_giou_0: 0.6514 (0.6484)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.1763 (2.2168)  loss_bbox_1: 0.2878 (0.2855)  loss_giou_1: 0.6078 (0.6100)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.2067 (2.2393)  loss_bbox_2: 0.2623 (0.2729)  loss_giou_2: 0.5871 (0.5935)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.1678 (2.2119)  loss_bbox_3: 0.2743 (0.2722)  loss_giou_3: 0.6178 (0.6041)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.1389 (2.1482)  loss_bbox_4: 0.2766 (0.2636)  loss_giou_4: 0.5894 (0.5919)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.1631 (4.4856)  loss_bbox_interm: 0.3938 (0.4173)  loss_giou_interm: 1.3979 (1.4678)  class_error: 0.0000 (0.0000)  time: 18.6660  data: 0.1953  max mem: 23931
+Test:  [490/496]  eta: 0:01:53  loss: 30.1267 (31.5059)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 8.7249 (9.2022)  loss_bbox: 0.2053 (0.2259)  loss_giou: 0.5790 (0.5373)  loss_ce_0: 1.8090 (1.9113)  loss_bbox_0: 0.2629 (0.3234)  loss_giou_0: 0.6603 (0.6481)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.1000 (2.2129)  loss_bbox_1: 0.2723 (0.2853)  loss_giou_1: 0.6078 (0.6105)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.0723 (2.2353)  loss_bbox_2: 0.2514 (0.2728)  loss_giou_2: 0.5876 (0.5941)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.0940 (2.2080)  loss_bbox_3: 0.2482 (0.2718)  loss_giou_3: 0.6235 (0.6046)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.0516 (2.1448)  loss_bbox_4: 0.2357 (0.2633)  loss_giou_4: 0.6194 (0.5926)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.1481 (4.4786)  loss_bbox_interm: 0.3820 (0.4164)  loss_giou_interm: 1.2653 (1.4666)  class_error: 0.0000 (0.0000)  time: 18.7761  data: 0.2013  max mem: 23931
+Test:  [495/496]  eta: 0:00:18  loss: 30.1267 (31.5111)  loss_ce_dn: 0.0000 (0.0000)  loss_ce: 8.8904 (9.2036)  loss_bbox: 0.2158 (0.2259)  loss_giou: 0.5790 (0.5371)  loss_ce_0: 1.7634 (1.9108)  loss_bbox_0: 0.2883 (0.3239)  loss_giou_0: 0.6603 (0.6486)  loss_ce_dn_0: 0.0000 (0.0000)  loss_ce_1: 2.0546 (2.2126)  loss_bbox_1: 0.2786 (0.2855)  loss_giou_1: 0.6354 (0.6107)  loss_ce_dn_1: 0.0000 (0.0000)  loss_ce_2: 2.0695 (2.2354)  loss_bbox_2: 0.2611 (0.2732)  loss_giou_2: 0.6165 (0.5944)  loss_ce_dn_2: 0.0000 (0.0000)  loss_ce_3: 2.0589 (2.2082)  loss_bbox_3: 0.2556 (0.2721)  loss_giou_3: 0.6331 (0.6047)  loss_ce_dn_3: 0.0000 (0.0000)  loss_ce_4: 2.0516 (2.1452)  loss_bbox_4: 0.2485 (0.2636)  loss_giou_4: 0.6194 (0.5926)  loss_ce_dn_4: 0.0000 (0.0000)  loss_ce_interm: 4.1481 (4.4784)  loss_bbox_interm: 0.3834 (0.4169)  loss_giou_interm: 1.4100 (1.4677)  class_error: 0.0000 (0.0000)  time: 17.4359  data: 0.1924  max mem: 23931
+Test: Total time: 2:35:14 (18.7796 s / it)
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=300 catIds=all] = 0.269
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=300 catIds=all] = 0.377
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=300 catIds=all] = 0.281
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=     s | maxDets=300 catIds=all] = 0.144
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=     m | maxDets=300 catIds=all] = 0.358
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=     l | maxDets=300 catIds=all] = 0.497
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=300 catIds=  r] = 0.308
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=300 catIds=  c] = 0.280
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=300 catIds=  f] = 0.240
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=300 catIds=all] = 0.392
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=     s | maxDets=300 catIds=all] = 0.214
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=     m | maxDets=300 catIds=all] = 0.497
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=     l | maxDets=300 catIds=all] = 0.671
