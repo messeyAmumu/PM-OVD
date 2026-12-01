@@ -6,13 +6,13 @@
 
 
 <p align="center">
-  <img src="framework.pdf" alt="Pre-training" width="800">
+  <img src="banner.png" alt="Pre-training" width="800">
   <br>
   (a) Pre-training
 </p>
 
 <p align="center">
-  <img src="framework1.pdf" alt="Detection pipeline" width="800">
+  <img src="banner1.png" alt="Detection pipeline" width="800">
   <br>
   (b) Detection pipeline
 </p>
