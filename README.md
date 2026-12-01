@@ -2,7 +2,7 @@
 
 
 > **Visual-Conditioned Dynamic Prompting and Pseudo-Label Guided Intra-Region Modeling for Open-Vocabulary Object Detection** <br>
-> [Zhaocheng Xu](https://https://github.com/messeyAmumu), Ruili Wang, Yan Tian, Tao Yang <br>
+> [Zhaocheng Xu](https://https://github.com/messeyAmumu), Yan Tian, Ruili Wang <br>
 
 <p align="center">
 <img src="banner.png" width=60% height=60%
