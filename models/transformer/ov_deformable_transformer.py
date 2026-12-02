@@ -282,44 +282,17 @@ class OVDeformableTransformer(DeformableTransformer):
         sizes = [((1 - m[0].float()).sum(), (1 - m[:, 0].float()).sum()) for m in src_feature.decompose()[1]]
         with torch.no_grad():
             if "RN" in self.args.backbone:
-                # roi_features, patched_feats = sample_feature_rn(sizes,
                 roi_features=sample_feature_rn(sizes,
                                            region_proposals.sigmoid(),
                                            src_feature.tensors,
                                            self.args,
                                            backbone,
                                            extra_conv=False)
-                                        #    extra_conv=True)
             else:
                 roi_features = sample_feature_vit(sizes,
                                             region_proposals.sigmoid(),
                                             src_feature.tensors)
         outputs_class = roi_features @ text_feature.t()
-
-        # ------------------------------------------------------------------------------------------
-        # patched_feats = patched_feats / patched_feats.norm(dim=-1, keepdim=True)
-        # patched_logits = torch.matmul(patched_feats, text_feature.t())
-
-        # A, B = backbone[0].bclassifier(patched_feats,patched_logits)
-
-        # prediction_bag = torch.sum(B*text_feature, dim=-1) # topk
-        # prediction_bag = prediction_bag.unflatten(0, (src_feature.tensors.size(0), -1))
-        # # prediction_bag = (prediction_bag - torch.min(prediction_bag)) / torch.max(prediction_bag)
-        # # prediction_bag = prediction_bag / prediction_bag.norm(dim=-1, keepdim=True)
-
-        # outputs_class = (outputs_class + prediction_bag) / 2.
-
-        # topk_values, topk_indices = torch.topk(prediction_bag, text_feature.shape[0]//1, dim=-1)
-        # # temp = torch.as_tensor(outputs_class).to(torch.float32)
-        # temp = outputs_class.clone().detach()
-        # bag_values = torch.gather(prediction_bag, 2, topk_indices)
-        # temp = temp.scatter_(1, topk_indices, bag_values*10)
-        # outputs_class = (outputs_class + temp) / 2.
-
-        # values, indices = torch.max(outputs_class, dim=2)
-        # class_labels = indices.flatten(0, 1)
-
-        # ------------------------------------------------------------------------------------------
 
         with torch.no_grad():
             outputs_class = torch.cat([outputs_class,torch.ones_like(outputs_class[:, :, :1]) * -1.0,],dim=-1,)
@@ -327,6 +300,8 @@ class OVDeformableTransformer(DeformableTransformer):
             if self.args.target_class_factor != 1.0 and not self.training:
                 if outputs_class.size(-1) == 66:
                     target_index = COCO_INDEX
+                elif outputs_class.size(-1) == 366:
+                    target_index = list(range(365))
                 elif outputs_class.size(-1) == 1204:
                     target_index = LVIS_INDEX
                 else:

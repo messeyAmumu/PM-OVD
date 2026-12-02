@@ -1,7 +1,7 @@
 import torch
 import torch.nn as nn
 from util import box_ops
-from detectron2.layers import batched_nms
+from torchvision.ops import batched_nms
 
 
 class OVPostProcess(nn.Module):

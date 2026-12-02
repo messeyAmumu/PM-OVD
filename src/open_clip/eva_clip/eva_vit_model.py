@@ -172,14 +172,14 @@ class Attention(nn.Module):
         self.rope = rope
 
     def forward(self, x, rel_pos_bias=None, attn_mask=None):
-        B, N, C = x.shape
+        B, N, C = x.shape # 4, 4097, 768
         if self.subln: 
             q = F.linear(input=x, weight=self.q_proj.weight, bias=self.q_bias)
             k = F.linear(input=x, weight=self.k_proj.weight, bias=None)
             v = F.linear(input=x, weight=self.v_proj.weight, bias=self.v_bias)
 
             q = q.reshape(B, N, self.num_heads, -1).permute(0, 2, 1, 3)     # B, num_heads, N, C
-            k = k.reshape(B, N, self.num_heads, -1).permute(0, 2, 1, 3)  
+            k = k.reshape(B, N, self.num_heads, -1).permute(0, 2, 1, 3)  # 4, 12, 4097, 64
             v = v.reshape(B, N, self.num_heads, -1).permute(0, 2, 1, 3) 
         else: 
 
@@ -205,7 +205,7 @@ class Attention(nn.Module):
 
         if self.xattn:
             q = q.permute(0, 2, 1, 3)   # B, num_heads, N, C -> B, N, num_heads, C
-            k = k.permute(0, 2, 1, 3)
+            k = k.permute(0, 2, 1, 3) # 4, 4097, 12, 64
             v = v.permute(0, 2, 1, 3)
 
             x = xops.memory_efficient_attention(

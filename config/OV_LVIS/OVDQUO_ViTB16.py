@@ -1,3 +1,4 @@
+from project_paths import resource as __resource, data_root as __data_root
 ##### start DINO parameters ##### 
 param_dict_type = "default"
 lr_backbone_names = ["backbone.0"]
@@ -92,20 +93,20 @@ ema_epoch = 0
 lr = 1e-4
 epochs = 35
 lr_drop = 50
-batch_size = 4
+batch_size = 2
 save_checkpoint_interval = 1
 num_feature_levels = 3
 modelname = "ov_dquo"
 text_dim=512 # 512 for vit-b 16
 lr_backbone = 1e-5   # for transposed convolution in backbone 
 # backbone = "EVA02-B-16" 
-backbone = "EVA02-CLIP-B-16"  
-pretrained = "/home/ov_dquo/pretrained/eva_vitb16_lvis_clipself_patches.pt"
-text_embed="/home/ov_dquo/pretrained/lvis_with_background_evaclip_vitb_16.pt"
-all_classes="/home/ov_dquo/pretrained/lvis_v1_all_classes.json"
+backbone = "EVA02-CLIP-B-16"
+pretrained = __resource("pretrained", "eva_vitb16_lvis_clipself_patches.pt")
+text_embed=__resource("pretrained", "lvis_with_background_evaclip_vitb_16.pt")
+all_classes=__resource("pretrained", "lvis_v1_all_classes.json")
 backbone_out_indice=[5, 7, 11]
-pseudo_box = "/home/ov_dquo/ow_labels/OW_LVIS_R3.json"
-object_embbed="/home/ov_dquo/pretrained/vitb16_object_embbed.pt"
+pseudo_box = __resource("ow_labels", "OW_LVIS_R3.json")
+object_embbed=__resource("pretrained", "vitb16_object_embbed.pt")
 resolution=[1024,1024]
 in_channel=[768, 768, 768]
 ##### end open-vocabulary training parameters ##### 
@@ -120,7 +121,7 @@ target_class_factor=8.0
 
 
 ##### start dataset parameters ##### 
-lvis_path="/home/ov_dquo/data"
+lvis_path=__data_root()
 label_version = "" # whether using relabeled annotations
 dataset_file = "ovlvis"
 repeat_factor_sampling=True

@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-02",
+  "scope": "real-image inference and entry-point checks; no optimizer updates or full-dataset evaluation",
+  "module_compatibility": {
+    "VDP_state_keys_compatible": true,
+    "VDP_outputs_bitwise_equal": true,
+    "VDP_anchors_frozen": true,
+    "CGIM_state_keys_compatible": true,
+    "CGIM_outputs_bitwise_equal": true
+  },
+  "inference": {
+    "rn50": {
+      "detections": 100,
+      "module_checkpoint": "/home/ov_dquo/assets/k8_rn50.pth",
+      "intra_region": true,
+      "use_gt_oracle": false
+    },
+    "rn50x4": {
+      "detections": 100,
+      "module_checkpoint": "/home/ov_dquo/assets/k8_rn50x4.pth",
+      "intra_region": true,
+      "use_gt_oracle": false
+    },
+    "vitb16": {
+      "detections": 300,
+      "module_checkpoint": null,
+      "intra_region": false,
+      "use_gt_oracle": false
+    },
+    "vitl14": {
+      "detections": 300,
+      "module_checkpoint": null,
+      "intra_region": false,
+      "use_gt_oracle": false
+    }
+  },
+  "training_commands_checked": [
+    "rn50",
+    "rn50x4",
+    "vitb16",
+    "vitl14"
+  ],
+  "evaluation_commands_checked": [
+    "rn50",
+    "rn50x4",
+    "vitb16",
+    "vitl14"
+  ],
+  "source_backup": "/home/ov_dquo_refactor_backup_20261202.tar.gz"
+}

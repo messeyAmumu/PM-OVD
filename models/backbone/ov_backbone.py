@@ -6,9 +6,10 @@ from functools import partial
 import os
 import torch
 from torch import nn
-from mmcv.runner import BaseModule
+from torch.nn import Module as BaseModule
 from torch.nn import functional as F
-from mmcv.utils.logging import print_log
+def print_log(message):
+    print(message)
 from util.misc import NestedTensor
 from .base import BackboneBase, FrozenBatchNorm2d, Classifier
 from models.clip.clip import _MODELS, _download, available_models
@@ -57,26 +58,35 @@ class EvaCLIPViT(BaseModule):
             x=input.tensors
         else:
             x=input
+        # EVA's rotary embedding expects a square patch grid. Preserve aspect
+        # ratio and valid-image masks while padding rectangular batches.
+        patch = self.patch_size
+        side = ((max(x.shape[-2:]) + patch - 1) // patch) * patch
+        pad_h, pad_w = side - x.shape[-2], side - x.shape[-1]
+        if pad_h or pad_w:
+            x = F.pad(x, (0, pad_w, 0, pad_h))
+            if isinstance(input, NestedTensor):
+                input = NestedTensor(x, F.pad(input.mask, (0, pad_w, 0, pad_h), value=True))
         detr_out: Dict[str, NestedTensor] = {}
         visual = self.visual
         bs, _, h, w = x.shape
         h = h // visual.patch_embed.patch_size[0]
         w = w // visual.patch_embed.patch_size[1]
         with torch.no_grad():
-            x = visual.patch_embed(x)
+            x = visual.patch_embed(x) #4, 3, 1024, 1024 -> 4, 4096, 768
             batch_size, seq_len, _ = x.size()
-            cls_tokens = visual.cls_token.expand(batch_size, -1, -1)  
-            x = torch.cat((cls_tokens, x), dim=1)
+            cls_tokens = visual.cls_token.expand(batch_size, -1, -1)  # 4, 1, 768
+            x = torch.cat((cls_tokens, x), dim=1) # 4, 4097, 768
             if visual.pos_embed is not None:
-                x = x + visual.rescale_positional_embedding(out_size=(h, w))
-            x = visual.pos_drop(x)
+                x = x + visual.rescale_positional_embedding(out_size=(h, w)) # 4, 4097, 768
+            x = visual.pos_drop(x) # 4, 4097, 768
             if os.getenv('RoPE') == '1':
                 if visual.training and not isinstance(visual.patch_dropout, nn.Identity):
                     x, patch_indices_keep = visual.patch_dropout(x)
                     visual.rope.forward = partial(visual.rope.forward, patch_indices_keep=patch_indices_keep)
                 else:
                     visual.rope.forward = partial(visual.rope.forward, patch_indices_keep=None)
-                    x = visual.patch_dropout(x)
+                    x = visual.patch_dropout(x) # 4, 4097, 768
             else:
                 x = visual.patch_dropout(x)
 
@@ -86,17 +96,17 @@ class EvaCLIPViT(BaseModule):
             for i, blk in enumerate(visual.blocks[:-1]):
                 x = blk(x, rel_pos_bias=rel_pos_bias)
                 if i in self.vit_layers:
-                    outs.append(self._expand_x(x, h, w))
-            x = visual.blocks[-1].forward_without_attn(x)
+                    outs.append(self._expand_x(x, h, w)) #outs
+            x = visual.blocks[-1].forward_without_attn(x) # 4, 4097, 768
             if (len(visual.blocks) - 1) in self.vit_layers:
                 outs.append(self._expand_x(x, h, w))
             # 768
-            x = x[:, 1:]
-            x = visual.norm(x)
-            x = visual.head(x)
+            x = x[:, 1:]  # 4, 4096, 768
+            x = visual.norm(x) # 4, 4096, 768
+            x = visual.head(x) # 4, 4096, 512
             assert visual.fc_norm is None
-            x = F.normalize(x, dim=-1) 
-            feature_map = x.view(bs, h, w, -1).permute(0, 3, 1, 2)
+            x = F.normalize(x, dim=-1)  # 4, 4096, 512
+            feature_map = x.view(bs, h, w, -1).permute(0, 3, 1, 2) # 4, 512, 64, 64
             
         for idx, out in enumerate(outs):
             interpolate = getattr(self, f"interpolate{idx + 1}")
@@ -110,7 +120,7 @@ class EvaCLIPViT(BaseModule):
         m = input.mask
         detr_out[f"dense"]= NestedTensor(feature_map,
                                          F.interpolate(m[None].float(), size=feature_map.shape[-2:]).to(torch.bool)[0])
-        return detr_out
+        return detr_out # 4, 512, 64, 64 | 4, 512, 64, 64| 4, 768, 32, 32|4, 768, 128, 128
 
     def _expand_x(self, x, h, w):
         # x: bs q c
@@ -125,8 +135,8 @@ class ResNetCLIP(BackboneBase):
                 out_indices,
                 region_prompt_path,
                 visual_prompt_path,
-                # devit_path,
-                pretrained=None):
+                pretrained=None,
+                args=None):
         self.out_indices=out_indices
         if pretrained:
             model_path=pretrained
@@ -145,7 +155,7 @@ class ResNetCLIP(BackboneBase):
         vision_heads = vision_width * 32 // 64
         image_resolution = round((state_dict["visual.attnpool.positional_embedding"].shape[0] - 1) ** 0.5) * 32
         backbone = ModifiedResNet(layers=vision_layers, output_dim=output_dim, heads=vision_heads, input_resolution=image_resolution, 
-                                    width=vision_width, bn=FrozenBatchNorm2d)
+                                    width=vision_width, bn=FrozenBatchNorm2d, args=args)
         new_state_dict = dict()
         num_channels = embed_dim
         new_state_dict.update({k.replace('visual.', ''): v for k, v in state_dict.items() if k.startswith('visual.')})
@@ -155,52 +165,34 @@ class ResNetCLIP(BackboneBase):
             new_state_dict.update(region_prompt)
 
         if visual_prompt_path:
-            visual_prompt = torch.load(visual_prompt_path, map_location='cpu')
-            new_state_dict.update({
-                "attnpool.visual_prompt.prompt": visual_prompt['model']['backbone.0.attnpool.visual_prompt.prompt'],
-                "attnpool.visual_prompt.prompt_key": visual_prompt['model']['backbone.0.attnpool.visual_prompt.prompt_key'],
-                "attnpool.proj_1.weight": visual_prompt['model']['backbone.0.attnpool.proj_1.weight'], 
-                "attnpool.proj_1.bias": visual_prompt['model']['backbone.0.attnpool.proj_1.bias'], 
-                "attnpool.proj_2.weight": visual_prompt['model']['backbone.0.attnpool.proj_2.weight'], 
-                "attnpool.proj_2.bias": visual_prompt['model']['backbone.0.attnpool.proj_2.bias'],
-                "attnpool.proj_3.weight": visual_prompt['model']['backbone.0.attnpool.proj_3.weight'], 
-                "attnpool.proj_3.bias": visual_prompt['model']['backbone.0.attnpool.proj_3.bias'],
-                "bclassifier.q.0.weight": visual_prompt['model']['backbone.0.bclassifier.q.0.weight'], 
-                "bclassifier.q.0.bias": visual_prompt['model']['backbone.0.bclassifier.q.0.bias'], 
-                "bclassifier.q.2.weight": visual_prompt['model']['backbone.0.bclassifier.q.2.weight'], 
-                "bclassifier.q.2.bias": visual_prompt['model']['backbone.0.bclassifier.q.2.bias']
-                })
-            del visual_prompt
-
-        # if devit_path:
-        #     devit_ = torch.load(devit_path, map_location='cpu')
-        #     new_state_dict.update({
-        #      "per_cls_cnn.main_layers.0.0.weight": devit_['backbone.0.per_cls_cnn.main_layers.0.0.weight'], 
-        #     "per_cls_cnn.main_layers.0.0.bias": devit_['backbone.0.per_cls_cnn.main_layers.0.0.bias'],  
-        #     "per_cls_cnn.main_layers.0.1.weight": devit_['backbone.0.per_cls_cnn.main_layers.0.1.weight'],  
-        #     "per_cls_cnn.main_layers.0.1.bias": devit_['backbone.0.per_cls_cnn.main_layers.0.1.bias'],  
-        #     "per_cls_cnn.main_layers.0.1.running_mean": devit_['backbone.0.per_cls_cnn.main_layers.0.1.running_mean'],  
-        #     "per_cls_cnn.main_layers.0.1.running_var": devit_['backbone.0.per_cls_cnn.main_layers.0.1.running_var'],  
-        #     "per_cls_cnn.mask_layers.0.weight": devit_['backbone.0.per_cls_cnn.mask_layers.0.weight'],  
-        #     "per_cls_cnn.mask_layers.0.bias": devit_['backbone.0.per_cls_cnn.mask_layers.0.bias'],  
-        #     "per_cls_cnn.class_proj.weight": devit_['backbone.0.per_cls_cnn.class_proj.weight'],  
-        #     "per_cls_cnn.class_proj.bias": devit_['backbone.0.per_cls_cnn.class_proj.bias']
-        #         })
-        #     del devit_
-        
-
-        # new_state_dict.pop('attnpool.positional_embedding')
+            export = torch.load(visual_prompt_path, map_location='cpu')
+            export = export.get("model", export)
+            prefixes = ("backbone.0.", "backbone.")
+            selected = {}
+            for key, value in export.items():
+                for prefix in prefixes:
+                    if key.startswith(prefix):
+                        key = key[len(prefix):]
+                        break
+                key = key.replace("attn_pool.", "attnpool.")
+                if key.startswith(("attnpool.visual_prompt.", "attnpool.proj_", "bclassifier.")):
+                    selected[key] = value
+            if not selected:
+                raise ValueError("No prompt/module tensors found in " + visual_prompt_path)
+            new_state_dict.update(selected)
+        # Missing paper-module tensors are permitted only when that module is explicitly disabled.
+        expected = backbone.state_dict()
+        missing = set(expected) - set(new_state_dict)
+        allowed = {k for k in missing if k.startswith("bclassifier.") and not args.intra_region}
+        if missing - allowed:
+            raise RuntimeError("Missing initialization tensors: " + str(sorted(missing - allowed)))
+        for key in allowed:
+            new_state_dict[key] = expected[key]
         backbone.load_state_dict(new_state_dict)
         super().__init__(backbone, num_channels, out_indices)
         self.attn_pool = backbone.attnpool
         self.layer4 = backbone.layer4
         self.bclassifier = backbone.bclassifier
-        # ----------------------------------------
-        # self.T = backbone.T
-        # self.Tpos_emb = backbone.Tpos_emb
-        # self.Temb = backbone.Temb
-        # self.cls_input_dim = self.Temb * 2
-        # self.per_cls_cnn = backbone.per_cls_cnn
 
 
 def build_backbone(args):
@@ -217,8 +209,8 @@ def build_backbone(args):
                     out_indices=args.backbone_out_indice,
                     region_prompt_path=args.region_prompt_path,
                     visual_prompt_path=args.visual_prompt_path,
-                    # devit_path=args.devit_path,
                     pretrained=args.pretrained,
+                    args=args
                     )
     else:
         raise ValueError(f"Unsupported backbone: {args.backbone}") 
@@ -234,12 +226,10 @@ def build_backbone(args):
 class Joiner(nn.Sequential):
     def __init__(self, backbone, position_embedding):
         super().__init__(backbone, position_embedding)
-        # self.num_backbone_outs=backbone.out_indices
     def forward(self, tensor_list: NestedTensor):
         xs = self[0](tensor_list)
         pos = dict()
         for name, x in xs.items():
-            # position encoding
             pos[name] = self[1](x).to(x.tensors.dtype)
         return xs, pos
 

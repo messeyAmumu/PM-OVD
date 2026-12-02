@@ -21,6 +21,129 @@ from torchvision.ops import box_iou
 from ..transformer.base import sample_feature_rn,sample_feature_vit
 from util.misc import interpolate
 
+import torch
+from torchvision.ops import box_iou, roi_align
+
+from util.box_ops import box_cxcywh_to_xyxy
+
+@torch.no_grad()
+def sample_wrong_labels(gt_labels, num_classes, generator):
+    """
+    gt_labels: [N], -1 for unmatched proposals.
+    generator: seeded CPU generator, reused throughout evaluation.
+    """
+    if num_classes < 2:
+        raise ValueError("At least two categories are required")
+
+    labels_cpu = gt_labels.detach().cpu()
+    valid = labels_cpu >= 0
+    true_labels = labels_cpu[valid]
+
+    if (true_labels >= num_classes).any():
+        raise ValueError("GT category-channel index is out of range")
+
+    sampled = torch.randint(
+        num_classes - 1,
+        (true_labels.numel(),),
+        generator=generator,
+    )
+
+    # Map onto all category indices except the true category.
+    sampled += (sampled >= true_labels).long()
+
+    wrong_labels = labels_cpu.clone()
+    wrong_labels[valid] = sampled
+
+    return wrong_labels.to(gt_labels.device)
+
+@torch.no_grad()
+def proposal_gt_guidance(
+    coord,
+    targets,
+    grid_size=7,
+    iou_threshold=0.5,
+):
+    """
+    coord: [B, R, 4], normalized cxcywh candidate boxes.
+
+    Returns:
+        labels:  [B*R], -1 for unmatched proposals.
+        weights: [B*R, 1 + grid_size**2], global token first.
+    """
+    batch_size, num_regions, _ = coord.shape
+
+    if len(targets) != batch_size:
+        raise ValueError("targets and coord batch sizes differ")
+
+    all_labels, all_weights = [], []
+
+    for image_index, target in enumerate(targets):
+        device = coord.device
+        height, width = map(int, target["size"].tolist())
+        scale = coord.new_tensor(
+            [width, height, width, height]
+        ).float()
+
+        # Candidate and GT boxes in transformed-image pixels.
+        proposal_boxes = (
+            box_cxcywh_to_xyxy(coord[image_index]).float() * scale
+        )
+        gt_boxes = (
+            box_cxcywh_to_xyxy(
+                target["boxes"].to(device)
+            ).float() * scale
+        )
+
+        labels = torch.full(
+            (num_regions,), -1,
+            device=device, dtype=torch.long,
+        )
+        weights = torch.zeros(
+            num_regions, 1 + grid_size**2,
+            device=device, dtype=torch.float32,
+        )
+
+        if len(gt_boxes) > 0:
+            ious = box_iou(proposal_boxes, gt_boxes)
+            best_iou, matched_gt = ious.max(dim=1)
+
+            valid = best_iou >= iou_threshold
+            rows = torch.where(valid)[0]
+
+            if rows.numel() > 0:
+                gt_labels = target["labels"].to(
+                    device=device, dtype=torch.long
+                )
+                labels[rows] = gt_labels[matched_gt[rows]]
+
+                # Object masks must have undergone the image transforms.
+                object_masks = target["masks"].to(
+                    device=device, dtype=torch.float32
+                )[:, None]  # [M, 1, H, W]
+
+                # Each RoI samples its MATCHED object's mask,
+                # using the PROPOSAL box.
+                rois = torch.cat([
+                    matched_gt[rows, None].float(),
+                    proposal_boxes[rows],
+                ], dim=1)
+
+                occupancy = roi_align(
+                    object_masks,
+                    rois,
+                    output_size=(grid_size, grid_size),
+                    spatial_scale=1.0,
+                    sampling_ratio=4,
+                    aligned=True,
+                )[:, 0].flatten(1)
+
+                weights[rows, 1:] = occupancy
+
+        all_labels.append(labels)
+        all_weights.append(weights)
+
+    return torch.cat(all_labels), torch.cat(all_weights)
+
 def distance_embed(x, temperature = 10000, num_pos_feats = 128, scale=10.0):
     # x: [bs, n_dist]
     x = x[..., None] # 补充一个纬度
@@ -275,9 +398,15 @@ class OV_DQUO(nn.Module):
         else:
             if "RN" in self.args.backbone:
                 text_feature=self.classifier(categories)
+            # else:
+            #     assert self.args.pseudo_box != ""
+            #     text_feature=self.classifier[:-1] # remove wildcard embed during ovlvis inference
             else:
-                assert self.args.pseudo_box != ""
-                text_feature=self.classifier[:-1] # remove wildcard embed during ovlvis inference
+                if self.args.pseudo_box:
+                    assert self.args.pseudo_box != ""
+                    text_feature=self.classifier[:-1] # remove wildcard embed during ovlvis inference
+                else:
+                    text_feature=self.classifier
         ori_clip_features, ori_clip_pos_embeds = self.backbone(samples)
         clip_features = [
             ori_clip_features[k] for k in ori_clip_features.keys() if k != "dense" and k != "layer4"# discard dense feature layer
@@ -309,7 +438,7 @@ class OV_DQUO(nn.Module):
                 clip_pos_embeds.append(pos_l)
         # for ov dn
         if self.dn_number > 0 and self.training:
-            proj_text_feature = self.transformer.text_proj(text_feature)
+            proj_text_feature = self.transformer.text_proj(text_feature) # 101, 256
             dn_query_label, dn_query_bbox, dn_attn_mask, dn_meta = prepare_for_cdn_ov(
                 dn_args=(
                     targets,
@@ -318,8 +447,8 @@ class OV_DQUO(nn.Module):
                     self.args.dn_box_noise_scale,
                 ),
                 training=self.training,
-                num_queries=self.num_queries,
-                num_classes=len(proj_text_feature),
+                num_queries=self.num_queries, # 1000
+                num_classes=len(proj_text_feature), #101
                 text_embbeding=proj_text_feature,
                 label_enc_embbeding=self.label_enc,
             )
@@ -339,10 +468,10 @@ class OV_DQUO(nn.Module):
         ) = self.transformer(
             srcs=srcs,
             masks=masks,
-            refpoint_embed=dn_query_bbox,
+            refpoint_embed=dn_query_bbox, #  16, 200, 4
             pos_embeds=clip_pos_embeds,
-            tgt=dn_query_label,
-            attn_mask=dn_attn_mask,
+            tgt=dn_query_label, # 16, 200, 256
+            attn_mask=dn_attn_mask, # 1200, 1200
             raw_visual_feats=ori_clip_features,
             raw_text_feats=text_feature,
             targets=targets,
@@ -417,7 +546,7 @@ class OV_DQUO(nn.Module):
 
                     layer_enc_outputs_class = layer_class_embed(layer_hs_enc)
                     enc_outputs_coord.append(layer_enc_outputs_coord)
-                    enc_outputs_class.append(layer_enc_outputs_class);l,
+                    enc_outputs_class.append(layer_enc_outputs_class)
 
                 out["enc_outputs"] = [
                     {"pred_logits": a, "pred_boxes": b}
@@ -427,6 +556,7 @@ class OV_DQUO(nn.Module):
         if not self.training:
             sample_box = outputs_coord_list[-1:]
             roi_feats = []
+            wrong_class_generator = torch.Generator().manual_seed(0)
             for coord in sample_box:
                 if "RN" in self.args.backbone:
                     src_feature = ori_clip_features["layer3"] # C4 in ResNet
@@ -452,113 +582,66 @@ class OV_DQUO(nn.Module):
             clip_outputs_class = roi_features @ text_feature.t()
 
             # ----------------------------------------------------------------------------------------------
-            patched_feats = patched_feats / patched_feats.norm(dim=-1, keepdim=True)
-            patched_logits = torch.matmul(patched_feats, text_feature.t())
-            A, B = self.backbone[0].bclassifier(patched_feats, patched_logits)
+            if "RN" in self.args.backbone and getattr(self.args, "intra_region", True):
+                patched_feats = patched_feats / patched_feats.norm(dim=-1, keepdim=True)
+                patched_logits = torch.matmul(patched_feats, text_feature.t())
+                # A, B = self.backbone[0].bclassifier(patched_feats, patched_logits, None, False)
 
-            prediction_bag = torch.sum((torch.mul(B, text_feature)), dim=-1)
-            prediction_bag = prediction_bag.unflatten(0, (src_feature.tensors.size(0), -1))
+                # Set externally through your evaluation configuration.
+                use_gt_oracle = self.args.use_gt_oracle
+                guidance_class = self.args.guidance_class
+
+                gt_labels = None
+                gt_weights = None
+
+                if use_gt_oracle:
+                    if targets is None:
+                        raise ValueError(
+                            "Oracle evaluation requires validation annotations."
+                        )
+
+                    guidance_class = self.args.guidance_class
+                
+                    # coord is the SAME candidate tensor used for patched_feats.
+                    gt_labels, gt_weights = proposal_gt_guidance(
+                        coord=coord,
+                        targets=targets,
+                        grid_size=7,
+                        iou_threshold=0.5,
+                    )
+                
+
+                    if gt_weights.shape != patched_feats.shape[:2]:
+                        raise ValueError(
+                            "Proposal ordering/token count does not match patched_feats: "
+                            f"{gt_weights.shape} versus {patched_feats.shape[:2]}"
+                        )
+
+                wrong_labels = None
+
+                if use_gt_oracle and guidance_class == "incorrect":
+                    wrong_labels = sample_wrong_labels(
+                        gt_labels,
+                        num_classes=patched_logits.shape[-1],
+                        generator=wrong_class_generator,
+                    )
             
-            clip_outputs_class = (clip_outputs_class + prediction_bag) / 2. 
+                # use_gt_oracle = False
+                A, B = self.backbone[0].bclassifier(  # Replace with your actual attribute name.
+                    patched_feats,
+                    patched_logits,
+                    gt_labels=gt_labels,
+                    use_gt_oracle=use_gt_oracle,
+                    gt_token_weights=gt_weights,
+                    oracle_mode="attention",
+                    guidance_class=guidance_class,
+                    wrong_labels=wrong_labels,
+                )
 
-            # topk_values, topk_indices = torch.topk(prediction_bag, text_feature.shape[0]//1, dim=-1)
-            # # temp = torch.as_tensor(clip_outputs_class).to(torch.float32)
-            # temp = clip_outputs_class.clone().detach()
-            # bag_values = torch.gather(prediction_bag, 2, topk_indices)
-            # temp = temp.scatter_(1, topk_indices, bag_values*1000)
-            # clip_outputs_class = (clip_outputs_class + temp) / 2.
-
-
-            #---------------------------------------------------------------------------------------------------
+                prediction_bag = torch.sum((torch.mul(B, text_feature)), dim=-1)
+                prediction_bag = prediction_bag.unflatten(0, (src_feature.tensors.size(0), -1))
             
-            # values, indices = torch.max(clip_outputs_class, dim=2)
-            # class_labels = indices
-            # device = roi_features.device
-            # num_classes = text_feature.shape[0]
-            # patched_feats = patched_feats[:, 1:, ...]
-            # bs, spatial_size = patched_feats.shape[0], patched_feats.shape[1] # num_roi, spatial, dim
-            # feats = patched_feats @ text_feature.t() # 512=batch*dim, 49=spatial, classes=48
-            # roi_bs = len(patched_feats)
-            # class_topk = num_classes//3
-            # class_indices = None
-            # if class_topk < 0:
-            #     class_topk = num_classes
-            #     sample_class_enabled = False           
-            # else:
-            #     if class_topk == 0:
-            #         class_topk = num_classes
-            #     sample_class_enabled = True
-            # if sample_class_enabled:
-            #     num_active_classes = class_topk
-            #     init_scores = F.normalize(patched_feats.transpose(-2, -1).mean(2), dim=1) @ text_feature.t() #
-            #     topk_class_indices = torch.topk(init_scores, class_topk, dim=1).indices
-            #     # topk_class_indices = topk_class_indices.reshape(clip_outputs_class.shape[0], clip_outputs_class.shape[1], num_active_classes)
-
-            #     if self.training:
-            #         class_indices = []
-            #         for i in range(roi_bs):
-            #             curr_label = class_labels[i].item()
-            #             topk_class_indices_i = topk_class_indices[i].cpu()
-            #             if curr_label in topk_class_indices_i or curr_label == num_classes:
-            #                 curr_indices = topk_class_indices_i
-            #             else:
-            #                 curr_indices = torch.cat([torch.as_tensor([curr_label]), 
-            #                                     topk_class_indices_i[:-1]])
-            #             class_indices.append(curr_indices)
-            #         class_indices = torch.stack(class_indices).to(device) 
-            #     else:
-            #         class_indices = topk_class_indices
-            #     class_indices = torch.sort(class_indices, dim=1).values
-            # else:
-            #     num_active_classes = num_classes
-            # other_classes = [] 
-            # if sample_class_enabled:
-            #     indexes = torch.arange(0, num_classes, device=device)[None, None, :].repeat(bs, spatial_size, 1) # N, spatial, classes
-            #     for i in range(class_topk):
-            #         cmask = indexes != class_indices[:, i].view(-1, 1, 1)  
-            #         _ = torch.gather(feats, 2, indexes[cmask].view(bs, spatial_size, num_classes - 1)) # N x spatial x classes-1
-            #         other_classes.append(_[:, :, None, :]) 
-            # else:
-            #     for c in range(num_classes): # TODO: change to classes sampling during training for LVIS type datasets
-            #         cmask = torch.ones(num_classes, device=device, dtype=torch.bool)
-            #         cmask[c] = False
-            #         _ = feats[:, :, cmask] # N x spatial x classes-1
-            #         other_classes.append(_[:, :, None, :])
-            # other_classes = torch.cat(other_classes, dim=2)  # N x spatial x classes=topk x classes-1
-            # other_classes = other_classes.permute(0, 2, 1, 3) # N x classes x spatial x classes-1
-            # other_classes = other_classes.flatten(0, 1) # (Nxclasses) x spatial x classes-1
-            # other_classes, _ = torch.sort(other_classes, dim=-1) # N * 10, 49, (60-1)
-            # other_classes = interpolate(other_classes, self.backbone[0].T, mode='linear') # (Nxclasses) x spatial x T 转成T类, N * 10, 49, (60-1)->128维
-            # # other_classes = model.backbone[0].fc_other_class(other_classes) # (Nxclasses) x spatial x emb, 每个roi的每个topk类别，生成每个空间位置的一个特征嵌入
-            # other_classes = other_classes.permute(0, 2, 1) # (Nxclasses) x emb x spatial
-            # # (Nxclasses) x emb x S x S  
-            # inter_dist_emb = other_classes.reshape(bs * num_active_classes, -1, 7, 7) # 保持 bs * num_active_classes, 128, spatial
-            # # intra_feats = torch.gather(feats, 2, class_indices[:, None, :].repeat(1, spatial_size, 1)) if sample_class_enabled else feats
-            # # intra_dist_emb = distance_embed(intra_feats.flatten(0, 1), num_pos_feats=model.backbone[0].Tpos_emb) # (Nxspatial) x class x emb TODO: 可以再加一个 linear 层这里
-            # # intra_dist_emb = model.backbone[0].fc_intra_class(intra_dist_emb) # N, 49, 10, T=128
-            # # intra_dist_emb = intra_dist_emb.reshape(bs, spatial_size, num_active_classes, -1) # N, 49, 10, 128
-
-            # # (Nxclasses) x emb x S x S
-            # # intra_dist_emb = intra_dist_emb.permute(0, 2, 3, 1).flatten(0, 1).reshape(bs * num_active_classes, -1, 
-            #                                                                         # 7, 7)
-            # per_cls_input = torch.cat([inter_dist_emb], dim=1)
-            # # per_cls_input = torch.cat([intra_dist_emb, inter_dist_emb], dim=1)
-            # # (Nxclasses) x 1,
-            # cls_logits = self.backbone[0].per_cls_cnn(per_cls_input) 
-
-            # # N x classes
-            # if isinstance(cls_logits, list):
-            #     logits_ = [v.reshape(clip_outputs_class.shape[0], clip_outputs_class.shape[1], num_active_classes) for v in cls_logits]
-            #     temp = torch.zeros_like(logits_)
-            #     temp = temp.scatter_(1, topk_class_indices, logits_[0])
-            # else:
-            #     logits_ = cls_logits.reshape(-1, num_active_classes)
-            #     temp = torch.zeros_like(clip_outputs_class).reshape(-1, num_classes)
-            #     temp = temp.scatter_(1, topk_class_indices, logits_)
-            #     temp = temp.reshape(clip_outputs_class.shape[0], -1, num_classes)
-
-            # clip_outputs_class = 0.5 * clip_outputs_class + 0.5 * temp * 100
-
+                clip_outputs_class = (clip_outputs_class + prediction_bag) / 2. 
 
             if self.args.analysis: #  for analysis
                 out["sim_mat"] = clip_outputs_class  

@@ -1,3 +1,4 @@
+from project_paths import resource as __resource, data_root as __data_root
 ##### start DINO parameters ##### 
 param_dict_type = "default"
 lr_backbone_names = ["backbone.0"]
@@ -102,11 +103,10 @@ text_dim=640  # 640 for RN50x4
 backbone = "CLIP_RN50x4" 
 text_len = 15
 pretrained=""
-# visual_prompt_path = "/home/RN50x4_prompt_only_cp0.pth"
-visual_prompt_path = "/home/RN50x4_cp_both_549.pth"
-region_prompt_path = "/home/ov_dquo/pretrained/region_prompt_R50x4.pth"
+visual_prompt_path = __resource("assets", "k8_rn50x4.pth")
+region_prompt_path = __resource("pretrained", "region_prompt_R50x4.pth")
 backbone_out_indice=[1, 2, 3] # C3, C4, C5 
-pseudo_box = "/home/ov_dquo/ow_labels/OW_COCO_R2.json"
+pseudo_box = __resource("ow_labels", "OW_COCO_R2.json")
 in_channel=[640,1280]
 ##### end open-vocabulary training parameters ##### 
 
@@ -120,10 +120,13 @@ target_class_factor=3.0
 
 
 ##### start dataset parameters ##### 
-coco_path = "/home/ov_dquo/data"
+coco_path = __data_root()
 dataset_file = "ovcoco"
 label_version = "standard" 
 repeat_factor_sampling=False
 num_label_sampled=48 # keep compatible with ovlvis
 ##### end dataset parameters ##### 
 
+
+paper_prompt_key_path = __resource("assets", "routing_keys_k8_x4.pt")
+paper_prompt_pool_size = 8

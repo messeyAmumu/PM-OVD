@@ -222,13 +222,13 @@ def make_coco_transforms(image_set, args):
 def build(image_set, args):
     root = Path(args.lvis_path)
     assert root.exists(), f"provided LVIS path {root} does not exist"
-    PATHS = {"train": (root / "Images", 
+    PATHS = {"train": (root / "", 
                 #   root / "Annotations/lvis_v1_train_norare.json"),
-                root / "Annotations/lvis_v1_val.json"),
-                "val": (root / "Images",
-                root / "Annotations/lvis_v1_val.json"),}
+                root / "annotations/lvis_v1_val.json"),
+                "val": (root / "",
+                root / "annotations/lvis_v1_val.json"),}
     if args.label_version == 'lvis_relabel':
-        PATHS['train'] = (root/"Images",root / "Annotations/lvis_train_base_relabel.json")
+        PATHS['train'] = (root/"",root / "annotations/lvis_train_base_relabel.json")
     img_folder, ann_file = PATHS[image_set]
     dataset = LvisDetection(
         img_folder,

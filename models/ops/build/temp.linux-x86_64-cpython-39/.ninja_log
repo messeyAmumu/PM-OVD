@@ -1,9 +1,0 @@
-# ninja log v5
-0	5508	1721369393153659649	/home/ov_dquo/models/ops/build/temp.linux-x86_64-cpython-39/home/ov_dquo/models/ops/src/cpu/ms_deform_attn_cpu.o	34dda167c1583d24
-0	18225	1721369405870822139	/home/ov_dquo/models/ops/build/temp.linux-x86_64-cpython-39/home/ov_dquo/models/ops/src/cuda/ms_deform_attn_cuda.o	87d23e671a51071b
-1	18654	1721369406294860901	/home/ov_dquo/models/ops/build/temp.linux-x86_64-cpython-39/home/ov_dquo/models/ops/src/vision.o	3cc02beeea4f4ed0
-7	5687	1721469981954469661	/home/ov_dquo/models/ops/build/temp.linux-x86_64-cpython-39/home/ov_dquo/models/ops/src/cpu/ms_deform_attn_cpu.o	accc4bbc2f8ebc00
-8	18888	1721469995155675612	/home/ov_dquo/models/ops/build/temp.linux-x86_64-cpython-39/home/ov_dquo/models/ops/src/cuda/ms_deform_attn_cuda.o	d41f46736ca4e82
-8	19348	1721469995615717637	/home/ov_dquo/models/ops/build/temp.linux-x86_64-cpython-39/home/ov_dquo/models/ops/src/vision.o	f3be7777af71d8e7
-22	5193	1729812766096969077	/home/ov_dquo/models/ops/build/temp.linux-x86_64-cpython-39/home/ov_dquo/models/ops/src/cpu/ms_deform_attn_cpu.o	accc4bbc2f8ebc00
-22	17806	1729812778706115008	/home/ov_dquo/models/ops/build/temp.linux-x86_64-cpython-39/home/ov_dquo/models/ops/src/vision.o	f3be7777af71d8e7

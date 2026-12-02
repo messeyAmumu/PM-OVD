@@ -1,0 +1,46 @@
+{
+  "checkpoints/OVDQUO_RN50_COCO.pth": {
+    "url": "https://drive.google.com/file/d/17Nlo0V4jrJz0bNvivfFXcOcaYZq-Up3x/view",
+    "group": "detectors",
+    "source": "official OV-DQUO checkpoint"
+  },
+  "checkpoints/OVDQUO_RN50x4_COCO.pth": {
+    "url": "https://drive.google.com/file/d/1bDxIj1spUmqrMRNHGzK5TZd9uhL9T1KG/view",
+    "group": "detectors",
+    "source": "official OV-DQUO checkpoint"
+  },
+  "checkpoints/OVDQUO_ViT-B16_LVIS.pth": {
+    "url": "https://drive.google.com/file/d/15bVUiHP14ChzLGzU3DA_4J7O1vaox51a/view",
+    "group": "detectors",
+    "source": "official OV-DQUO checkpoint"
+  },
+  "checkpoints/OVDQUO_ViT-L14_LVIS.pth": {
+    "url": "https://drive.google.com/file/d/1yQfWsoW9meZtKWhs2e9S9EPwi8lxqJei/view",
+    "group": "detectors",
+    "source": "official OV-DQUO checkpoint"
+  },
+  "assets/k8_rn50.pth": {
+    "url": "https://drive.google.com/file/d/1hasvZB-beTYcOgwqGv1IdDi7uCxfah3o/view",
+    "group": "modules",
+    "sha256": "cd59a1dbf1fd33adf797176615ce7e79dbd46bb50fd9208f476c3f3dc6196857",
+    "bytes": 22056941
+  },
+  "assets/k8_rn50x4.pth": {
+    "url": "https://drive.google.com/file/d/1EksIHsVdDr4sekEC1zPbj1TaOIRSAF-0/view",
+    "group": "modules",
+    "sha256": "313a58b9b5cecdddb300677914857334957152e318b02da8c1ba3a3490cd73a0",
+    "bytes": 36157410
+  },
+  "assets/routing_keys_k8.pt": {
+    "url": "https://drive.google.com/file/d/1c7XoGSlz03WnGVR3XXML4iILNi43HbXm/view",
+    "group": "modules",
+    "sha256": "39a80f1a23794d2c502245119be6485cd329eb030d261c2ae5c7e8662c31598e",
+    "bytes": 66756
+  },
+  "assets/routing_keys_k8_x4.pt": {
+    "url": "https://drive.google.com/file/d/1bi79b3su3XqQOwUkGCxgXPcDAwszshaR/view",
+    "group": "modules",
+    "sha256": "6ea0f8530d0493a93c0a3bd7c2ef3c505adecc293048f293f89cef392ecbfdf4",
+    "bytes": 83155
+  }
+}

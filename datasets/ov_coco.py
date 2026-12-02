@@ -117,9 +117,9 @@ class ConvertCocoPolysToMask(object):
         classes = torch.tensor(classes, dtype=torch.int64)
         pseudo_mask= torch.tensor(pseudo_mask, dtype=torch.int64)
         weight= torch.tensor(weight, dtype=torch.float32)
-        if self.return_masks:
-            segmentations = [obj["segmentation"] for obj in anno]
-            masks = convert_coco_poly_to_mask(segmentations, h, w)
+        # if self.return_masks:
+        segmentations = [obj["segmentation"] for obj in anno]
+        masks = convert_coco_poly_to_mask(segmentations, h, w)
 
         keypoints = None
         if anno and "keypoints" in anno[0]:
@@ -134,8 +134,8 @@ class ConvertCocoPolysToMask(object):
         classes = classes[keep]
         pseudo_mask=pseudo_mask[keep]
         weight=weight[keep]
-        if self.return_masks:
-            masks = masks[keep]
+        # if self.return_masks:
+        masks = masks[keep]
         if keypoints is not None:
             keypoints = keypoints[keep]
         target = {}
@@ -149,8 +149,8 @@ class ConvertCocoPolysToMask(object):
                 target["labels"][idx] = (
                     self.map[label.item()] if label.item() >= 0 else label.item()
                 )
-        if self.return_masks:
-            target["masks"] = masks
+        # if self.return_masks:
+        target["masks"] = masks
         target["image_id"] = image_id
         if keypoints is not None:
             target["keypoints"] = keypoints
@@ -165,6 +165,39 @@ class ConvertCocoPolysToMask(object):
         target["size"] = torch.as_tensor([int(h), int(w)])
         return image, target
 
+
+# def make_coco_transforms(image_set, args): # for trans
+
+#     MEAN = [0.485, 0.456, 0.406]
+#     STD = [0.229, 0.224, 0.225]
+#     normalize = T.Compose([T.ToTensor(), T.Normalize(MEAN, STD)])
+#     if image_set == "train":
+#         return T.Compose(
+#             [
+#                 T.RandomHorizontalFlip(),
+#                 T.RandomSelect(
+#                     T.RandomResize([args.resolution[0]], max_size=args.resolution[1]),
+#                     T.Compose(
+#                         [
+#                             T.RandomResize([400, 500, 600]),
+#                             T.RandomSizeCrop(384, 600),
+#                             T.RandomResize([args.resolution[0]], max_size=args.resolution[1]),
+#                         ]
+#                     ),
+#                 ),
+#                 normalize,
+#             ]
+#         )
+
+#     if image_set == "val":
+#         return T.Compose(
+#             [
+#                  T.RandomResize([args.resolution[0]], max_size=args.resolution[1]),
+#                 normalize,
+#             ]
+#         )
+
+#     raise ValueError(f"unknown {image_set}")
 
 def make_coco_transforms(image_set, args):
     MEAN = [0.48145466, 0.4578275, 0.40821073]
@@ -205,12 +238,14 @@ def build(image_set, args):
     if args.label_version=="standard":
         PATHS = {
             "train": (
-                root / "Images/train2017",
-                root / "Annotations" / f"{mode}_train2017_base.json",
+                root / "train2017",
+                root / "annotations" / f"{mode}_train2017_base.json",
             ),
             "val": (
-                root / "Images/val2017",
-                root / "Annotations" / f"{mode}_val2017_basetarget.json",
+                # root / "val", #obj365
+                # root / "annotations" / f"val.json", # obj365
+                root / "val2017",
+                root / "annotations" / f"{mode}_val2017_basetarget.json",
             ),
         }
     elif args.label_version == "custom":

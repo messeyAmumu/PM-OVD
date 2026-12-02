@@ -403,6 +403,9 @@ def sample_feature_rn(
         reso = 18
     else:
         reso = 14
+        # reso = 10
+        # reso = 18
+        # reso = 6
     if extra_conv:
         roi_features = torchvision.ops.roi_align(
             features,

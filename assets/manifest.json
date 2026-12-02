@@ -1,0 +1,22 @@
+{
+  "routing_keys_k8.pt": {
+    "source": "/home/third_paper/routing_keys_k8.pt",
+    "sha256": "39a80f1a23794d2c502245119be6485cd329eb030d261c2ae5c7e8662c31598e",
+    "bytes": 66756
+  },
+  "routing_keys_k8_x4.pt": {
+    "source": "/home/third_paper/routing_keys_k8_x4.pt",
+    "sha256": "6ea0f8530d0493a93c0a3bd7c2ef3c505adecc293048f293f89cef392ecbfdf4",
+    "bytes": 83155
+  },
+  "k8_rn50.pth": {
+    "source": "/home/third_paper/my_cora_region_logs/k8_gt_oracle_05.pth",
+    "sha256": "cd59a1dbf1fd33adf797176615ce7e79dbd46bb50fd9208f476c3f3dc6196857",
+    "bytes": 22056941
+  },
+  "k8_rn50x4.pth": {
+    "source": "/home/third_paper/my_cora_region_logs/k8_rnx4_04.pth",
+    "sha256": "313a58b9b5cecdddb300677914857334957152e318b02da8c1ba3a3490cd73a0",
+    "bytes": 36157410
+  }
+}

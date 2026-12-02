@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+*.so
+*.pth
+*.pt
+outputs/
+logs/
+nohup.out
+data/
+pretrained/
+checkpoints/
+ow_labels/

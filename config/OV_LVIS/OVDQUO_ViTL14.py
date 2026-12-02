@@ -1,3 +1,4 @@
+from project_paths import resource as __resource, data_root as __data_root
 ##### start DINO parameters ##### 
 param_dict_type = "default"
 lr_backbone_names = ["backbone.0"]
@@ -99,12 +100,12 @@ modelname = "ov_dquo"
 text_dim=768 # 768 for vit-l 14 
 lr_backbone = 1e-5   # for transposed convolution in backbone 
 backbone = "EVA02-CLIP-L-14-336"  
-pretrained = "/home/ov_dquo/pretrained/eva_vitl14_lvis_clipself_patches.pt"
-text_embed="/home/ov_dquo/pretrained/lvis_with_background_evaclip_vitl14x336.pt"
-all_classes="/home/ov_dquo/pretrained/lvis_v1_all_classes.json"
+pretrained = __resource("pretrained", "eva_vitl14_lvis_clipself_patches.pt")
+text_embed=__resource("pretrained", "lvis_with_background_evaclip_vitl14x336.pt")
+all_classes=__resource("pretrained", "lvis_v1_all_classes.json")
 backbone_out_indice=[10, 14, 23]
-pseudo_box = "/home/ov_dquo/ow_labels/OW_LVIS_R3.json"
-object_embbed="/home/ov_dquo/pretrained/vitl14_object_embbed.pt"
+pseudo_box = __resource("ow_labels", "OW_LVIS_R3.json")
+object_embbed=__resource("pretrained", "vitl14_object_embbed.pt")
 resolution=[896,896]
 in_channel=[1024, 1024, 1024]
 ##### end open-vocabulary training parameters ##### 
@@ -119,11 +120,17 @@ target_class_factor=8.0
 
 
 ##### start dataset parameters ##### 
-lvis_path="/home/ov_dquo/data"
-label_version = "" # whether using relabeled annotations
-dataset_file = "ovlvis"
+# label_version = "" # whether using relabeled annotations
+# dataset_file = "ovlvis"
+# label_map=True
+
+
 repeat_factor_sampling=True
 repeat_threshold=0.001
-label_map=True
 num_label_sampled=100
 ##### end dataset parameters ##### 
+
+label_map=True
+coco_path = __data_root()
+dataset_file = "ovlvis"
+label_version = "standard" 

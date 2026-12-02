@@ -3,7 +3,11 @@ import functools
 import logging
 import os
 import sys
-from termcolor import colored
+try:
+    from termcolor import colored
+except ImportError:
+    def colored(text, *args, **kwargs):
+        return text
 
 
 class _ColorfulFormatter(logging.Formatter):

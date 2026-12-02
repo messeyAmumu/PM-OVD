@@ -7,7 +7,6 @@ import json
 import math
 import os
 import random
-import cv2
 import sys
 from typing import Iterable
 from util import box_ops
@@ -22,7 +21,50 @@ from lvis import LVISEval, LVISResults
 from util.box_ops import box_cxcywh_to_xyxy
 import cv2
 
+COCO_OVD_NOVEL_CATEGORIES = [
+    "airplane",
+    "bus",
+    "cat",
+    "dog",
+    "cow",
+    "elephant",
+    "umbrella",
+    "tie",
+    "snowboard",
+    "skateboard",
+    "cup",
+    "knife",
+    "cake",
+    "couch",
+    "keyboard",
+    "sink",
+    "scissors",
+]
 
+def plot_one_box(x, img, color=None, label=None, line_thickness=1, cls_type=None):
+    tl = round(0.002 * (img.shape[0] + img.shape[1]) / 2) + 1
+    # color = [random.randint(0, 255) for _ in range(3)]
+    # 根据 base / novel 设置颜色，OpenCV 使用 BGR
+    # print(cls_type)
+    if cls_type == "base" or cls_type == "c" or cls_type == "f":
+        color = (180, 170, 40)      # 青绿色
+        # color = (255, 0, 0)      # blue
+    elif cls_type == "novel" or cls_type == "r":
+        color = (60, 100, 230)      # 橙红色
+        # color = (0, 0, 255)      # red
+    elif color is None:
+        color = [random.randint(0, 255) for _ in range(3)]
+    
+    
+    c1, c2 = (int(x[0]), int(x[1])), (int(x[2]), int(x[3]))
+    cv2.rectangle(img, c1, c2, color, thickness=tl, lineType=cv2.LINE_AA)
+    if label:
+        tf = min(tl - 1, 1)
+        t_size = cv2.getTextSize(label, 0, fontScale=tl / 5, thickness=tf)[0]
+        c2 = c1[0] + t_size[0], c1[1] - t_size[1] - 3
+        cv2.rectangle(img, c1, c2, color, -1, cv2.LINE_AA)  # filled
+        cv2.putText(img, label, (c1[0], c1[1] - 2), 0, tl / 5, [225, 255, 255], thickness=tf, lineType=cv2.LINE_AA)
+        
 def generate_deterministic_rand(num):
     prev_state = random.getstate()
     random.seed(num)
@@ -170,18 +212,6 @@ def train_one_epoch(
         resstat.update({f"weight_{k}": v for k, v in criterion.weight_dict.items()})
     return resstat
 
-def plot_one_box(x, img, color=None, label=None, line_thickness=1):
-    tl = round(0.002 * (img.shape[0] + img.shape[1]) / 2) + 1
-    color = [random.randint(0, 255) for _ in range(3)]
-    c1, c2 = (int(x[0]), int(x[1])), (int(x[2]), int(x[3]))
-    cv2.rectangle(img, c1, c2, color, thickness=tl, lineType=cv2.LINE_AA)
-    if label:
-        tf = min(tl - 1, 1)
-        t_size = cv2.getTextSize(label, 0, fontScale=tl / 5, thickness=tf)[0]
-        c2 = c1[0] + t_size[0], c1[1] - t_size[1] - 3
-        cv2.rectangle(img, c1, c2, color, -1, cv2.LINE_AA)  # filled
-        cv2.putText(img, label, (c1[0], c1[1] - 2), 0, tl / 5, [225, 255, 255], thickness=tf, lineType=cv2.LINE_AA)
-
 
 @torch.no_grad()
 def evaluate(
@@ -277,48 +307,73 @@ def evaluate(
                         temp["category_id"] = label2cat[temp["category_id"]]
                     lvis_results.append(temp)
             
-            # # -----------------------------visualize-----------------------------
-            # save_dir = os.path.join(args.output_dir, 'visualize')
-            # if not os.path.exists(save_dir):
-            #     os.makedirs(save_dir)
-            # # imgs = [25228, 23359, 55299, 167540, 186345, 299609, 300659, 397639, 402118, 433134, 537153, 553221, 559099, 570756, 508101, 
-            # #         389532, 570756, 553221, 186345, 336309]
+        #     # -----------------------------visualize-----------------------------
+        #     save_dir = os.path.join(args.output_dir, 'visualize')
+        #     if not os.path.exists(save_dir):
+        #         os.makedirs(save_dir)
+        #     # imgs = [25228, 23359, 55299, 167540, 186345, 299609, 300659, 397639, 402118, 433134, 537153, 553221, 559099, 570756, 508101, 
+        #     #         389532, 570756, 553221, 186345, 336309]
             
-            # # -----------------------------for gt-----------------------------
-            # labels = [target['labels'] for target in targets]
-            # category = [[data_loader.dataset.all_categories[label2cat[int(i)]] for i in label] for label in labels]
-            # gt_boxes = [box_cxcywh_to_xyxy(target['boxes']) for target in targets]
-            # for i in range(len(gt_boxes)):
-            #     gt_boxes[i][:,[0,2]] = gt_boxes[i][:,[0,2]] * orig_target_sizes[i][1]
-            #     gt_boxes[i][:,[1,3]] = gt_boxes[i][:,[1,3]] * orig_target_sizes[i][0]
+        #     # -----------------------------for gt-----------------------------
+        #     labels = [target['labels'] for target in targets]
+        #     category = [[data_loader.dataset.all_categories[label2cat[int(i)]] for i in label] for label in labels]
+        #     gt_boxes = [box_cxcywh_to_xyxy(target['boxes']) for target in targets]
+        #     for i in range(len(gt_boxes)):
+        #         gt_boxes[i][:,[0,2]] = gt_boxes[i][:,[0,2]] * orig_target_sizes[i][1]
+        #         gt_boxes[i][:,[1,3]] = gt_boxes[i][:,[1,3]] * orig_target_sizes[i][0]
                 
-            # for idx, (target, result, gt_box) in enumerate(zip(targets, results, gt_boxes)):
-            #     # if len(gt_box) > 3:
-            #         # continue
-            #     # else:
-            #     path = os.path.join(args.lvis_path, 'Images', data_loader.dataset.lvis.imgs[int(target['image_id'][0])]['coco_url'].split('/', 3)[-1])
-            #     # print(path)
-            #     img = cv2.imread(path)
-            #     for score, label, box in zip(result['scores'][:15], result['labels'][:15], result['boxes'][:15]):
-            #         class_id = int(label)
-            #         label = data_loader.dataset.all_categories[label2cat[int(class_id)]]
-            #         text = f"{label}"
-            #         # text = f"{label} {score:.3f}"
-            #         # print(text)
-            #         # box[box<0] = 0
-            #         # box[0::2][box[0::2]>img.shape[0]] = img.shape[0]
-            #         # box[1::2][box[1::2]>img.shape[1]] = img.shape[1]
-            #         if score > 0.35:
-            #             plot_one_box(box, img, label=text)
-            #     cv2.imwrite(os.path.join(save_dir, str(int(target['image_id'][0])) + '_pred' + '.png'), img)
+        #     for idx, (target, result, gt_box) in enumerate(zip(targets, results, gt_boxes)):
+        #         # if len(gt_box) > 3:
+        #             # continue
+        #         # else:
+        #         path = os.path.join(args.lvis_path, data_loader.dataset.lvis.imgs[int(target['image_id'][0])]['coco_url'].split('/', 3)[-1])
+        #         # print(path)
+        #         img = cv2.imread(path)
+        #         has_valid_rare = False
+        #         valid_boxes = []
 
-            #     # img = cv2.imread(path)
-            #     # for i, x in enumerate(gt_box):
-            #     #     label = str(category[idx][i])
-            #     #     text = f"{label}"
-            #     #     # print(text)
-            #     #     plot_one_box(x, img, label=text)
-            #     # cv2.imwrite(os.path.join(save_dir, str(int(target['image_id'][0])) + '_gt' '.png'), img)
+        #         for score, label, box in zip(result['scores'][:15], result['labels'][:15], result['boxes'][:15]):
+        #             class_id = int(label)
+        #             cat_id = label2cat[int(class_id)]
+        #             cls_type = base_ds.cats[cat_id]['frequency']
+        #             label = data_loader.dataset.all_categories[cat_id]
+        #             # text = f"{label} {score:.3f}"
+        #             # print(text)
+        #             # box[box<0] = 0
+        #             # box[0::2][box[0::2]>img.shape[0]] = img.shape[0]
+        #             # box[1::2][box[1::2]>img.shape[1]] = img.shape[1]
+        #             if score <= 0.3:
+        #                 continue
+                    
+        #              # 记录超过阈值的框
+        #             valid_boxes.append((box, score, class_id, cat_id, cls_type, label))
+
+        #             # 只要有一个 rare 且 score 超过阈值，就允许保存这张图
+        #             if cls_type == "r":
+        #                 has_valid_rare = True
+                
+        #         if not has_valid_rare:
+        #             continue
+                
+        #         plot = 0
+
+        #         for box, score, class_id, cat_id, cls_type, label in valid_boxes:
+        #             text = f"{label}"
+        #             plot_one_box(box, img, label=text, cls_type=cls_type)
+        #             plot = 1
+                        
+        #         if plot == 1:
+        #             cv2.imwrite(os.path.join(save_dir, str(int(target['image_id'][0])) + '_pred' + '.png'), img)
+
+        #             img = cv2.imread(path)
+        #             for i, x in enumerate(gt_box):
+        #                 label = str(category[idx][i])
+        #                 cat_id = data_loader.dataset.category_ids[label]
+        #                 cls_type = base_ds.cats[cat_id]['frequency']
+        #                 text = f"{label}"
+        #                 # print(text)
+        #                 plot_one_box(x, img, label=text, cls_type=cls_type)
+        #             cv2.imwrite(os.path.join(save_dir, str(int(target['image_id'][0])) + '_gt' '.png'), img)
             
         else:
             res = {
@@ -328,47 +383,85 @@ def evaluate(
             if coco_evaluator is not None:
                 coco_evaluator.update(res)
             
-            # # -----------------------------visualize-----------------------------
-            # save_dir = os.path.join(args.output_dir, 'visualize')
-            # if not os.path.exists(save_dir):
-            #     os.makedirs(save_dir)
-            # # imgs = [25228, 23359, 55299, 167540, 186345, 299609, 300659, 397639, 402118, 433134, 537153, 553221, 559099, 570756, 508101, 
-            # #         389532, 570756, 553221, 186345, 336309]
-            # # -----------------------------for gt-----------------------------
-            # labels = [target['labels'] for target in targets]
-            # category = [[coco_evaluator.coco_gt.cats[coco_evaluator.label2catid[int(i)]]['name'] for i in label] for label in labels]
-            # gt_boxes = [box_cxcywh_to_xyxy(target['boxes']) for target in targets]
-            # for i in range(len(gt_boxes)):
-            #     gt_boxes[i][:,[0,2]] = gt_boxes[i][:,[0,2]] * orig_target_sizes[i][1]
-            #     gt_boxes[i][:,[1,3]] = gt_boxes[i][:,[1,3]] * orig_target_sizes[i][0]
+        #     # -----------------------------visualize-----------------------------
+        #     save_dir = os.path.join(args.output_dir, 'visualize')
+        #     if not os.path.exists(save_dir):
+        #         os.makedirs(save_dir)
+        #     # imgs = [25228, 23359, 55299, 167540, 186345, 299609, 300659, 397639, 402118, 433134, 537153, 553221, 559099, 570756, 508101, 
+        #     #         389532, 570756, 553221, 186345, 336309]
+        #     # -----------------------------for gt-----------------------------
+        #     labels = [target['labels'] for target in targets]
+        #     category = [[coco_evaluator.coco_gt.cats[coco_evaluator.label2catid[int(i)]]['name'] for i in label] for label in labels]
+        #     gt_boxes = [box_cxcywh_to_xyxy(target['boxes']) for target in targets]
+        #     for i in range(len(gt_boxes)):
+        #         gt_boxes[i][:,[0,2]] = gt_boxes[i][:,[0,2]] * orig_target_sizes[i][1]
+        #         gt_boxes[i][:,[1,3]] = gt_boxes[i][:,[1,3]] * orig_target_sizes[i][0]
                 
-            # for idx, (target, result, gt_box) in enumerate(zip(targets, results, gt_boxes)):
-            #     # if len(gt_box) > 3:
-            #         # continue
-            #     # else:
-            #     path = os.path.join(args.coco_path, 'Images', 'val2017', data_loader.dataset.coco.imgs[int(target['image_id'][0])]['file_name'])
-            #     # print(path)
-            #     img = cv2.imread(path)
-            #     for score, label, box in zip(result['scores'][:15], result['labels'][:15], result['boxes'][:15]):
-            #         class_id = int(label)
-            #         label = coco_evaluator.coco_gt.cats[coco_evaluator.label2catid[int(class_id)]]['name']
-            #         text = f"{label}"
-            #         # text = f"{label} {score:.3f}"
-            #         # print(text)
-            #         # box[box<0] = 0
-            #         # box[0::2][box[0::2]>img.shape[0]] = img.shape[0]
-            #         # box[1::2][box[1::2]>img.shape[1]] = img.shape[1]
-            #         if score > 0.4:
-            #             plot_one_box(box, img, label=text)
-            #     cv2.imwrite(os.path.join(save_dir, str(int(target['image_id'][0])) + '_pred' + '.png'), img)
+        #     for idx, (target, result, gt_box) in enumerate(zip(targets, results, gt_boxes)):
+        #         # if len(gt_box) > 3:
+        #             # continue
+        #         # else: COCO_OVD_NOVEL_CATEGORIES
+        #         path = os.path.join(args.coco_path, 'val', data_loader.dataset.coco.imgs[int(target['image_id'][0])]['file_name'])
+        #         # path = os.path.join(args.coco_path, 'val2017', data_loader.dataset.coco.imgs[int(target['image_id'][0])]['file_name'])
+        #         # print(path)
+        #         img = cv2.imread(path)
+        #         has_valid_rare = False
+        #         valid_boxes = []
+        #         for score, label, box in zip(result['scores'][:15], result['labels'][:15], result['boxes'][:15]):
+        #             class_id = int(label)
+        #             cat_id = coco_evaluator.label2catid[int(class_id)]
+        #             label = coco_evaluator.coco_gt.cats[cat_id]['name']
+        #             # if label in COCO_OVD_NOVEL_CATEGORIES:
+        #             #     cls_type = 'novel'
+        #             # else:
+        #             #     cls_type = 'base'
+        #             cls_type = 'base'
+                        
+                    
+        #             if score <= 0.2:
+        #                 continue
+                    
+        #              # 记录超过阈值的框
+        #             valid_boxes.append((box, score, class_id, cat_id, cls_type, label))
 
-            #     # img = cv2.imread(path)
-            #     # for i, x in enumerate(gt_box):
-            #     #     label = str(category[idx][i])
-            #     #     text = f"{label}"
-            #     #     # print(text)
-            #     #     plot_one_box(x, img, label=text)
-            #     # cv2.imwrite(os.path.join(save_dir, str(int(target['image_id'][0])) + '_gt' '.png'), img)
+        #             # 只要有一个 rare 且 score 超过阈值，就允许保存这张图
+        #             # if cls_type == "novel":
+        #             #     has_valid_rare = True
+                
+        #         # if not has_valid_rare:
+        #         #     continue
+                
+        #         plot = 0
+
+        #         for box, score, class_id, cat_id, cls_type, label in valid_boxes:
+        #             text = f"{label}"
+        #             plot_one_box(box, img, label=text, cls_type=cls_type)
+        #             plot = 1
+                    
+        #             # text = f"{label}"
+        #             # text = f"{label} {score:.3f}"
+        #             # print(text)
+        #             # box[box<0] = 0
+        #             # box[0::2][box[0::2]>img.shape[0]] = img.shape[0]
+        #             # box[1::2][box[1::2]>img.shape[1]] = img.shape[1]
+        #             # if score > 0.4:
+        #             #     plot_one_box(box, img, label=text, cls_type=cls_type)
+        #         if plot == 1:
+        #             cv2.imwrite(os.path.join(save_dir, str(int(target['image_id'][0])) + '_pred' + '.png'), img)
+
+        #             img = cv2.imread(path)
+        #             for i, x in enumerate(gt_box):
+        #                 label = str(category[idx][i])
+                        
+        #                 # if label in COCO_OVD_NOVEL_CATEGORIES:
+        #                 #     cls_type = 'novel'
+        #                 # else:
+        #                 #     cls_type = 'base'
+        #                 cls_type = 'base'
+        #                 text = f"{label}"
+        #                 # print(text)
+        #                 plot_one_box(x, img, label=text, cls_type=cls_type)
+        #             cv2.imwrite(os.path.join(save_dir, str(int(target['image_id'][0])) + '_gt' '.png'), img)
     
         _cnt += 1
         if args.debug:
@@ -403,6 +496,9 @@ def evaluate(
     
     else:
         print("Averaged stats:", metric_logger)
+        print("Evaluator image count:", len(coco_evaluator.img_ids))
+        for iou_type, batches in coco_evaluator.eval_imgs.items():
+            print(f"IoU type: {iou_type}, stored evaluation batches: {len(batches)}")
         if coco_evaluator is not None:
             coco_evaluator.synchronize_between_processes()
         # accumulate predictions from all images

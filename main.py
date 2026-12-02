@@ -1,5 +1,9 @@
 # Copyright (c) 2022 IDEA. All Rights Reserved.
 # ------------------------------------------------------------------------
+import sys
+from pathlib import Path
+from project_paths import ROOT, resource
+sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 import argparse
 import datetime
 import json
@@ -9,7 +13,7 @@ from pathlib import Path
 import os, sys
 import numpy as np
 from datasets.distributed_weighted_sampler import DistributedWeightedSampler
-from custom_tools.log_excel import Log_excel
+
 import torch
 from torch.utils.data import DataLoader, DistributedSampler
 from util.get_param_dicts import get_param_dict
@@ -21,42 +25,37 @@ import datasets
 from datasets import build_dataset, get_coco_api_from_dataset
 from engine import evaluate, train_one_epoch
 
+torch.backends.cuda.enable_flash_sdp(False)
+torch.backends.cuda.enable_mem_efficient_sdp(False)
+torch.backends.cuda.enable_math_sdp(True)
 
 def get_args_parser():
     parser = argparse.ArgumentParser("Set transformer detector", add_help=False)
-    # parser.add_argument("--config_file", type=str, default="/home/ov_dquo/config/OV_LVIS/OVDQUO_ViTB16.py")
-    # parser.add_argument("--config_file", type=str, default="/home/ov_dquo/config/OV_LVIS/OVDQUO_ViTL14.py")
-    parser.add_argument("--config_file", type=str, default="/home/ov_dquo/config/OV_COCO/OVDQUO_RN50x4.py")
-    # parser.add_argument("--config_file", type=str, default="/home/ov_dquo/config/OV_COCO/OVDQUO_RN50.py")
+    parser.add_argument("--config_file", type=str, default=str(ROOT / "config/OV_COCO/OVDQUO_RN50.py"))
     parser.add_argument(
         "--options",
         nargs="+",
         action=DictAction,
-        default={"batch_size":16},
+        default={"batch_size":1},
         help="override some settings in the used config, the key-value pair "
         "in xxx=yyy format will be merged into config file.",
-    )  
+    )
     # training parameters
-    # parser.add_argument("--output_dir", default="/home/ov_dquo/logs/vitl_ovlvis_train/train0927", help="path where to save, empty for no saving")
-    # parser.add_argument("--output_dir", default="/home/ov_dquo/logs/vitl_ovlvis_eval/test0930_cp5", help="path where to save, empty for no saving")
-    # parser.add_argument("--output_dir", default="/home/ov_dquo/logs/vitb_ovlvis_eval/1004_test_cp03_bs16", help="path where to save, empty for no saving")
-    # parser.add_argument("--output_dir", default="/home/ov_dquo/logs/vitb_ovlvis_train/train1002_cp5", help="path where to save, empty for no saving")
-    # parser.add_argument("--output_dir", default="/home/ov_dquo/logs/r50x4_ovcoco_eval", help="path where to save, empty for no saving")
-    parser.add_argument("--output_dir", default="/home/ov_dquo/logs/r50_ovcoco/1218_test_both_rn50x4", help="path where to save, empty for no saving")
-    # parser.add_argument("--output_dir", default="/home/ov_dquo/logs/r50_ovcoco/1017_ablation_RN50_bc_dim_512_cp1", help="path where to save, empty for no saving")
+    parser.add_argument("--output_dir", default=str(ROOT / "outputs/train_rn50"), help="path where to save, empty for no saving")
     parser.add_argument("--device", default="cuda", help="device to use for training / testing")
+    parser.add_argument("--guidance_class", default="correct")
     parser.add_argument("--seed", default=42, type=int)
-    # parser.add_argument("--resume", default="/home/ov_dquo/logs/vitb_ovlvis_train/train0931/checkpoint0003.pth", help="resume from checkpoint")
-    # parser.add_argument("--resume", default="/home/ov_dquo/logs/vitl_ovlvis_train/train0930/checkpoint0009.pth", help="resume from checkpoint")
-    # parser.add_argument("--resume", default="/home/ov_dquo/logs/r50_ovcoco/prompt_bc_first_conv/checkpoint0004.pth", help="resume from checkpoint")
+    parser.add_argument('--topk', default=50, type=int)
+    parser.add_argument("--use_gt_oracle", action="store_true", default=False)
+    parser.add_argument('--prompt_key_path', default='', type=str)
+    parser.add_argument('--pool_size', default=8, type=int)
     # parser.add_argument("--resume", default="", help="resume from checkpoint")
-    parser.add_argument("--resume", default="/home/ov_dquo/ckpt/OVDQUO_RN50x4_COCO.pth", help="resume from checkpoint")
-    # parser.add_argument("--resume", default="/home/ov_dquo/ckpt/OVDQUO_RN50_COCO.pth", help="resume from checkpoint")
-    # parser.add_argument("--resume", default="/home/ov_dquo/ckpt/OVDQUO_ViT-B16_LVIS.pth", help="resume from checkpoint")
-    # parser.add_argument("--resume", default="/home/ov_dquo/ckpt/OVDQUO_ViT-L14_LVIS.pth", help="resume from checkpoint")
+    parser.add_argument("--resume", default=resource("checkpoints", "OVDQUO_RN50_COCO.pth"), help="resume from checkpoint")
+    parser.add_argument("--resume-training", action="store_true")
     parser.add_argument("--start_epoch", default=0, type=int, metavar="N", help="start epoch")
     # parser.add_argument("--eval", action="store_true")
-    parser.add_argument("--eval", action="store_true", default=True)
+    parser.add_argument("--eval", action="store_true", default=False)
+    parser.add_argument("--intra-region", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--num_workers", default=4, type=int)
     parser.add_argument("--debug", action="store_true")
     parser.add_argument("--find_unused_params", action="store_true")
@@ -103,6 +102,8 @@ def main(args):
             setattr(args, k, v)
         else:
             raise ValueError("Key {} can used by args only".format(k))
+    args.pool_size = getattr(args, "paper_prompt_pool_size", args.pool_size)
+    args.prompt_key_path = args.prompt_key_path or getattr(args, "paper_prompt_key_path", "")
     # update some new args temporally
     if not getattr(args, "use_ema", None):
         args.use_ema = False
@@ -147,14 +148,6 @@ def main(args):
                 break
         return out
 
-    prompt_names = []
-    # prompt_names.append('transformer')
-    # prompt_names.append('input_proj')
-    # prompt_names.append('label_enc')
-    for k, v in model.named_parameters():
-        if match_keywords(k, prompt_names):
-            print(k)
-            v.requires_grad = False
     
     prompt_names = []
     # prompt_names.append('bclassifier')
@@ -195,7 +188,7 @@ def main(args):
     )
     dataset_val = build_dataset(image_set="val", args=args)
 
-    if args.debug:
+    if args.eval or args.debug:
         dataset_train = dataset_val
     else:
         dataset_train = build_dataset(image_set='train', args=args)
@@ -221,7 +214,7 @@ def main(args):
     )
     data_loader_val = DataLoader(
         dataset_val,
-        4,
+        args.batch_size,
         sampler=sampler_val,
         drop_last=False,
         collate_fn=utils.CollateFn(args.resolution) if "EVA" in args.backbone else utils.collate_fn,
@@ -240,9 +233,17 @@ def main(args):
 
     if args.resume:
         checkpoint = torch.load(args.resume, map_location="cpu")
+        # checkpoint["model"].pop('backbone.0.attn_pool.positional_embedding')
+        # checkpoint['model'].update({
+        #         'backbone.0.attn_pool.positional_embedding': model.backbone[0].attn_pool.positional_embedding,
+        #             })
         model_without_ddp.load_state_dict(checkpoint["model"], strict=False)
         if args.use_ema:
             if "ema_model" in checkpoint:
+                # checkpoint["ema_model"].pop('backbone.0.attn_pool.positional_embedding')
+                # checkpoint['ema_model'].update({
+                # 'backbone.0.attn_pool.positional_embedding': model.backbone[0].attn_pool.positional_embedding,
+                #     })
                 ema_m.module.load_state_dict(
                     utils.clean_state_dict(checkpoint["ema_model"]), strict=False
                 )
@@ -250,14 +251,14 @@ def main(args):
                 del ema_m
                 ema_m = ModelEma(model, args.ema_decay)
         if (
-            not args.eval
+            args.resume_training and not args.eval
             and "optimizer" in checkpoint
             and "lr_scheduler" in checkpoint
             and "epoch" in checkpoint
         ):
-            # optimizer.load_state_dict(checkpoint["optimizer"])
+            optimizer.load_state_dict(checkpoint["optimizer"])
             lr_scheduler.load_state_dict(checkpoint["lr_scheduler"])
-            # args.start_epoch = checkpoint["epoch"] + 1
+            args.start_epoch = checkpoint["epoch"] + 1
 
     if args.eval:
         os.environ["EVAL_FLAG"] = "TRUE"
@@ -342,7 +343,7 @@ def main(args):
         log_stats["epoch_time"] = epoch_time_str
 
         if args.output_dir and utils.is_main_process():
-            Log_excel(log_stats, args.output_dir)  # custom add log to excel
+            # Metrics are already saved as JSONL in log.txt.
             with (output_dir / "log.txt").open("a") as f:
                 f.write(json.dumps(log_stats) + "\n")
 
