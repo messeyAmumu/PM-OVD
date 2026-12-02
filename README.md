@@ -35,7 +35,7 @@ We follow the baseline method: [OV-DQUO](https://arxiv.org/abs/2405.17913), ther
 
 
 ## Model Zoo
-The checkpoint for visual prompts can be downloaded [here]([https://drive.google.com/file/d/1kr7WRYMfqza9e8tJFeU_-Fth1aayZIOa/view?usp=drive_link](https://drive.google.com/drive/folders/10PjxCsAny6J02IOC4bAvyy6VcgrVfhii)).
+The checkpoint for visual prompts can be downloaded [here](https://drive.google.com/drive/folders/10PjxCsAny6J02IOC4bAvyy6VcgrVfhii).
 
 ### OV-COCO
 | Model name    | __AP50_Novel__  |  Checkpoint |
