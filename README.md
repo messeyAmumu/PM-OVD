@@ -94,6 +94,56 @@ Results are written under outputs/evaluate_BACKBONE/, including log.txt. Evaluat
 
 The detector is initialized from the selected checkpoint. CLIP and pretrained ResNet VDP/CGIM modules remain frozen; ViT retains its existing detector-training path. Use --batch-size N to change the batch size and --dry-run to inspect a command. Standalone module pretraining is not included in these detector-training commands.
 
+
+## Cross-dataset transfer
+
+Use the final LVIS-trained PM-OVD checkpoint containing an `ema_model` state.
+This evaluates the frozen detector on target categories without target-domain
+training. On the supplied server, the identified L/14 checkpoint is
+`/home/third_paper/OVDQUO_ViT-L14_LVIS_408.pth`.
+
+Set the paths for your machine (the supplied server uses `/home/coco` for both
+target datasets):
+
+```bash
+export PM_L14_CHECKPOINT=/path/to/OVDQUO_ViT-L14_LVIS_408.pth
+export PAPER2_DATA_ROOT=/path/to/coco
+
+# LVIS -> COCO-OVD
+python run.py transfer --backbone vitl14 --checkpoint "$PM_L14_CHECKPOINT" \
+  --target coco --data-root "$PAPER2_DATA_ROOT" \
+  --batch-size 16 --max-size 896 --num-workers 0 \
+  --output outputs/pm_l14_transfer_coco
+
+# LVIS -> Objects365
+python run.py transfer --backbone vitl14 --checkpoint "$PM_L14_CHECKPOINT" \
+  --target objects365 --data-root "$PAPER2_DATA_ROOT" \
+  --batch-size 16 --max-size 896 --num-workers 0 \
+  --output outputs/pm_l14_transfer_objects365
+```
+
+COCO uses 65 categories and 4,836 images; Objects365 uses 365 categories and
+30,000 images. The default target annotations are
+`annotations/instances_val2017_basetarget.json` and `annotations/val.json`;
+image directories are `val2017/` and `val/`, respectively. Use `--annotation`
+and `--images-dir` when your layout differs.
+
+The entry automatically loads matching target text embeddings, disables the
+wildcard embedding and GT/oracle guidance, uses `target_class_factor=1`, and
+strictly loads EMA parameters. It uses PM-OVD's ViT validation preprocessing
+(ImageNet normalization and aspect-preserving resize/padding to the specified
+canvas). No source or import from SIP-OVD is required.
+
+Each run saves `transfer_config.json`, `predictions.json`, and
+`metrics.json`; the `metrics_percent` values are already percentages. Add
+`--dry-run` for path/category/image preflight only, or `--limit 2` for a
+diagnostic inference check. Omit both for a full evaluation. Run the two full
+evaluations sequentially after any active LVIS evaluation.
+
+Both target entries passed two-image inference/scoring checks. These diagnostic
+scores are not full-dataset transfer results; see
+[transfer-entry validation](docs/validation/transfer_entry_20261203.json).
+
 ## Modules and validation scope
 
 - VDP: models/paper_modules/vdp.py, class VDP.

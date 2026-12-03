@@ -19,9 +19,15 @@ PRESETS = {
 
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("mode", choices=["detect", "evaluate", "train"])
+    p.add_argument("mode", choices=["detect", "evaluate", "train", "transfer"])
     p.add_argument("--backbone", required=True, choices=PRESETS)
     p.add_argument("--checkpoint", default="")
+    p.add_argument("--target", choices=["coco", "objects365"])
+    p.add_argument("--annotation", type=Path)
+    p.add_argument("--images-dir", type=Path)
+    p.add_argument("--num-workers", type=int, default=0, help="Transfer data-loader workers")
+    p.add_argument("--max-size", type=int, default=896, help="Transfer canvas size")
+    p.add_argument("--limit", type=int, help="Transfer diagnostic subset only")
     p.add_argument("--image", type=Path)
     p.add_argument("--output", type=Path)
     p.add_argument("--data-root", type=Path)
@@ -30,11 +36,17 @@ def parse_args():
     p.add_argument("--pseudo-box", default=None)
     p.add_argument("--dry-run", action="store_true", help="Print a training command without launching training")
     p.add_argument("--intra-region", action=argparse.BooleanOptionalAction, default=None)
-    return p.parse_args()
+    args = p.parse_args()
+    if args.limit is not None and args.mode != "transfer":
+        p.error("--limit is supported only for transfer")
+    return args
 
 
 def main():
     cli = parse_args()
+    if cli.mode == "transfer":
+        from transfer import run
+        return run(cli)
     if cli.data_root:
         os.environ["PAPER2_DATA_ROOT"] = str(cli.data_root.expanduser().resolve())
     cfg_rel, filename = PRESETS[cli.backbone]

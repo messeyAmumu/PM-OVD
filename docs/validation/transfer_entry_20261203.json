@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-03",
+  "scope": "full-data preflight and two-image transfer inference/scoring checks",
+  "project": "/home/ov_dquo",
+  "full_transfer_runs_started": false,
+  "targets": {
+    "coco": {
+      "backbone": "vitl14",
+      "target": "coco",
+      "checkpoint": "/home/third_paper/OVDQUO_ViT-L14_LVIS_408.pth",
+      "selected_state": "ema_model",
+      "classes": 65,
+      "images": 2,
+      "resolution": [
+        896,
+        896
+      ],
+      "target_class_factor": 1,
+      "diagnostic_subset": true,
+      "use_gt_oracle": false,
+      "checkpoint_sha256": "7af34dff9dc805bb5ed179b63398c9b297d246e40476c1e4b69a79b0193ad505"
+    },
+    "objects365": {
+      "backbone": "vitl14",
+      "target": "objects365",
+      "checkpoint": "/home/third_paper/OVDQUO_ViT-L14_LVIS_408.pth",
+      "selected_state": "ema_model",
+      "classes": 365,
+      "images": 2,
+      "resolution": [
+        896,
+        896
+      ],
+      "target_class_factor": 1,
+      "diagnostic_subset": true,
+      "use_gt_oracle": false,
+      "checkpoint_sha256": "7af34dff9dc805bb5ed179b63398c9b297d246e40476c1e4b69a79b0193ad505"
+    }
+  }
+}
