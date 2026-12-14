@@ -45,10 +45,10 @@ The four detector checkpoints retain their official OV-DQUO provenance and are c
 
 | Backbone | Detector checkpoint |
 | --- | --- |
-| RN50 | [OVDQUO_RN50_COCO.pth](https://drive.google.com/file/d/17Nlo0V4jrJz0bNvivfFXcOcaYZq-Up3x/view) |
-| RN50x4 | [OVDQUO_RN50x4_COCO.pth](https://drive.google.com/file/d/1bDxIj1spUmqrMRNHGzK5TZd9uhL9T1KG/view) |
-| ViT-B/16 | [OVDQUO_ViT-B16_LVIS.pth](https://drive.google.com/file/d/15bVUiHP14ChzLGzU3DA_4J7O1vaox51a/view) |
-| ViT-L/14 | [OVDQUO_ViT-L14_LVIS.pth](https://drive.google.com/file/d/1yQfWsoW9meZtKWhs2e9S9EPwi8lxqJei/view) |
+| RN50 | [RN50_COCO.pth](https://drive.google.com/file/d/17Nlo0V4jrJz0bNvivfFXcOcaYZq-Up3x/vie) |
+| RN50x4 | [RN50x4_COCO.pth](https://drive.google.com/file/d/1bDxIj1spUmqrMRNHGzK5TZd9uhL9T1KG/vie) |
+| ViT-B/16 | [ViT-B16_LVIS.pth](https://drive.google.com/file/d/15bVUiHP14ChzLGzU3DA_4J7O1vaox51a/vie) |
+| ViT-L/14 | [ViT-L14_LVIS.pth](https://drive.google.com/file/d/1yQfWsoW9meZtKWhs2e9S9EPwi8lxqJei/vie) |
 
     python tools/download_weights.py --group detectors
 
