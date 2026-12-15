@@ -31,18 +31,18 @@ On the existing server, the already validated sip-ovd-clean-20261130 environment
 All checkpoints and visual prompts can be downloaded [here](https://drive.google.com/drive/folders/109LHNysBz7Tmwddqsoun4thwpkTezW4-).
 
 
-| Backbone | Module checkpoint | Fixed routing anchors | Destination |
+| Backbone | Visual prompts | Fixed routing anchors | Destination |
 | --- | --- | --- | --- |
 | RN50 | [k8_rn50.pth](https://drive.google.com/file/d/1hasvZB-beTYcOgwqGv1IdDi7uCxfah3o/view) | [routing_keys_k8.pt](https://drive.google.com/file/d/1c7XoGSlz03WnGVR3XXML4iILNi43HbXm/view) | assets/ |
 | RN50x4 | [k8_rn50x4.pth](https://drive.google.com/file/d/1EksIHsVdDr4sekEC1zPbj1TaOIRSAF-0/view) | [routing_keys_k8_x4.pt](https://drive.google.com/file/d/1bi79b3su3XqQOwUkGCxgXPcDAwszshaR/view) | assets/ |
 
 
-| Backbone | Detector checkpoint |
-| ------- | ------- |
-| RN50    |  [checkpoint](https://drive.google.com/drive/folders/109LHNysBz7Tmwddqsoun4thwpkTezW4-) |
-| RN50x4  | [checkpoint](https://drive.google.com/file/d/1bDxIj1spUmqrMRNHGzK5TZd9uhL9T1KG/view) |
-| ViT-B16 | [checkpoint](https://drive.google.com/file/d/15bVUiHP14ChzLGzU3DA_4J7O1vaox51a/view) |
-| ViT-L14 | [checkpoint](https://drive.google.com/file/d/1yQfWsoW9meZtKWhs2e9S9EPwi8lxqJei/view) |
+| Backbone | Model weights |
+| -------- | ------------- |
+| RN50     | [checkpoint](https://drive.google.com/drive/folders/109LHNysBz7Tmwddqsoun4thwpkTezW4-) |
+| RN50x4   | [checkpoint](https://drive.google.com/file/d/1bDxIj1spUmqrMRNHGzK5TZd9uhL9T1KG/view) |
+| ViT-B16  | [checkpoint](https://drive.google.com/file/d/15bVUiHP14ChzLGzU3DA_4J7O1vaox51a/view) |
+| ViT-L14  | [checkpoint](https://drive.google.com/file/d/1yQfWsoW9meZtKWhs2e9S9EPwi8lxqJei/view) |
 
     python tools/download_weights.py --group detectors
 
