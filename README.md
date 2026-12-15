@@ -28,12 +28,7 @@ On the existing server, the already validated sip-ovd-clean-20261130 environment
 
 
 ## Weights
-The checkpoints and visual prompts can be downloaded [here](https://drive.google.com/drive/folders/109LHNysBz7Tmwddqsoun4thwpkTezW4-).
-
-|         Method        |          Backbone      | Novel |  Base  |  All  | Checkpoint |
-|-----------------------|------------------------|-------|--------|-------|------------|
-|         Ours          |          RN50          |  36.3 |  37.8  |  37.4 | [Checkpoint](https://drive.google.com/file/d/1H2MiLcznuBg_GaEUXJZdG6glFDGF_kfO/view) |
-|      Ours(updated one)|          RN50x4        |  36.5 |  38.5  |  38.0 | [Checkpoint](https://drive.google.com/file/d/1H2MiLcznuBg_GaEUXJZdG6glFDGF_kfO/view?usp=drive_link)|
+All checkpoints and visual prompts can be downloaded [here](https://drive.google.com/drive/folders/109LHNysBz7Tmwddqsoun4thwpkTezW4-).
 
 
 | Backbone | Module checkpoint | Fixed routing anchors | Destination |
