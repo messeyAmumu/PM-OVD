@@ -26,22 +26,21 @@ Linux, an NVIDIA GPU and a CUDA-capable compiler are required. From the reposito
 
 On the existing server, the already validated sip-ovd-clean-20261130 environment can also be used. The install script compiles the bundled DeformableAttention sources; no SIP-OVD source import is required.
 
+
 ## Weights
+The checkpoints and visual prompts can be downloaded [here](https://drive.google.com/drive/folders/109LHNysBz7Tmwddqsoun4thwpkTezW4-).
 
-[PM-OVD module weights folder](https://drive.google.com/drive/folders/10PjxCsAny6J02IOC4bAvyy6VcgrVfhii)
+|         Method        |          Backbone      | Novel |  Base  |  All  | Checkpoint |
+|-----------------------|------------------------|-------|--------|-------|------------|
+|         Ours          |          RN50          |  36.3 |  37.8  |  37.4 | [Checkpoint](https://drive.google.com/file/d/1H2MiLcznuBg_GaEUXJZdG6glFDGF_kfO/view) |
+|      Ours(updated one)|          RN50x4        |  36.5 |  38.5  |  38.0 | [Checkpoint](https://drive.google.com/file/d/1H2MiLcznuBg_GaEUXJZdG6glFDGF_kfO/view?usp=drive_link)|
 
-Download each file independently and keep these names:
 
 | Backbone | Module checkpoint | Fixed routing anchors | Destination |
 | --- | --- | --- | --- |
 | RN50 | [k8_rn50.pth](https://drive.google.com/file/d/1hasvZB-beTYcOgwqGv1IdDi7uCxfah3o/view) | [routing_keys_k8.pt](https://drive.google.com/file/d/1c7XoGSlz03WnGVR3XXML4iILNi43HbXm/view) | assets/ |
 | RN50x4 | [k8_rn50x4.pth](https://drive.google.com/file/d/1EksIHsVdDr4sekEC1zPbj1TaOIRSAF-0/view) | [routing_keys_k8_x4.pt](https://drive.google.com/file/d/1bi79b3su3XqQOwUkGCxgXPcDAwszshaR/view) | assets/ |
 
-    python tools/download_weights.py --group modules
-
-The downloader checks SHA-256 and preserves existing files. Drive files require the access granted by the folder owner; this code does not change sharing settings.
-
-The four detector checkpoints retain their official OV-DQUO provenance and are combined with the above ResNet module weights:
 
 | Detector checkpoint |
 | --- |
