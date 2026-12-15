@@ -45,7 +45,7 @@ The four detector checkpoints retain their official OV-DQUO provenance and are c
 
 | Detector checkpoint |
 | --- |
-| [PM-OVD_RN50_COCO.pth](https://drive.google.com/file/d/17Nlo0V4jrJz0bNvivfFXcOcaYZq-Up3x/view) |
+| [PM-OVD_RN50_COCO.pth](https://drive.google.com/drive/folders/109LHNysBz7Tmwddqsoun4thwpkTezW4-) |
 | [PM-OVD_RN50x4_COCO.pth](https://drive.google.com/file/d/1bDxIj1spUmqrMRNHGzK5TZd9uhL9T1KG/view) |
 | [PM-OVD_ViT-B16_LVIS.pth](https://drive.google.com/file/d/15bVUiHP14ChzLGzU3DA_4J7O1vaox51a/view) |
 | [PM-OVD_ViT-L14_LVIS.pth](https://drive.google.com/file/d/1yQfWsoW9meZtKWhs2e9S9EPwi8lxqJei/view) |
