@@ -42,12 +42,12 @@ The checkpoints and visual prompts can be downloaded [here](https://drive.google
 | RN50x4 | [k8_rn50x4.pth](https://drive.google.com/file/d/1EksIHsVdDr4sekEC1zPbj1TaOIRSAF-0/view) | [routing_keys_k8_x4.pt](https://drive.google.com/file/d/1bi79b3su3XqQOwUkGCxgXPcDAwszshaR/view) | assets/ |
 
 
-| Detector checkpoint |
-| --- |
-| [PM-OVD_RN50_COCO.pth](https://drive.google.com/drive/folders/109LHNysBz7Tmwddqsoun4thwpkTezW4-) |
-| [PM-OVD_RN50x4_COCO.pth](https://drive.google.com/file/d/1bDxIj1spUmqrMRNHGzK5TZd9uhL9T1KG/view) |
-| [PM-OVD_ViT-B16_LVIS.pth](https://drive.google.com/file/d/15bVUiHP14ChzLGzU3DA_4J7O1vaox51a/view) |
-| [PM-OVD_ViT-L14_LVIS.pth](https://drive.google.com/file/d/1yQfWsoW9meZtKWhs2e9S9EPwi8lxqJei/view) |
+| Backbone | Detector checkpoint |
+| ------- | ------- |
+| RN50    |  [checkpoint](https://drive.google.com/drive/folders/109LHNysBz7Tmwddqsoun4thwpkTezW4-) |
+| RN50x4  | [checkpoint](https://drive.google.com/file/d/1bDxIj1spUmqrMRNHGzK5TZd9uhL9T1KG/view) |
+| ViT-B16 | [checkpoint](https://drive.google.com/file/d/15bVUiHP14ChzLGzU3DA_4J7O1vaox51a/view) |
+| ViT-L14 | [checkpoint](https://drive.google.com/file/d/1yQfWsoW9meZtKWhs2e9S9EPwi8lxqJei/view) |
 
     python tools/download_weights.py --group detectors
 
