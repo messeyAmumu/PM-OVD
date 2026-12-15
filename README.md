@@ -39,10 +39,10 @@ All checkpoints and visual prompts can be downloaded [here](https://drive.google
 
 | Backbone | Model weights |
 | -------- | ------------- |
-| RN50     | [checkpoint](https://drive.google.com/drive/folders/109LHNysBz7Tmwddqsoun4thwpkTezW4-) |
-| RN50x4   | [checkpoint](https://drive.google.com/file/d/1bDxIj1spUmqrMRNHGzK5TZd9uhL9T1KG/view) |
-| ViT-B16  | [checkpoint](https://drive.google.com/file/d/15bVUiHP14ChzLGzU3DA_4J7O1vaox51a/view) |
-| ViT-L14  | [checkpoint](https://drive.google.com/file/d/1yQfWsoW9meZtKWhs2e9S9EPwi8lxqJei/view) |
+| RN50     | [checkpoint](https://drive.google.com/file/d/1H2MiLcznuBg_GaEUXJZdG6glFDGF_kfO/view?usp=drive_link)|
+| RN50x4   | [checkpoint](https://drive.google.com/file/d/1bDxIj1spUmqrMRNHGzK5TZd9uhL9T1KG/view)|
+| ViT-B16  | [checkpoint](https://drive.google.com/file/d/15bVUiHP14ChzLGzU3DA_4J7O1vaox51a/view)|
+| ViT-L14  | [checkpoint](https://drive.google.com/file/d/1yQfWsoW9meZtKWhs2e9S9EPwi8lxqJei/view)|
 
     python tools/download_weights.py --group detectors
 
