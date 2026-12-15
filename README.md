@@ -37,8 +37,8 @@ All checkpoints and visual prompts can be downloaded [here](https://drive.google
 | RN50x4 | [k8_rn50x4.pth](https://drive.google.com/file/d/1EksIHsVdDr4sekEC1zPbj1TaOIRSAF-0/view) | [routing_keys_k8_x4.pt](https://drive.google.com/file/d/1bi79b3su3XqQOwUkGCxgXPcDAwszshaR/view) | assets/ |
 
 
-| Backbone | Model weights |
-| -------- | ------------- |
+| Backbone |  Novel |  Base  |  All  | Rare |  Common  |  Frequent  |  All |Weights |
+| -------- | -------| -------| -------| -------| -------| -------| -------|
 | RN50     | [checkpoint](https://drive.google.com/file/d/1H2MiLcznuBg_GaEUXJZdG6glFDGF_kfO/view?usp=drive_link)|
 | RN50x4   | [checkpoint](https://drive.google.com/file/d/1DE_Y_NwjRtHR-UcVs2yZBKbwwoFzRrWC/view?usp=drive_link)|
 | ViT-B16  | [checkpoint](https://drive.google.com/file/d/1L3Iyg-BWcA005ja_24TWsQzSUdG_f7wi/view?usp=drive_link)|
