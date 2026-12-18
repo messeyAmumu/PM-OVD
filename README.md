@@ -1,30 +1,5 @@
 # PM-OVD
 
-## Central resource layout (current)
-
-Place RVCP/, PM-OVD/, SIP-OVD/ and resources/ as sibling directories.
-The current entry reads weights and auxiliary files directly from ../resources/.
-Shared files have one canonical location under ../resources/common/; no duplicated resource entries are required.
-No resource symlinks inside the code repository are required.
-Set OVD_RESOURCE_ROOT only when resources are stored elsewhere.
-See [resource layout](../resources/README.md) and [combined reproduction commands](../README.md) and
-[complete file list](../resources/DIRECTORY_TREE.txt). Prepare the environment and datasets separately.
-The environment names below are the validated server names; activate your own compatible environment on other machines.
-
-Run from this repository:
-
-```bash
-conda activate sip-ovd-clean-20261130
-python run.py evaluate --backbone rn50 --data-root /path/to/coco
-python run.py evaluate --backbone rn50x4 --data-root /path/to/coco
-python run.py evaluate --backbone vitb16 --data-root /path/to/coco
-python run.py evaluate --backbone vitl14 --data-root /path/to/coco
-```
-
-For resources and placement, this section supersedes older repository-local download destinations below.
-PM-OVD ViT evaluation and transfer both use the unsuffixed checkpoints in resources/PM-OVD/.
-
-
 **Visual-Conditioned Dynamic Prompting and Category-Guided Intra-Region Modeling for Open-Vocabulary Detection**
 
 Zhaocheng Xu, Erjun Sun, Qing Chen, Yi Wang, Xizheng Zhang, Yan Tian, Ruili Wang
@@ -32,7 +7,14 @@ Zhaocheng Xu, Erjun Sun, Qing Chen, Yi Wang, Xizheng Zhang, Yan Tian, Ruili Wang
 PM-OVD combines **Visual-Conditioned Dynamic Prompting (VDP)** and **Category-Guided Intra-Region Modeling (CGIM)** for open-vocabulary detection, built on [OV-DQUO](https://github.com/xiaomoguhz/OV-DQUO).
 The title and author list follow the author-supplied manuscript. A public manuscript/PDF download URL has not yet been provided.
 
-<p align="center"><img src="docs/method.png" alt="PM-OVD method" width="800"></p>
+<p align="center">
+  <img src="banner.png" alt="Pre-training" width="800"><br>
+  (a) Pre-training
+</p>
+<p align="center">
+  <img src="banner1.png" alt="Detection pipeline" width="800"><br>
+  (b) Detection pipeline
+</p>
 
 ## Environment
 
