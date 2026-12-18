@@ -223,8 +223,7 @@ def build(image_set, args):
     root = Path(args.lvis_path)
     assert root.exists(), f"provided LVIS path {root} does not exist"
     PATHS = {"train": (root / "", 
-                #   root / "Annotations/lvis_v1_train_norare.json"),
-                root / "annotations/lvis_v1_val.json"),
+                  root / "annotations/lvis_v1_train_norare.json"),
                 "val": (root / "",
                 root / "annotations/lvis_v1_val.json"),}
     if args.label_version == 'lvis_relabel':

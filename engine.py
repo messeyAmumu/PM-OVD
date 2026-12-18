@@ -249,6 +249,11 @@ def evaluate(
         print_freq = 10
     else:
         print_freq = 100
+    usage_count = torch.zeros(
+            args.pool_size,
+            dtype=torch.long,
+            device="cpu",
+        )
     _cnt = 0
     for samples, targets in metric_logger.log_every(data_loader, print_freq, header):
         samples = samples.to(device)
@@ -263,6 +268,7 @@ def evaluate(
             samples,
             categories=data_loader.dataset.category_list,
             targets=targets,
+            usage_count=usage_count,
         )
         # for loss only
         # training_target = []
@@ -347,6 +353,36 @@ def evaluate(
         return stats, None
     
     else:
+        usage_ratio = (
+            usage_count.float()
+                / usage_count.sum().clamp(min=1)
+            )
+        
+        eps = 1e-12
+    
+        usage_entropy = -torch.sum(
+            usage_ratio
+            * torch.log(usage_ratio + eps)
+        )
+    
+        normalized_entropy = (
+            usage_entropy
+            / torch.log(
+                torch.tensor(
+                    float(args.pool_size)
+                )
+            )
+        )
+    
+        print("Usage count:", usage_count.tolist())
+        print("Usage ratio:", usage_ratio.tolist())
+        print(
+            "Normalized entropy:",
+            normalized_entropy.item(),
+        )
+        
+        
+        
         print("Averaged stats:", metric_logger)
         print("Evaluator image count:", len(coco_evaluator.img_ids))
         for iou_type, batches in coco_evaluator.eval_imgs.items():

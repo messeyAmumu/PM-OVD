@@ -20,6 +20,7 @@ class VDP(nn.Module):
         self.top_k = top_k
         self.batchwise_prompt = batchwise_prompt
         self.prompt_key_path = prompt_key_path
+        self.prompt_key_init = prompt_key_init
 
         if self.prompt_pool:
 
@@ -33,6 +34,7 @@ class VDP(nn.Module):
         if prompt_key:
             key_shape = (pool_size, embed_dim)
             if prompt_key_path:
+                self.prompt_key_init = None
                 centers = torch.load(
                     prompt_key_path,
                     map_location="cpu",
@@ -53,6 +55,34 @@ class VDP(nn.Module):
                 self.prompt_key = nn.Parameter(
                     centers.clone(), requires_grad=False
                 )
+            elif prompt_key_init in (
+                "centered_repeat", "noisy_repeat", "partial_repeat"
+            ):
+                with torch.no_grad():
+                    prompt = self.prompt.detach()  # [K, L, 1024]
+                    prompt_mean = prompt.mean(dim=1)
+
+                    if prompt_key_init == "centered_repeat":
+                        key = prompt_mean - prompt_mean.mean(dim=0, keepdim=True)
+
+                    elif prompt_key_init == "noisy_repeat":
+                        noise = torch.randn_like(prompt_mean)
+                        key = prompt_mean + noise * prompt_mean.std(unbiased=False) * 0.01
+
+                    else:
+                        n = max(1, prompt.shape[1] // 2)
+                        key = prompt[:, :n, :].mean(dim=1)
+
+                    key_init = key.repeat(1, 2)  # [K, 2048]
+
+                self.prompt_key = nn.Parameter(key_init.clone())
+            elif prompt_key_init == "prompt_proj":
+                # 将 prompt 均值映射为 routing keys
+                self.prompt_key = None
+                self.prompt_to_key = nn.Sequential(
+                    nn.Linear(embed_dim//2, 128, bias=False),
+                    nn.Linear(128, embed_dim, bias=False),
+                )
             elif prompt_key_init == 'zero':
                 self.prompt_key = nn.Parameter(torch.zeros(key_shape), requires_grad=False)
             elif prompt_key_init == 'uniform':
@@ -68,7 +98,10 @@ class VDP(nn.Module):
     def forward(self, x_embed, prompt_mask=None, cls_features=None):
 
         out = dict()
-
+        if self.prompt_key_init == "prompt_proj":
+            prompt_mean = self.prompt.mean(dim=1)  
+            self.prompt_key = self.prompt_to_key(prompt_mean)
+            
         if self.prompt_pool:
             if self.embedding_key == 'mean':
                 x_embed_ = x_embed.flatten(start_dim=2)
@@ -92,39 +125,15 @@ class VDP(nn.Module):
             similarity = torch.matmul(x_embed_norm, prompt_norm.t())
 
             if prompt_mask is None:
-
-                _, idx = torch.topk(similarity, k=self.top_k+1, dim=1)
-                if self.batchwise_prompt:
-                    prompt_id, id_counts = torch.unique(idx, return_counts=True, sorted=True)
-                    if prompt_id.shape[0] < self.pool_size:
-                        prompt_id = torch.cat([prompt_id, torch.full((self.pool_size - prompt_id.shape[0],), torch.min(idx.flatten()), device=prompt_id.device)])
-                        id_counts = torch.cat([id_counts, torch.full((self.pool_size - id_counts.shape[0],), 0, device=id_counts.device)])
-                    _, major_idx = torch.topk(id_counts, k=self.top_k)
-                    major_prompt_id = prompt_id[major_idx]
-
-                    idx = major_prompt_id.expand(x_embed.shape[0], -1)
+                _, idx = torch.topk(similarity, k=self.top_k, dim=1)
             else:
                 idx = prompt_mask
 
             batched_prompt_raw = self.prompt[idx]
-            topk_sim = torch.gather(similarity, 1, idx)
-
             batched_prompt = batched_prompt_raw
 
-            pos_prompt = batched_prompt[:, 0]
-            neg_prompt = batched_prompt[:, 1]
-            pos_sim = topk_sim[:, 0]
-            neg_sim = topk_sim[:, 1]
-            out['pos_prompt'] = pos_prompt
-            out['neg_prompt'] = neg_prompt
-            out['pos_sim'] = pos_sim
-            out['neg_sim'] = neg_sim
-
             out['prompt_idx'] = idx
-
-            out['prompt_norm'] = prompt_norm
             out['x_embed_norm'] = x_embed_norm
-            out['similarity'] = similarity
 
             batched_key_norm = prompt_norm[idx]
             out['selected_key'] = batched_key_norm
@@ -145,9 +154,6 @@ class VDP(nn.Module):
         out['total_prompt_len'] = batched_prompt.shape[1]
         out['batched_prompt'] = batched_prompt
 
-        margin = 1.0
-        loss_nnh = F.relu(neg_sim - pos_sim + margin).mean()
-        out['loss_nnh'] = loss_nnh
 
         return out
 

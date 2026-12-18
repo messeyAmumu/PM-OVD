@@ -41,6 +41,12 @@ _MODELS = {
 
 
 def _download(url: str, root: str):
+    from pathlib import Path
+    central = Path(os.environ.get("OVD_RESOURCE_ROOT", str(Path(__file__).resolve().parents[3] / "resources"))) / "common" / "clip" / Path(url).name
+    if central.is_file():
+        return str(central)
+    root = str(central.parent)
+
     os.makedirs(root, exist_ok=True)
     filename = os.path.basename(url)
 

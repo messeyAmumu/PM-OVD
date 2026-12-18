@@ -403,22 +403,17 @@ def sample_feature_rn(
         reso = 18
     else:
         reso = 14
-        # reso = 10
-        # reso = 18
-        # reso = 6
     if extra_conv:
         roi_features = torchvision.ops.roi_align(
             features,
             rpn_boxes,
             output_size=(reso, reso),
-            # output_size=(reso // 2, reso // 2),
-            # output_size=(reso, reso) if extra_conv else (reso // 2, reso // 2),
             spatial_scale=1.0,
             aligned=True,
         )
         roi_features = backbone[0].layer4(roi_features)
         # roi_features= backbone[0].attn_pool(roi_features, None)
-        roi_features, patched_features = backbone[0].attn_pool(roi_features, None)
+        roi_features, patched_features, res = backbone[0].attn_pool(roi_features, None)
     else:
         features = features.permute(0, 2, 3, 1)
         attn_pool = backbone[0].attn_pool
@@ -496,7 +491,7 @@ def sample_feature_rn(
 
     if extra_conv:
         # return roi_features
-        return roi_features, patched_features
+        return roi_features, patched_features, res
     else:
         return roi_features
     #     return roi_features, attn_pool.proj_1(v.permute(0, 2, 1).to(torch.float32))

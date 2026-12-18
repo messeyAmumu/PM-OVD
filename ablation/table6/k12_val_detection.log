@@ -1,0 +1,478 @@
+nohup: ignoring input
+Training command: /opt/miniconda/envs/ovdq/bin/python /home/zxu2-proj/PM-OVD/main.py --eval --config_file /home/zxu2-proj/PM-OVD/config/OV_COCO/PM-OVD_RN50.py --output_dir /home/zxu2-proj/PM-OVD/outputs/evaluate_rn50 --resume /home/zxu2-proj/resources/PM-OVD/PM-OVD_RN50_COCO.pth --device cuda --intra-region --topk 50 --pool_size 12 --visual_prompt_path ablation/table6/ka_12.pth --prompt_key_path /home/third_paper/clustered/routing_keys_k12.pt --options batch_size=4
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+Not using distributed mode
+Loading config file from /home/zxu2-proj/PM-OVD/config/OV_COCO/PM-OVD_RN50.py
+[12/18 04:54:01.766]: git:
+  sha: N/A, status: clean, branch: N/A
+
+[12/18 04:54:01.766]: Command: /home/zxu2-proj/PM-OVD/main.py --eval --config_file /home/zxu2-proj/PM-OVD/config/OV_COCO/PM-OVD_RN50.py --output_dir /home/zxu2-proj/PM-OVD/outputs/evaluate_rn50 --resume /home/zxu2-proj/resources/PM-OVD/PM-OVD_RN50_COCO.pth --device cuda --intra-region --topk 50 --pool_size 12 --visual_prompt_path ablation/table6/ka_12.pth --prompt_key_path /home/third_paper/clustered/routing_keys_k12.pt --options batch_size=4
+[12/18 04:54:01.766]: Full config saved to /home/zxu2-proj/PM-OVD/outputs/evaluate_rn50/config_args_all.json
+[12/18 04:54:01.766]: world size: 1
+[12/18 04:54:01.766]: rank: 0
+[12/18 04:54:01.766]: local_rank: 0
+[12/18 04:54:01.766]: args: Namespace(config_file='/home/zxu2-proj/PM-OVD/config/OV_COCO/PM-OVD_RN50.py', options={'batch_size': 4}, output_dir='/home/zxu2-proj/PM-OVD/outputs/evaluate_rn50', device='cuda', guidance_class='correct', seed=42, topk=50, use_gt_oracle=False, prompt_key_path='/home/third_paper/clustered/routing_keys_k12.pt', visual_prompt_path='ablation/table6/ka_12.pth', prompt_key_init=None, pool_size=12, resume='/home/zxu2-proj/resources/PM-OVD/PM-OVD_RN50_COCO.pth', resume_training=False, start_epoch=0, eval=True, intra_region=True, num_workers=4, debug=False, find_unused_params=False, eval_every_epoch=5, eval_start_epoch=1, amp=True, analysis=False, world_size=1, dist_url='env://', rank=0, local_rank=0, distributed=False, param_dict_type='default', lr_backbone_names=['backbone.0'], lr_linear_proj_names=['reference_points', 'sampling_offsets'], lr_linear_proj_mult=0.1, ddetr_lr_param=False, weight_decay=0.0001, clip_max_norm=0.1, use_checkpoint=False, position_embedding='sine', pe_temperatureH=20, pe_temperatureW=20, enc_layers=6, dec_layers=6, unic_layers=0, pre_norm=False, dim_feedforward=2048, hidden_dim=256, dropout=0.0, nheads=8, num_queries=1000, query_dim=4, num_patterns=0, pdetr3_bbox_embed_diff_each_layer=False, pdetr3_refHW=-1, random_refpoints_xy=False, fix_refpoints_hw=-1, dabdetr_yolo_like_anchor_update=False, dabdetr_deformable_encoder=False, dabdetr_deformable_decoder=False, use_deformable_box_attn=False, box_attn_type='roi_align', dec_layer_number=None, enc_n_points=4, dec_n_points=4, decoder_layer_noise=False, dln_xy_noise=0.2, dln_hw_noise=0.2, add_channel_attention=False, add_pos_value=False, two_stage_type='standard', two_stage_pat_embed=0, two_stage_add_query_num=0, two_stage_bbox_embed_share=False, two_stage_class_embed_share=False, two_stage_learn_wh=False, two_stage_default_hw=0.05, two_stage_keep_all_tokens=False, transformer_activation='relu', batch_norm_type='FrozenBatchNorm2d', masks=False, aux_loss=True, dec_pred_bbox_embed_share=False, dec_pred_class_embed_share=True, use_detached_boxes_dec_out=False, set_cost_class=2.0, set_cost_bbox=5.0, set_cost_giou=2.0, cls_loss_coef=2.0, bbox_loss_coef=5.0, giou_loss_coef=2.0, enc_loss_coef=1.0, interm_loss_coef=1.0, no_interm_box_loss=False, focal_alpha=0.25, decoder_sa_type='sa', decoder_module_seq=['sa', 'ca', 'ffn'], use_dn=True, dn_number=100, dn_box_noise_scale=1.0, dn_label_noise_ratio=0.5, embed_init_tgt=True, use_ema=True, ema_decay=0.99996, ema_epoch=0, lr=0.0001, epochs=30, lr_drop=50, batch_size=4, lr_backbone=0.0, save_checkpoint_interval=1, wildcard='object', num_feature_levels=3, modelname='ov_dquo', text_dim=1024, backbone='CLIP_RN50', text_len=15, pretrained='', region_prompt_path='/home/zxu2-proj/resources/PM-OVD/region_prompt_R50.pth', backbone_out_indice=[1, 2, 3], pseudo_box='/home/zxu2-proj/resources/PM-OVD/OW_COCO_R2.json', in_channel=[512, 1024], eval_tau=100, objectness_alpha=1.0, nms_iou_threshold=0.5, target_class_factor=3.0, coco_path='/home/coco', dataset_file='ovcoco', label_version='standard', repeat_factor_sampling=False, num_label_sampled=48)
+
+Please 'pip install apex'
+[12/18 04:54:06.164]: number of params:21053214
+[12/18 04:54:06.164]: params:
+{
+  "transformer.level_embed": 768,
+  "transformer.encoder.layers.0.self_attn.sampling_offsets.weight": 49152,
+  "transformer.encoder.layers.0.self_attn.sampling_offsets.bias": 192,
+  "transformer.encoder.layers.0.self_attn.attention_weights.weight": 24576,
+  "transformer.encoder.layers.0.self_attn.attention_weights.bias": 96,
+  "transformer.encoder.layers.0.self_attn.value_proj.weight": 65536,
+  "transformer.encoder.layers.0.self_attn.value_proj.bias": 256,
+  "transformer.encoder.layers.0.self_attn.output_proj.weight": 65536,
+  "transformer.encoder.layers.0.self_attn.output_proj.bias": 256,
+  "transformer.encoder.layers.0.norm1.weight": 256,
+  "transformer.encoder.layers.0.norm1.bias": 256,
+  "transformer.encoder.layers.0.linear1.weight": 524288,
+  "transformer.encoder.layers.0.linear1.bias": 2048,
+  "transformer.encoder.layers.0.linear2.weight": 524288,
+  "transformer.encoder.layers.0.linear2.bias": 256,
+  "transformer.encoder.layers.0.norm2.weight": 256,
+  "transformer.encoder.layers.0.norm2.bias": 256,
+  "transformer.encoder.layers.1.self_attn.sampling_offsets.weight": 49152,
+  "transformer.encoder.layers.1.self_attn.sampling_offsets.bias": 192,
+  "transformer.encoder.layers.1.self_attn.attention_weights.weight": 24576,
+  "transformer.encoder.layers.1.self_attn.attention_weights.bias": 96,
+  "transformer.encoder.layers.1.self_attn.value_proj.weight": 65536,
+  "transformer.encoder.layers.1.self_attn.value_proj.bias": 256,
+  "transformer.encoder.layers.1.self_attn.output_proj.weight": 65536,
+  "transformer.encoder.layers.1.self_attn.output_proj.bias": 256,
+  "transformer.encoder.layers.1.norm1.weight": 256,
+  "transformer.encoder.layers.1.norm1.bias": 256,
+  "transformer.encoder.layers.1.linear1.weight": 524288,
+  "transformer.encoder.layers.1.linear1.bias": 2048,
+  "transformer.encoder.layers.1.linear2.weight": 524288,
+  "transformer.encoder.layers.1.linear2.bias": 256,
+  "transformer.encoder.layers.1.norm2.weight": 256,
+  "transformer.encoder.layers.1.norm2.bias": 256,
+  "transformer.encoder.layers.2.self_attn.sampling_offsets.weight": 49152,
+  "transformer.encoder.layers.2.self_attn.sampling_offsets.bias": 192,
+  "transformer.encoder.layers.2.self_attn.attention_weights.weight": 24576,
+  "transformer.encoder.layers.2.self_attn.attention_weights.bias": 96,
+  "transformer.encoder.layers.2.self_attn.value_proj.weight": 65536,
+  "transformer.encoder.layers.2.self_attn.value_proj.bias": 256,
+  "transformer.encoder.layers.2.self_attn.output_proj.weight": 65536,
+  "transformer.encoder.layers.2.self_attn.output_proj.bias": 256,
+  "transformer.encoder.layers.2.norm1.weight": 256,
+  "transformer.encoder.layers.2.norm1.bias": 256,
+  "transformer.encoder.layers.2.linear1.weight": 524288,
+  "transformer.encoder.layers.2.linear1.bias": 2048,
+  "transformer.encoder.layers.2.linear2.weight": 524288,
+  "transformer.encoder.layers.2.linear2.bias": 256,
+  "transformer.encoder.layers.2.norm2.weight": 256,
+  "transformer.encoder.layers.2.norm2.bias": 256,
+  "transformer.encoder.layers.3.self_attn.sampling_offsets.weight": 49152,
+  "transformer.encoder.layers.3.self_attn.sampling_offsets.bias": 192,
+  "transformer.encoder.layers.3.self_attn.attention_weights.weight": 24576,
+  "transformer.encoder.layers.3.self_attn.attention_weights.bias": 96,
+  "transformer.encoder.layers.3.self_attn.value_proj.weight": 65536,
+  "transformer.encoder.layers.3.self_attn.value_proj.bias": 256,
+  "transformer.encoder.layers.3.self_attn.output_proj.weight": 65536,
+  "transformer.encoder.layers.3.self_attn.output_proj.bias": 256,
+  "transformer.encoder.layers.3.norm1.weight": 256,
+  "transformer.encoder.layers.3.norm1.bias": 256,
+  "transformer.encoder.layers.3.linear1.weight": 524288,
+  "transformer.encoder.layers.3.linear1.bias": 2048,
+  "transformer.encoder.layers.3.linear2.weight": 524288,
+  "transformer.encoder.layers.3.linear2.bias": 256,
+  "transformer.encoder.layers.3.norm2.weight": 256,
+  "transformer.encoder.layers.3.norm2.bias": 256,
+  "transformer.encoder.layers.4.self_attn.sampling_offsets.weight": 49152,
+  "transformer.encoder.layers.4.self_attn.sampling_offsets.bias": 192,
+  "transformer.encoder.layers.4.self_attn.attention_weights.weight": 24576,
+  "transformer.encoder.layers.4.self_attn.attention_weights.bias": 96,
+  "transformer.encoder.layers.4.self_attn.value_proj.weight": 65536,
+  "transformer.encoder.layers.4.self_attn.value_proj.bias": 256,
+  "transformer.encoder.layers.4.self_attn.output_proj.weight": 65536,
+  "transformer.encoder.layers.4.self_attn.output_proj.bias": 256,
+  "transformer.encoder.layers.4.norm1.weight": 256,
+  "transformer.encoder.layers.4.norm1.bias": 256,
+  "transformer.encoder.layers.4.linear1.weight": 524288,
+  "transformer.encoder.layers.4.linear1.bias": 2048,
+  "transformer.encoder.layers.4.linear2.weight": 524288,
+  "transformer.encoder.layers.4.linear2.bias": 256,
+  "transformer.encoder.layers.4.norm2.weight": 256,
+  "transformer.encoder.layers.4.norm2.bias": 256,
+  "transformer.encoder.layers.5.self_attn.sampling_offsets.weight": 49152,
+  "transformer.encoder.layers.5.self_attn.sampling_offsets.bias": 192,
+  "transformer.encoder.layers.5.self_attn.attention_weights.weight": 24576,
+  "transformer.encoder.layers.5.self_attn.attention_weights.bias": 96,
+  "transformer.encoder.layers.5.self_attn.value_proj.weight": 65536,
+  "transformer.encoder.layers.5.self_attn.value_proj.bias": 256,
+  "transformer.encoder.layers.5.self_attn.output_proj.weight": 65536,
+  "transformer.encoder.layers.5.self_attn.output_proj.bias": 256,
+  "transformer.encoder.layers.5.norm1.weight": 256,
+  "transformer.encoder.layers.5.norm1.bias": 256,
+  "transformer.encoder.layers.5.linear1.weight": 524288,
+  "transformer.encoder.layers.5.linear1.bias": 2048,
+  "transformer.encoder.layers.5.linear2.weight": 524288,
+  "transformer.encoder.layers.5.linear2.bias": 256,
+  "transformer.encoder.layers.5.norm2.weight": 256,
+  "transformer.encoder.layers.5.norm2.bias": 256,
+  "transformer.decoder.layers.0.cross_attn.sampling_offsets.weight": 49152,
+  "transformer.decoder.layers.0.cross_attn.sampling_offsets.bias": 192,
+  "transformer.decoder.layers.0.cross_attn.attention_weights.weight": 24576,
+  "transformer.decoder.layers.0.cross_attn.attention_weights.bias": 96,
+  "transformer.decoder.layers.0.cross_attn.value_proj.weight": 65536,
+  "transformer.decoder.layers.0.cross_attn.value_proj.bias": 256,
+  "transformer.decoder.layers.0.cross_attn.output_proj.weight": 65536,
+  "transformer.decoder.layers.0.cross_attn.output_proj.bias": 256,
+  "transformer.decoder.layers.0.norm1.weight": 256,
+  "transformer.decoder.layers.0.norm1.bias": 256,
+  "transformer.decoder.layers.0.self_attn.in_proj_weight": 196608,
+  "transformer.decoder.layers.0.self_attn.in_proj_bias": 768,
+  "transformer.decoder.layers.0.self_attn.out_proj.weight": 65536,
+  "transformer.decoder.layers.0.self_attn.out_proj.bias": 256,
+  "transformer.decoder.layers.0.norm2.weight": 256,
+  "transformer.decoder.layers.0.norm2.bias": 256,
+  "transformer.decoder.layers.0.linear1.weight": 524288,
+  "transformer.decoder.layers.0.linear1.bias": 2048,
+  "transformer.decoder.layers.0.linear2.weight": 524288,
+  "transformer.decoder.layers.0.linear2.bias": 256,
+  "transformer.decoder.layers.0.norm3.weight": 256,
+  "transformer.decoder.layers.0.norm3.bias": 256,
+  "transformer.decoder.layers.1.cross_attn.sampling_offsets.weight": 49152,
+  "transformer.decoder.layers.1.cross_attn.sampling_offsets.bias": 192,
+  "transformer.decoder.layers.1.cross_attn.attention_weights.weight": 24576,
+  "transformer.decoder.layers.1.cross_attn.attention_weights.bias": 96,
+  "transformer.decoder.layers.1.cross_attn.value_proj.weight": 65536,
+  "transformer.decoder.layers.1.cross_attn.value_proj.bias": 256,
+  "transformer.decoder.layers.1.cross_attn.output_proj.weight": 65536,
+  "transformer.decoder.layers.1.cross_attn.output_proj.bias": 256,
+  "transformer.decoder.layers.1.norm1.weight": 256,
+  "transformer.decoder.layers.1.norm1.bias": 256,
+  "transformer.decoder.layers.1.self_attn.in_proj_weight": 196608,
+  "transformer.decoder.layers.1.self_attn.in_proj_bias": 768,
+  "transformer.decoder.layers.1.self_attn.out_proj.weight": 65536,
+  "transformer.decoder.layers.1.self_attn.out_proj.bias": 256,
+  "transformer.decoder.layers.1.norm2.weight": 256,
+  "transformer.decoder.layers.1.norm2.bias": 256,
+  "transformer.decoder.layers.1.linear1.weight": 524288,
+  "transformer.decoder.layers.1.linear1.bias": 2048,
+  "transformer.decoder.layers.1.linear2.weight": 524288,
+  "transformer.decoder.layers.1.linear2.bias": 256,
+  "transformer.decoder.layers.1.norm3.weight": 256,
+  "transformer.decoder.layers.1.norm3.bias": 256,
+  "transformer.decoder.layers.2.cross_attn.sampling_offsets.weight": 49152,
+  "transformer.decoder.layers.2.cross_attn.sampling_offsets.bias": 192,
+  "transformer.decoder.layers.2.cross_attn.attention_weights.weight": 24576,
+  "transformer.decoder.layers.2.cross_attn.attention_weights.bias": 96,
+  "transformer.decoder.layers.2.cross_attn.value_proj.weight": 65536,
+  "transformer.decoder.layers.2.cross_attn.value_proj.bias": 256,
+  "transformer.decoder.layers.2.cross_attn.output_proj.weight": 65536,
+  "transformer.decoder.layers.2.cross_attn.output_proj.bias": 256,
+  "transformer.decoder.layers.2.norm1.weight": 256,
+  "transformer.decoder.layers.2.norm1.bias": 256,
+  "transformer.decoder.layers.2.self_attn.in_proj_weight": 196608,
+  "transformer.decoder.layers.2.self_attn.in_proj_bias": 768,
+  "transformer.decoder.layers.2.self_attn.out_proj.weight": 65536,
+  "transformer.decoder.layers.2.self_attn.out_proj.bias": 256,
+  "transformer.decoder.layers.2.norm2.weight": 256,
+  "transformer.decoder.layers.2.norm2.bias": 256,
+  "transformer.decoder.layers.2.linear1.weight": 524288,
+  "transformer.decoder.layers.2.linear1.bias": 2048,
+  "transformer.decoder.layers.2.linear2.weight": 524288,
+  "transformer.decoder.layers.2.linear2.bias": 256,
+  "transformer.decoder.layers.2.norm3.weight": 256,
+  "transformer.decoder.layers.2.norm3.bias": 256,
+  "transformer.decoder.layers.3.cross_attn.sampling_offsets.weight": 49152,
+  "transformer.decoder.layers.3.cross_attn.sampling_offsets.bias": 192,
+  "transformer.decoder.layers.3.cross_attn.attention_weights.weight": 24576,
+  "transformer.decoder.layers.3.cross_attn.attention_weights.bias": 96,
+  "transformer.decoder.layers.3.cross_attn.value_proj.weight": 65536,
+  "transformer.decoder.layers.3.cross_attn.value_proj.bias": 256,
+  "transformer.decoder.layers.3.cross_attn.output_proj.weight": 65536,
+  "transformer.decoder.layers.3.cross_attn.output_proj.bias": 256,
+  "transformer.decoder.layers.3.norm1.weight": 256,
+  "transformer.decoder.layers.3.norm1.bias": 256,
+  "transformer.decoder.layers.3.self_attn.in_proj_weight": 196608,
+  "transformer.decoder.layers.3.self_attn.in_proj_bias": 768,
+  "transformer.decoder.layers.3.self_attn.out_proj.weight": 65536,
+  "transformer.decoder.layers.3.self_attn.out_proj.bias": 256,
+  "transformer.decoder.layers.3.norm2.weight": 256,
+  "transformer.decoder.layers.3.norm2.bias": 256,
+  "transformer.decoder.layers.3.linear1.weight": 524288,
+  "transformer.decoder.layers.3.linear1.bias": 2048,
+  "transformer.decoder.layers.3.linear2.weight": 524288,
+  "transformer.decoder.layers.3.linear2.bias": 256,
+  "transformer.decoder.layers.3.norm3.weight": 256,
+  "transformer.decoder.layers.3.norm3.bias": 256,
+  "transformer.decoder.layers.4.cross_attn.sampling_offsets.weight": 49152,
+  "transformer.decoder.layers.4.cross_attn.sampling_offsets.bias": 192,
+  "transformer.decoder.layers.4.cross_attn.attention_weights.weight": 24576,
+  "transformer.decoder.layers.4.cross_attn.attention_weights.bias": 96,
+  "transformer.decoder.layers.4.cross_attn.value_proj.weight": 65536,
+  "transformer.decoder.layers.4.cross_attn.value_proj.bias": 256,
+  "transformer.decoder.layers.4.cross_attn.output_proj.weight": 65536,
+  "transformer.decoder.layers.4.cross_attn.output_proj.bias": 256,
+  "transformer.decoder.layers.4.norm1.weight": 256,
+  "transformer.decoder.layers.4.norm1.bias": 256,
+  "transformer.decoder.layers.4.self_attn.in_proj_weight": 196608,
+  "transformer.decoder.layers.4.self_attn.in_proj_bias": 768,
+  "transformer.decoder.layers.4.self_attn.out_proj.weight": 65536,
+  "transformer.decoder.layers.4.self_attn.out_proj.bias": 256,
+  "transformer.decoder.layers.4.norm2.weight": 256,
+  "transformer.decoder.layers.4.norm2.bias": 256,
+  "transformer.decoder.layers.4.linear1.weight": 524288,
+  "transformer.decoder.layers.4.linear1.bias": 2048,
+  "transformer.decoder.layers.4.linear2.weight": 524288,
+  "transformer.decoder.layers.4.linear2.bias": 256,
+  "transformer.decoder.layers.4.norm3.weight": 256,
+  "transformer.decoder.layers.4.norm3.bias": 256,
+  "transformer.decoder.layers.5.cross_attn.sampling_offsets.weight": 49152,
+  "transformer.decoder.layers.5.cross_attn.sampling_offsets.bias": 192,
+  "transformer.decoder.layers.5.cross_attn.attention_weights.weight": 24576,
+  "transformer.decoder.layers.5.cross_attn.attention_weights.bias": 96,
+  "transformer.decoder.layers.5.cross_attn.value_proj.weight": 65536,
+  "transformer.decoder.layers.5.cross_attn.value_proj.bias": 256,
+  "transformer.decoder.layers.5.cross_attn.output_proj.weight": 65536,
+  "transformer.decoder.layers.5.cross_attn.output_proj.bias": 256,
+  "transformer.decoder.layers.5.norm1.weight": 256,
+  "transformer.decoder.layers.5.norm1.bias": 256,
+  "transformer.decoder.layers.5.self_attn.in_proj_weight": 196608,
+  "transformer.decoder.layers.5.self_attn.in_proj_bias": 768,
+  "transformer.decoder.layers.5.self_attn.out_proj.weight": 65536,
+  "transformer.decoder.layers.5.self_attn.out_proj.bias": 256,
+  "transformer.decoder.layers.5.norm2.weight": 256,
+  "transformer.decoder.layers.5.norm2.bias": 256,
+  "transformer.decoder.layers.5.linear1.weight": 524288,
+  "transformer.decoder.layers.5.linear1.bias": 2048,
+  "transformer.decoder.layers.5.linear2.weight": 524288,
+  "transformer.decoder.layers.5.linear2.bias": 256,
+  "transformer.decoder.layers.5.norm3.weight": 256,
+  "transformer.decoder.layers.5.norm3.bias": 256,
+  "transformer.decoder.norm.weight": 256,
+  "transformer.decoder.norm.bias": 256,
+  "transformer.decoder.ref_point_head.layers.0.weight": 131072,
+  "transformer.decoder.ref_point_head.layers.0.bias": 256,
+  "transformer.decoder.ref_point_head.layers.1.weight": 65536,
+  "transformer.decoder.ref_point_head.layers.1.bias": 256,
+  "transformer.decoder.bbox_embed.0.layers.0.weight": 65536,
+  "transformer.decoder.bbox_embed.0.layers.0.bias": 256,
+  "transformer.decoder.bbox_embed.0.layers.1.weight": 65536,
+  "transformer.decoder.bbox_embed.0.layers.1.bias": 256,
+  "transformer.decoder.bbox_embed.0.layers.2.weight": 1024,
+  "transformer.decoder.bbox_embed.0.layers.2.bias": 4,
+  "transformer.decoder.bbox_embed.1.layers.0.weight": 65536,
+  "transformer.decoder.bbox_embed.1.layers.0.bias": 256,
+  "transformer.decoder.bbox_embed.1.layers.1.weight": 65536,
+  "transformer.decoder.bbox_embed.1.layers.1.bias": 256,
+  "transformer.decoder.bbox_embed.1.layers.2.weight": 1024,
+  "transformer.decoder.bbox_embed.1.layers.2.bias": 4,
+  "transformer.decoder.bbox_embed.2.layers.0.weight": 65536,
+  "transformer.decoder.bbox_embed.2.layers.0.bias": 256,
+  "transformer.decoder.bbox_embed.2.layers.1.weight": 65536,
+  "transformer.decoder.bbox_embed.2.layers.1.bias": 256,
+  "transformer.decoder.bbox_embed.2.layers.2.weight": 1024,
+  "transformer.decoder.bbox_embed.2.layers.2.bias": 4,
+  "transformer.decoder.bbox_embed.3.layers.0.weight": 65536,
+  "transformer.decoder.bbox_embed.3.layers.0.bias": 256,
+  "transformer.decoder.bbox_embed.3.layers.1.weight": 65536,
+  "transformer.decoder.bbox_embed.3.layers.1.bias": 256,
+  "transformer.decoder.bbox_embed.3.layers.2.weight": 1024,
+  "transformer.decoder.bbox_embed.3.layers.2.bias": 4,
+  "transformer.decoder.bbox_embed.4.layers.0.weight": 65536,
+  "transformer.decoder.bbox_embed.4.layers.0.bias": 256,
+  "transformer.decoder.bbox_embed.4.layers.1.weight": 65536,
+  "transformer.decoder.bbox_embed.4.layers.1.bias": 256,
+  "transformer.decoder.bbox_embed.4.layers.2.weight": 1024,
+  "transformer.decoder.bbox_embed.4.layers.2.bias": 4,
+  "transformer.decoder.bbox_embed.5.layers.0.weight": 65536,
+  "transformer.decoder.bbox_embed.5.layers.0.bias": 256,
+  "transformer.decoder.bbox_embed.5.layers.1.weight": 65536,
+  "transformer.decoder.bbox_embed.5.layers.1.bias": 256,
+  "transformer.decoder.bbox_embed.5.layers.2.weight": 1024,
+  "transformer.decoder.bbox_embed.5.layers.2.bias": 4,
+  "transformer.decoder.class_embed.0.weight": 256,
+  "transformer.decoder.class_embed.0.bias": 1,
+  "transformer.tgt_embed.weight": 256000,
+  "transformer.enc_output.weight": 65536,
+  "transformer.enc_output.bias": 256,
+  "transformer.enc_output_norm.weight": 256,
+  "transformer.enc_output_norm.bias": 256,
+  "transformer.text_proj.layers.0.weight": 131072,
+  "transformer.text_proj.layers.0.bias": 128,
+  "transformer.text_proj.layers.1.weight": 32768,
+  "transformer.text_proj.layers.1.bias": 256,
+  "transformer.enc_out_bbox_embed.layers.0.weight": 65536,
+  "transformer.enc_out_bbox_embed.layers.0.bias": 256,
+  "transformer.enc_out_bbox_embed.layers.1.weight": 65536,
+  "transformer.enc_out_bbox_embed.layers.1.bias": 256,
+  "transformer.enc_out_bbox_embed.layers.2.weight": 1024,
+  "transformer.enc_out_bbox_embed.layers.2.bias": 4,
+  "transformer.enc_out_class_embed.weight": 256,
+  "transformer.enc_out_class_embed.bias": 1,
+  "label_enc.weight": 12544,
+  "input_proj.0.0.weight": 131072,
+  "input_proj.0.0.bias": 256,
+  "input_proj.0.1.weight": 256,
+  "input_proj.0.1.bias": 256,
+  "input_proj.1.0.weight": 262144,
+  "input_proj.1.0.bias": 256,
+  "input_proj.1.1.weight": 256,
+  "input_proj.1.1.bias": 256,
+  "input_proj.2.0.weight": 2359296,
+  "input_proj.2.0.bias": 256,
+  "input_proj.2.1.weight": 256,
+  "input_proj.2.1.bias": 256
+}
+loading annotations into memory...
+Done (t=0.27s)
+creating index...
+index created!
+/opt/miniconda/envs/ovdq/lib/python3.10/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3526.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Test:  [   0/1209]  eta: 1:18:20    time: 3.8875  data: 0.2942  max mem: 11202
+Test:  [  10/1209]  eta: 0:35:19    time: 1.7681  data: 0.0361  max mem: 11304
+Test:  [  20/1209]  eta: 0:33:02    time: 1.5561  data: 0.0111  max mem: 11326
+Test:  [  30/1209]  eta: 0:37:15    time: 1.9665  data: 0.0114  max mem: 11326
+Test:  [  40/1209]  eta: 0:41:29    time: 2.6146  data: 0.0106  max mem: 11326
+Test:  [  50/1209]  eta: 0:45:35    time: 3.0800  data: 0.0104  max mem: 11326
+Test:  [  60/1209]  eta: 0:47:54    time: 3.2664  data: 0.0103  max mem: 11326
+Test:  [  70/1209]  eta: 0:48:48    time: 3.1080  data: 0.0110  max mem: 11326
+Test:  [  80/1209]  eta: 0:49:30    time: 3.0233  data: 0.0119  max mem: 11326
+Test:  [  90/1209]  eta: 0:50:10    time: 3.1131  data: 0.0122  max mem: 11350
+Test:  [ 100/1209]  eta: 0:51:23    time: 3.3849  data: 0.0114  max mem: 11350
+Test:  [ 110/1209]  eta: 0:51:10    time: 3.2682  data: 0.0108  max mem: 11390
+Test:  [ 120/1209]  eta: 0:50:39    time: 2.8460  data: 0.0114  max mem: 11390
+Test:  [ 130/1209]  eta: 0:50:50    time: 3.0072  data: 0.0121  max mem: 11390
+Test:  [ 140/1209]  eta: 0:50:32    time: 3.1147  data: 0.0124  max mem: 11390
+Test:  [ 150/1209]  eta: 0:50:38    time: 3.1464  data: 0.0125  max mem: 11390
+Test:  [ 160/1209]  eta: 0:50:18    time: 3.1659  data: 0.0125  max mem: 11390
+Test:  [ 170/1209]  eta: 0:50:14    time: 3.1411  data: 0.0123  max mem: 11390
+Test:  [ 180/1209]  eta: 0:49:53    time: 3.1634  data: 0.0124  max mem: 11390
+Test:  [ 190/1209]  eta: 0:49:34    time: 3.0723  data: 0.0124  max mem: 11390
+Test:  [ 200/1209]  eta: 0:49:26    time: 3.2211  data: 0.0122  max mem: 11390
+Test:  [ 210/1209]  eta: 0:49:13    time: 3.3102  data: 0.0122  max mem: 11390
+Test:  [ 220/1209]  eta: 0:48:54    time: 3.2354  data: 0.0121  max mem: 11390
+Test:  [ 230/1209]  eta: 0:48:34    time: 3.1952  data: 0.0119  max mem: 11390
+Test:  [ 240/1209]  eta: 0:48:19    time: 3.2762  data: 0.0118  max mem: 11390
+Test:  [ 250/1209]  eta: 0:47:55    time: 3.2435  data: 0.0116  max mem: 11390
+Test:  [ 260/1209]  eta: 0:47:35    time: 3.2062  data: 0.0118  max mem: 11390
+Test:  [ 270/1209]  eta: 0:47:13    time: 3.2590  data: 0.0120  max mem: 11390
+Test:  [ 280/1209]  eta: 0:46:36    time: 3.0305  data: 0.0120  max mem: 11397
+Test:  [ 290/1209]  eta: 0:46:10    time: 2.9750  data: 0.0120  max mem: 11397
+Test:  [ 300/1209]  eta: 0:45:42    time: 3.1035  data: 0.0119  max mem: 11397
+Test:  [ 310/1209]  eta: 0:45:11    time: 3.0442  data: 0.0118  max mem: 11397
+Test:  [ 320/1209]  eta: 0:44:44    time: 3.0651  data: 0.0115  max mem: 11397
+Test:  [ 330/1209]  eta: 0:44:15    time: 3.0913  data: 0.0116  max mem: 11397
+Test:  [ 340/1209]  eta: 0:43:47    time: 3.0914  data: 0.0118  max mem: 11397
+Test:  [ 350/1209]  eta: 0:43:26    time: 3.2505  data: 0.0118  max mem: 11397
+Test:  [ 360/1209]  eta: 0:43:03    time: 3.3571  data: 0.0115  max mem: 11397
+Test:  [ 370/1209]  eta: 0:42:37    time: 3.2965  data: 0.0117  max mem: 11397
+Test:  [ 380/1209]  eta: 0:42:09    time: 3.2188  data: 0.0120  max mem: 11397
+Test:  [ 390/1209]  eta: 0:41:42    time: 3.1929  data: 0.0119  max mem: 11397
+Test:  [ 400/1209]  eta: 0:41:18    time: 3.2923  data: 0.0386  max mem: 11397
+Test:  [ 410/1209]  eta: 0:40:49    time: 3.2767  data: 0.0386  max mem: 11397
+Test:  [ 420/1209]  eta: 0:40:20    time: 3.1613  data: 0.0115  max mem: 11397
+Test:  [ 430/1209]  eta: 0:39:47    time: 3.0410  data: 0.0112  max mem: 11397
+Test:  [ 440/1209]  eta: 0:39:13    time: 2.9034  data: 0.0115  max mem: 11397
+Test:  [ 450/1209]  eta: 0:38:43    time: 2.9701  data: 0.0117  max mem: 11397
+Test:  [ 460/1209]  eta: 0:38:15    time: 3.1357  data: 0.0113  max mem: 11397
+Test:  [ 470/1209]  eta: 0:37:46    time: 3.1991  data: 0.0109  max mem: 11397
+Test:  [ 480/1209]  eta: 0:37:12    time: 3.0343  data: 0.0109  max mem: 11397
+Test:  [ 490/1209]  eta: 0:36:43    time: 3.0328  data: 0.0114  max mem: 11397
+Test:  [ 500/1209]  eta: 0:36:14    time: 3.1630  data: 0.0118  max mem: 11397
+Test:  [ 510/1209]  eta: 0:35:45    time: 3.1812  data: 0.0117  max mem: 11397
+Test:  [ 520/1209]  eta: 0:35:18    time: 3.2897  data: 0.0117  max mem: 11397
+Test:  [ 530/1209]  eta: 0:34:46    time: 3.1542  data: 0.0117  max mem: 11397
+Test:  [ 540/1209]  eta: 0:34:17    time: 3.0701  data: 0.0120  max mem: 11397
+Test:  [ 550/1209]  eta: 0:33:47    time: 3.1814  data: 0.0122  max mem: 11397
+Test:  [ 560/1209]  eta: 0:33:14    time: 3.0212  data: 0.0118  max mem: 11397
+Test:  [ 570/1209]  eta: 0:32:47    time: 3.1230  data: 0.0115  max mem: 11397
+Test:  [ 580/1209]  eta: 0:32:15    time: 3.1847  data: 0.0120  max mem: 11397
+Test:  [ 590/1209]  eta: 0:31:45    time: 3.0618  data: 0.0124  max mem: 11397
+Test:  [ 600/1209]  eta: 0:31:14    time: 3.0853  data: 0.0120  max mem: 11397
+Test:  [ 610/1209]  eta: 0:30:47    time: 3.2627  data: 0.0122  max mem: 11397
+Test:  [ 620/1209]  eta: 0:30:17    time: 3.3213  data: 0.0126  max mem: 11397
+Test:  [ 630/1209]  eta: 0:29:48    time: 3.2169  data: 0.0122  max mem: 11397
+Test:  [ 640/1209]  eta: 0:29:18    time: 3.2368  data: 0.0123  max mem: 11397
+Test:  [ 650/1209]  eta: 0:28:45    time: 3.0669  data: 0.0124  max mem: 11397
+Test:  [ 660/1209]  eta: 0:28:14    time: 2.9478  data: 0.0120  max mem: 11397
+Test:  [ 670/1209]  eta: 0:27:42    time: 3.0006  data: 0.0116  max mem: 11397
+Test:  [ 680/1209]  eta: 0:27:10    time: 2.9830  data: 0.0114  max mem: 11397
+Test:  [ 690/1209]  eta: 0:26:38    time: 2.9178  data: 0.0111  max mem: 11397
+Test:  [ 700/1209]  eta: 0:26:08    time: 3.0364  data: 0.0110  max mem: 11397
+Test:  [ 710/1209]  eta: 0:25:37    time: 3.1008  data: 0.0111  max mem: 11397
+Test:  [ 720/1209]  eta: 0:25:05    time: 2.9657  data: 0.0109  max mem: 11397
+Test:  [ 730/1209]  eta: 0:24:36    time: 3.1729  data: 0.0107  max mem: 11397
+Test:  [ 740/1209]  eta: 0:24:08    time: 3.4342  data: 0.0108  max mem: 11397
+Test:  [ 750/1209]  eta: 0:23:38    time: 3.3421  data: 0.0105  max mem: 11397
+Test:  [ 760/1209]  eta: 0:23:07    time: 3.1711  data: 0.0105  max mem: 11397
+Test:  [ 770/1209]  eta: 0:22:37    time: 3.1472  data: 0.0104  max mem: 11397
+Test:  [ 780/1209]  eta: 0:22:05    time: 3.1194  data: 0.0106  max mem: 11397
+Test:  [ 790/1209]  eta: 0:21:36    time: 3.1600  data: 0.0113  max mem: 11397
+Test:  [ 800/1209]  eta: 0:21:05    time: 3.2329  data: 0.0113  max mem: 11397
+Test:  [ 810/1209]  eta: 0:20:33    time: 3.0546  data: 0.0105  max mem: 11397
+Test:  [ 820/1209]  eta: 0:20:02    time: 2.9727  data: 0.0101  max mem: 11397
+Test:  [ 830/1209]  eta: 0:19:30    time: 2.9556  data: 0.0103  max mem: 11397
+Test:  [ 840/1209]  eta: 0:18:59    time: 2.9915  data: 0.0104  max mem: 11397
+Test:  [ 850/1209]  eta: 0:18:30    time: 3.2632  data: 0.0102  max mem: 11397
+Test:  [ 860/1209]  eta: 0:18:00    time: 3.3458  data: 0.0099  max mem: 11397
+Test:  [ 870/1209]  eta: 0:17:30    time: 3.3034  data: 0.0103  max mem: 11397
+Test:  [ 880/1209]  eta: 0:16:59    time: 3.2202  data: 0.0106  max mem: 11397
+Test:  [ 890/1209]  eta: 0:16:28    time: 3.1885  data: 0.0106  max mem: 11397
+Test:  [ 900/1209]  eta: 0:15:57    time: 3.1210  data: 0.0101  max mem: 11397
+Test:  [ 910/1209]  eta: 0:15:25    time: 2.9326  data: 0.0102  max mem: 11397
+Test:  [ 920/1209]  eta: 0:14:54    time: 2.9465  data: 0.0109  max mem: 11397
+Test:  [ 930/1209]  eta: 0:14:23    time: 2.9892  data: 0.0109  max mem: 11397
+Test:  [ 940/1209]  eta: 0:13:52    time: 3.0440  data: 0.0105  max mem: 11397
+Test:  [ 950/1209]  eta: 0:13:21    time: 3.1837  data: 0.0105  max mem: 11397
+Test:  [ 960/1209]  eta: 0:12:50    time: 3.1988  data: 0.0106  max mem: 11397
+Test:  [ 970/1209]  eta: 0:12:20    time: 3.1898  data: 0.0104  max mem: 11397
+Test:  [ 980/1209]  eta: 0:11:49    time: 3.1812  data: 0.0106  max mem: 11397
+Test:  [ 990/1209]  eta: 0:11:18    time: 3.1644  data: 0.0111  max mem: 11397
+Test:  [1000/1209]  eta: 0:10:47    time: 3.2098  data: 0.0108  max mem: 11397
+Test:  [1010/1209]  eta: 0:10:16    time: 3.1393  data: 0.0108  max mem: 11397
+Test:  [1020/1209]  eta: 0:09:46    time: 3.1459  data: 0.0107  max mem: 11397
+Test:  [1030/1209]  eta: 0:09:14    time: 3.0954  data: 0.0105  max mem: 11404
+Test:  [1040/1209]  eta: 0:08:44    time: 3.0900  data: 0.0109  max mem: 11404
+Test:  [1050/1209]  eta: 0:08:12    time: 3.1346  data: 0.0108  max mem: 11404
+Test:  [1060/1209]  eta: 0:07:41    time: 2.9392  data: 0.0105  max mem: 11404
+Test:  [1070/1209]  eta: 0:07:10    time: 2.9652  data: 0.0104  max mem: 11404
+Test:  [1080/1209]  eta: 0:06:39    time: 3.1455  data: 0.0103  max mem: 11404
+Test:  [1090/1209]  eta: 0:06:08    time: 3.1750  data: 0.0104  max mem: 11404
+Test:  [1100/1209]  eta: 0:05:37    time: 3.1812  data: 0.0106  max mem: 11404
+Test:  [1110/1209]  eta: 0:05:06    time: 3.1391  data: 0.0108  max mem: 11404
+Test:  [1120/1209]  eta: 0:04:36    time: 3.3122  data: 0.0110  max mem: 11404
+Test:  [1130/1209]  eta: 0:04:05    time: 3.3476  data: 0.0108  max mem: 11404
+Test:  [1140/1209]  eta: 0:03:34    time: 3.1100  data: 0.0109  max mem: 11404
+Test:  [1150/1209]  eta: 0:03:02    time: 2.6577  data: 0.0111  max mem: 11404
+Test:  [1160/1209]  eta: 0:02:31    time: 2.2763  data: 0.0120  max mem: 11404
+Test:  [1170/1209]  eta: 0:02:00    time: 2.3303  data: 0.0125  max mem: 11404
+Test:  [1180/1209]  eta: 0:01:29    time: 2.3697  data: 0.0126  max mem: 11404
+Test:  [1190/1209]  eta: 0:00:58    time: 2.3740  data: 0.0133  max mem: 11404
+Test:  [1200/1209]  eta: 0:00:27    time: 2.3972  data: 0.0131  max mem: 11404
+Test:  [1208/1209]  eta: 0:00:03    time: 2.4376  data: 0.0130  max mem: 11404
+Test: Total time: 1:01:42 (3.0626 s / it)
+Usage count: [631033, 241976, 153843, 234638, 1247258, 106090, 152466, 195337, 1056499, 335795, 290612, 190453]
+Usage ratio: [0.13048656284809113, 0.050036393105983734, 0.03181203454732895, 0.04851902276277542, 0.2579110860824585, 0.021937550976872444, 0.03152729570865631, 0.04039226472377777, 0.21846546232700348, 0.06943652033805847, 0.0600934661924839, 0.039382342249155045]
+Normalized entropy: 0.8683920502662659
+Averaged stats: 
+Evaluator image count: 4836
+IoU type: bbox, stored evaluation batches: 1209
+Accumulating evaluation results...
+DONE (t=4.15s).
+IoU metric: bbox
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.327
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.481
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.342
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.196
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.364
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.414
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.283
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.491
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.528
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.335
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.574
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.692
+bbox AP base: 48.29175639277033
+bbox AP target: 47.58218417331213
+bbox AR base: 74.78039532994325
+bbox AR target: 74.4459739060513

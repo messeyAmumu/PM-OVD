@@ -105,7 +105,7 @@ def run(cli):
                             all_classes=str(spec["classes_path"]), pseudo_box="",
                             label_map=False, target_class_factor=1.0, analysis=False,
                             use_gt_oracle=False, guidance_class="correct", intra_region=False,
-                            topk=50, prompt_key_path="", pool_size=8, distributed=False,
+                            topk=getattr(cli, "topk", 50), prompt_key_path="", pool_size=8, distributed=False,
                             rank=0, world_size=1).items():
         setattr(args, name, value)
     model, _, post = MODULE_BUILD_FUNCS.get(args.modelname)(args)

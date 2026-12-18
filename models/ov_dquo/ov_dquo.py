@@ -382,6 +382,7 @@ class OV_DQUO(nn.Module):
         samples: NestedTensor,
         categories,
         targets=None,
+        usage_count=None,
     ):
         if isinstance(samples, (list, torch.Tensor)):
             samples = nested_tensor_from_tensor_list(samples)
@@ -560,32 +561,39 @@ class OV_DQUO(nn.Module):
             for coord in sample_box:
                 if "RN" in self.args.backbone:
                     src_feature = ori_clip_features["layer3"] # C4 in ResNet
-                    # src_feature = ori_clip_features["layer4"] # C4 in ResNet
                     sizes = [((1 - m[0].float()).sum(), (1 - m[:, 0].float()).sum()) for m in src_feature.decompose()[1]]
-                    roi_features, patched_feats = sample_feature_rn(
-                    # roi_features = sample_feature_rn(
+                    roi_features, patched_feats, res = sample_feature_rn(
                                             sizes,
                                            coord,
                                            src_feature.tensors,
                                            self.args,
                                            self.backbone,
                                            extra_conv=True)
-                    # roi_feats.append(roi_features)
                 else:
                     src_feature = ori_clip_features["dense"] # dense feature for ViT
                     sizes = [((1 - m[0].float()).sum(), (1 - m[:, 0].float()).sum()) for m in src_feature.decompose()[1]]
-                    # roi_feats.append(
                     roi_features = sample_feature_vit(sizes,
                                         coord,
                                         src_feature.tensors)
-            # roi_features = roi_feats[-1]
             clip_outputs_class = roi_features @ text_feature.t()
+            
+            # ------------------------------------------
+            selected_idx = res["prompt_idx"]
 
+            selected_idx = selected_idx.detach().cpu()
+
+            batch_count = torch.bincount(
+                selected_idx[:, 0],
+                minlength=self.args.pool_size,
+            )
+            usage_count += batch_count
+            
+            
+            
             # ----------------------------------------------------------------------------------------------
             if "RN" in self.args.backbone and getattr(self.args, "intra_region", True):
                 patched_feats = patched_feats / patched_feats.norm(dim=-1, keepdim=True)
                 patched_logits = torch.matmul(patched_feats, text_feature.t())
-                # A, B = self.backbone[0].bclassifier(patched_feats, patched_logits, None, False)
 
                 # Set externally through your evaluation configuration.
                 use_gt_oracle = self.args.use_gt_oracle

@@ -31,12 +31,12 @@ torch.backends.cuda.enable_math_sdp(True)
 
 def get_args_parser():
     parser = argparse.ArgumentParser("Set transformer detector", add_help=False)
-    parser.add_argument("--config_file", type=str, default=str(ROOT / "config/OV_COCO/OVDQUO_RN50.py"))
+    parser.add_argument("--config_file", type=str, default=str(ROOT / "config/OV_COCO/PM-OVD_RN50.py"))
     parser.add_argument(
         "--options",
         nargs="+",
         action=DictAction,
-        default={"batch_size":1},
+        default={"batch_size":4},
         help="override some settings in the used config, the key-value pair "
         "in xxx=yyy format will be merged into config file.",
     )
@@ -47,10 +47,12 @@ def get_args_parser():
     parser.add_argument("--seed", default=42, type=int)
     parser.add_argument('--topk', default=50, type=int)
     parser.add_argument("--use_gt_oracle", action="store_true", default=False)
-    parser.add_argument('--prompt_key_path', default='', type=str)
+    parser.add_argument('--prompt_key_path', default=None, type=str)
+    parser.add_argument('--visual_prompt_path', type=str)
+    parser.add_argument('--prompt_key_init', default=None, type=str)
     parser.add_argument('--pool_size', default=8, type=int)
     # parser.add_argument("--resume", default="", help="resume from checkpoint")
-    parser.add_argument("--resume", default=resource("checkpoints", "OVDQUO_RN50_COCO.pth"), help="resume from checkpoint")
+    parser.add_argument("--resume", default=resource("checkpoints", "PM-OVD_RN50_COCO.pth"), help="resume from checkpoint")
     parser.add_argument("--resume-training", action="store_true")
     parser.add_argument("--start_epoch", default=0, type=int, metavar="N", help="start epoch")
     # parser.add_argument("--eval", action="store_true")

@@ -10,10 +10,10 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT))
 PRESETS = {
-    "rn50": ("OV_COCO/OVDQUO_RN50.py", "OVDQUO_RN50_COCO.pth"),
-    "rn50x4": ("OV_COCO/OVDQUO_RN50x4.py", "OVDQUO_RN50x4_COCO.pth"),
-    "vitb16": ("OV_LVIS/OVDQUO_ViTB16.py", "OVDQUO_ViT-B16_LVIS.pth"),
-    "vitl14": ("OV_LVIS/OVDQUO_ViTL14.py", "OVDQUO_ViT-L14_LVIS.pth"),
+    "rn50": ("OV_COCO/PM-OVD_RN50.py", "PM-OVD_RN50_COCO.pth"),
+    "rn50x4": ("OV_COCO/PM-OVD_RN50x4.py", "PM-OVD_RN50x4_COCO.pth"),
+    "vitb16": ("OV_LVIS/PM-OVD_ViTB16.py", "PM-OVD_ViT-B16_LVIS.pth"),
+    "vitl14": ("OV_LVIS/PM-OVD_ViTL14.py", "PM-OVD_ViT-L14_LVIS.pth"),
 }
 
 
@@ -25,18 +25,25 @@ def parse_args():
     p.add_argument("--target", choices=["coco", "objects365"])
     p.add_argument("--annotation", type=Path)
     p.add_argument("--images-dir", type=Path)
+    p.add_argument("--prompt-key-init", type=str, default=None)
+    p.add_argument("--prompt-key-path", type=str, default=None)
+    p.add_argument("--visual-prompt-path", type=str, default=None)
     p.add_argument("--num-workers", type=int, default=0, help="Transfer data-loader workers")
     p.add_argument("--max-size", type=int, default=896, help="Transfer canvas size")
     p.add_argument("--limit", type=int, help="Transfer diagnostic subset only")
     p.add_argument("--image", type=Path)
     p.add_argument("--output", type=Path)
-    p.add_argument("--data-root", type=Path)
+    p.add_argument("--pool-size", type=int, default=8)
+    p.add_argument("--topk", type=int, default=50, help="CGIM tokens per category per region (default: 50)")
+    p.add_argument("--data-root", type=Path, default='/home/coco')
     p.add_argument("--device", default="cuda")
-    p.add_argument("--batch-size", type=int, default=1)
+    p.add_argument("--batch-size", type=int, default=4)
     p.add_argument("--pseudo-box", default=None)
     p.add_argument("--dry-run", action="store_true", help="Print a training command without launching training")
     p.add_argument("--intra-region", action=argparse.BooleanOptionalAction, default=None)
     args = p.parse_args()
+    if args.topk < 1:
+        p.error("--topk must be a positive integer")
     if args.limit is not None and args.mode != "transfer":
         p.error("--limit is supported only for transfer")
     return args
@@ -59,12 +66,26 @@ def main():
         command = [sys.executable, str(ROOT / "main.py"), "--config_file", str(config),
                    "--output_dir", str(output), "--resume", checkpoint,
                    "--device", cli.device, "--intra-region" if intra else "--no-intra-region",
+                   "--topk", str(cli.topk),
                    "--options", "batch_size=" + str(cli.batch_size)]
         if cli.mode == "evaluate":
             command.insert(2, "--eval")
         if cli.backbone in ("rn50", "rn50x4"):
-            key = "routing_keys_k8.pt" if cli.backbone == "rn50" else "routing_keys_k8_x4.pt"
-            command[command.index("--options"):command.index("--options")] = ["--pool_size", "8", "--prompt_key_path", str(ROOT / "assets" / key)]
+            # key = "routing_keys_k8.pt" if cli.backbone == "rn50" else "routing_keys_k8_x4.pt"
+            command[command.index("--options"):command.index("--options")] = ["--pool_size", str(cli.pool_size)]
+
+        if cli.prompt_key_init is not None:
+            pos = command.index("--options")
+            command[pos:pos] = [
+                "--prompt_key_init", cli.prompt_key_init,
+            ]
+                    
+        for name in ("visual_prompt_path", "prompt_key_path"):
+            value = getattr(cli, name)
+            if value is not None:
+                pos = command.index("--options")
+                command[pos:pos] = ["--" + name, value]
+            
         if cli.pseudo_box is not None:
             command.append("pseudo_box=" + cli.pseudo_box)
         # Validate parser/config compatibility without building a dataset or training.
@@ -97,12 +118,12 @@ def main():
     torch.backends.cuda.enable_mem_efficient_sdp(False)
     cfg = SLConfig.fromfile(str(config))._cfg_dict.to_dict()
     args = argparse.Namespace(**cfg)
-    if hasattr(args, "paper_prompt_key_path"):
-        args.prompt_key_path = args.paper_prompt_key_path
-        args.pool_size = args.paper_prompt_pool_size
+    # if hasattr(args, "paper_prompt_key_path"):
+    #     args.prompt_key_path = args.paper_prompt_key_path
+    #     args.pool_size = args.paper_prompt_pool_size
     defaults = dict(device=cli.device, seed=42, use_gt_oracle=False,
-                    guidance_class="correct", topk=50, prompt_key_path="",
-                    pool_size=10, analysis=False, intra_region=intra,
+                    guidance_class="correct", topk=cli.topk, prompt_key_path="",
+                    pool_size=8, analysis=False, intra_region=intra,
                     distributed=False, rank=0, world_size=1, gpu=0, amp=False)
     for k, v in defaults.items():
         if k not in ("prompt_key_path", "pool_size") or not hasattr(args, k):

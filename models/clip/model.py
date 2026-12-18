@@ -101,34 +101,13 @@ class AttentionPool2d(nn.Module):
             self.positional_embedding = nn.Parameter(torch.randn(spacial_dim ** 2 + 1, embed_dim) / embed_dim ** 0.5)
             self.visual_prompt = VisualPrompt(length=spacial_dim ** 2 + 1, embed_dim=embed_dim, embedding_key='mean', prompt_init='uniform',
                     prompt_pool=True, prompt_key=True, pool_size=args.pool_size, top_k=1, batchwise_prompt=False,
-                    prompt_key_init='uniform', output_dim=output_dim, prompt_key_path=args.prompt_key_path)
+                    prompt_key_init=args.prompt_key_init, output_dim=output_dim, prompt_key_path=args.prompt_key_path)
         self.k_proj = nn.Linear(embed_dim, embed_dim)
         self.q_proj = nn.Linear(embed_dim, embed_dim)
         self.v_proj = nn.Linear(embed_dim, embed_dim)
         self.c_proj = nn.Linear(embed_dim, output_dim or embed_dim)
         self.num_heads = num_heads
         
-        
-        #----------rn50, prompt:2048
-        # self.proj_1 = nn.Linear(embed_dim, embed_dim)
-        # self.proj_2 = nn.Linear(embed_dim, embed_dim // 2)
-        
-        #----------rn50, prompt:512
-        # self.proj_1 = nn.Linear(embed_dim, embed_dim//4)
-        # self.proj_2 = nn.Linear(embed_dim//4, embed_dim)
-        # self.proj_3 = nn.Linear(embed_dim//4, embed_dim//2)
-        
-        #----------rn50, prompt:256
-        # self.proj_1 = nn.Linear(embed_dim, embed_dim//8)
-        # self.proj_2 = nn.Linear(embed_dim//8, embed_dim)
-        # self.proj_3 = nn.Linear(embed_dim//8, embed_dim//2)
-
-        #----------rn50x4,both
-        # self.proj_1 = nn.Linear(embed_dim, embed_dim//2)
-        # self.proj_2 = nn.Linear(embed_dim//2, embed_dim)
-        # self.proj_3 = nn.Linear(embed_dim//2,  embed_dim//4)
-        
-        #----------rn50, prompt:1024
         self.proj_1 = nn.Linear(embed_dim, embed_dim//2)
         self.proj_2 = nn.Linear(embed_dim//2, embed_dim)
         if output_dim != embed_dim // 2:
@@ -137,47 +116,16 @@ class AttentionPool2d(nn.Module):
 
     def forward(self, x, box_emb=None):
         res = self.visual_prompt(x, prompt_mask=None, cls_features=None)
-        selected_prompt = res['pos_prompt'].permute(1, 0 , 2) 
+        selected_prompt = res['batched_prompt'][:,0].permute(1, 0 , 2) 
 
         x = x.flatten(start_dim=2).permute(2, 0, 1)  # NCHW -> (HW)NC
         x = torch.cat([x.mean(dim=0, keepdim=True), x], dim=0)  # (HW+1)NC
         if box_emb is None:
-            # origin_x = x + self.positional_embedding[:, None, :].to(x.dtype)  # (HW+1)NC
-            # # patched_x = self.proj_1(x)
             
-            #----------rn50, prompt:2048
-            # reduced_x = x
-            # reduced_x = reduced_x + selected_prompt
-            # patched_x = self.proj_2(reduced_x)
-            # x = self.proj_1(reduced_x)
-            
-            
-            #----------rn50, prompt:1024
             reduced_x = self.proj_1(x)
             reduced_x = reduced_x + selected_prompt
             patched_x = self.proj_3(reduced_x) if hasattr(self, "proj_3") else reduced_x
             x = self.proj_2(reduced_x)
-            
-            #----------rn50x4,both    
-            # reduced_x = self.proj_1(x)
-            # reduced_x = reduced_x + selected_prompt
-            # patched_x = self.proj_3(reduced_x)
-            # x = self.proj_2(reduced_x)
-            
-            
-            #----------rn50, prompt:256,512
-            # reduced_x = self.proj_1(x)
-            # reduced_x = reduced_x + selected_prompt
-            # patched_x = self.proj_3(reduced_x)
-            # x = self.proj_2(reduced_x)
-            
-            #----------rn50,256,512
-            # reduced_x = self.proj_1(x)
-            # reduced_x = reduced_x + selected_prompt
-            # patched_x = reduced_x
-            # x = self.proj_2(reduced_x)
-            
-            # x = origin_x
         else:
             pos_emb = self.positional_embedding(box_emb)
             x = x + pos_emb
@@ -201,98 +149,11 @@ class AttentionPool2d(nn.Module):
             training=self.training,
             need_weights=False
         )
-        # return x.squeeze(0)
-        return x.squeeze(0), patched_x.transpose(0, 1)
+        return x.squeeze(0), patched_x.transpose(0, 1), res
 
 from models.paper_modules.cgim import topk_patch_aggregate
 
 from models.paper_modules.cgim import CGIM as BClassifier
-        
-    # def forward(self, feats, c): # N x P x K, N x P x C Q=512, K=1024, C=65, V=1024
-    #     device = feats.device
-    #     V = self.v(feats) # N x P x V, unsorted
-    #     Q = self.q(feats).view(feats.shape[0], feats.shape[1], -1) # N x P x Q, unsorted
-        
-    #     # handle multiple classes without for loop
-    #     _, m_indices = torch.sort(c, 1, descending=True) # sort class scores along the instance dimension, m_indices in shape N x P x C
-    #     m_feats = torch.zeros(feats.shape[0], c.shape[-1], feats.shape[-1]).to(device)
-    #     for i in range(feats.shape[0]):
-    #         m_feats[i] = torch.index_select(feats[i], dim=0, index=m_indices[i, 0, :]) # select critical instances, m_feats in shape C x K 
-    #     q_max = self.q(m_feats) # compute queries of critical instances, q_max in shape C x Q
-    #     A = torch.matmul(Q, q_max.transpose(1, 2)) # compute inner product of Q to each entry of q_max, A in shape N x C, each column contains unnormalized attention scores
-    #     A = F.softmax( A / torch.sqrt(torch.tensor(Q.shape[1], dtype=torch.float32, device=device)), 0) # normalize attention scores, A in shape N x C, 
-    #     B = torch.matmul(A.transpose(1, 2), V) # compute bag representation, B in shape C x V
-       
-    #     return A, B 
-
-class PropagateNet(nn.Module):
-    
-    def __init__(self, input_dim, hidden_dim, has_input_mask=False, num_layers=2, dropout=0.5, 
-                mask_temperature=0.1 # embedding | class
-    ):
-        super().__init__()
-        self.has_input_mask = has_input_mask
-        start_mask_dim = 1 if has_input_mask else 0
-        self.mask_temperature = mask_temperature
-
-        self.main_layers = nn.ModuleList()
-        self.mask_layers = nn.ModuleList()
-        self.dropout = nn.Dropout(p=dropout)
-        self.num_layers = num_layers
-
-        for i in range(num_layers):
-            channels = input_dim if i == 0 else hidden_dim
-            self.main_layers.append(nn.Sequential(
-                nn.Conv2d(channels + start_mask_dim, hidden_dim, kernel_size=3, stride=1, padding=1),
-                nn.BatchNorm2d(hidden_dim),
-                nn.ReLU(),
-            ))
-
-            self.mask_layers.append(nn.Conv2d(hidden_dim, 1, kernel_size=3, stride=1, padding=1))
-            start_mask_dim += 1
-        
-        # more proj for regression
-        self.class_proj = nn.Linear(hidden_dim, 1) #将隐藏层维度转换为一个标量输出
-
-    def forward(self, embedding, mask=None):
-        masks = []
-        if self.has_input_mask:
-            assert mask is not None 
-            masks.append(mask.float())
-        
-        outputs = []
-        for i in range(self.num_layers):
-            if len(masks) > 0:
-                embedding = torch.cat([embedding,] + masks, dim=1) # mask对应的维度在持续增加, 256,257,258
-            
-            embedding = self.main_layers[i](embedding)
-
-            # merge2 (bad)
-            # embedding = self.dropout(embedding)
-
-            mask_logits = self.mask_layers[i](embedding) / self.mask_temperature # 预测掩码
-            mask_weights = mask_logits.sigmoid()
-            masks.insert(0, mask_weights) 
-
-            out = {}
-
-            # -------- classification -------- #
-            mask_weights = mask_weights / mask_weights.sum(dim=[2, 3], keepdim=True)
-            latent = (embedding * mask_weights).sum(dim=[2, 3]) # 整个空间维度用同一个，所有特征，对每个TOPK类别的一个256维嵌入特征
-            
-            # dropout
-            latent = self.dropout(latent)
-            
-            out['class'] = self.class_proj(latent)
-            outputs.append(out)
-            
-
-        results = [o['class'] for o in outputs] # 每个ROI，对每TOPK结果给一个分类评估
-
-        if not self.training:
-            results = results[-1]
-        return results
-
 
 class ModifiedResNet(nn.Module):
     """
@@ -328,17 +189,9 @@ class ModifiedResNet(nn.Module):
 
         embed_dim = width * 32  # the ResNet feature dimension
         self.attnpool = AttentionPool2d(input_resolution // 32, embed_dim, heads, output_dim, args)
-        # self.attnpool = AttentionPool2d(9, embed_dim, heads, output_dim, args)
-        # self.attnpool = AttentionPool2d(3, embed_dim, heads, output_dim, args)
-        # self.attnpool = AttentionPool2d(5, embed_dim, heads, output_dim, args)
 
         self.bclassifier = BClassifier(output_dim, topk=args.topk)
 
-        # self.T = 128
-        # self.Tpos_emb = 128
-        # self.Temb = 128
-        # self.cls_input_dim = self.Temb
-        # self.per_cls_cnn = PropagateNet(self.cls_input_dim, 256, num_layers=1)
 
     def _make_layer(self, planes, blocks, stride=1, bn=nn.BatchNorm2d):
         layers = [Bottleneck(self._inplanes, planes, stride, bn)]

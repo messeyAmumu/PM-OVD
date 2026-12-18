@@ -15,7 +15,11 @@ def main():
     for relative, spec in links.items():
         if cli.group != "all" and spec["group"] != cli.group:
             continue
-        path = ROOT / relative
+        import sys
+        sys.path.insert(0, str(ROOT))
+        from project_paths import resource
+        kind, name = relative.split("/", 1)
+        path = Path(resource(kind, name))
         if not path.exists():
             if cli.verify_only:
                 raise FileNotFoundError(path)

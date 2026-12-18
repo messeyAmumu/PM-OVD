@@ -1,0 +1,117 @@
+nohup: ignoring input
+Not using distributed mode
+Namespace(lr=0.0001, lr_backbone=0.0, lr_language=0.0, lr_prompt=0.0001, lr_linear_proj_names=[], lr_linear_proj_mult=0.1, weight_decay=0.0001, lr_drop=4, clip_max_norm=0.1, text_len=25, no_auto_resume=False, prior_prob=0.02, pseudo_box='', pseudo_threshold=0.2, no_overlapping_pseudo=False, remove_base_pseudo_label=False, base_sample_prob=1.0, frozen_weights=None, multiscale=False, skip_encoder=True, use_proposal=False, eval_box_from='GT', box_conditioned_pe=False, only_box_size=False, text_adapter=False, adapter_dim=256, image_adapter=False, region_prompt=True, pooling_prompt=False, text_prompt=False, pe_proj=-1, box_proj=128, pe_scaling=False, dilation=False, position_embedding='sine', ovd=True, no_clip_init=False, no_clip_init_text=False, no_clip_init_image=False, add_pooling_parameter=False, attn_pool=True, roi_feat='layer3', model_path='', export=False, label_type='', enc_layers=6, dec_layers=6, dim_feedforward=2048, hidden_dim=256, dropout=0.1, nheads=8, num_queries=300, label_version='', smca=True, masks=False, aux_loss=True, iou_modulation=False, iou_with_gt=False, set_cost_class=2.0, set_cost_bbox=5.0, set_cost_giou=2.0, giou_mask=False, mask_loss_coef=1.0, dice_loss_coef=1.0, cls_loss_coef=2.0, bbox_loss_coef=5.0, giou_loss_coef=2.0, focal_alpha=0.25, contrastive_loss_coef=1.0, region_prompt_path='', visual_prompt_path='/home/zxu2-proj/resources/PM-OVD/k8_rn50.pth', dataset_file='coco', batch_size=16, epochs=5, coco_path='/home/coco', lvis_path='', label_map=False, coco_panoptic_path=None, remove_difficult=False, repeat_factor_sampling=False, repeat_threshold=0.001, instancewise_sampling=False, balance_factor=0.5, output_dir='/home/third_paper/CORA-region/my_logs/ablation_base_1217', pool_size=8, topk=50, backbone='clip_RN50', prompt_key_path='/home/zxu2-proj/resources/PM-OVD/routing_keys_k8.pt', prompt_key_init=None, device='cuda', seed=42, resume='', start_epoch=0, eval=True, eval_every_epoch=1, save_every_epoch=1, num_workers=2, use_caption=False, debug=False, clip_aug=False, world_size=1, dist_url='env://', distributed=False)
+backbone.0.attn_pool.visual_prompt.prompt
+backbone.0.attn_pool.visual_prompt.prompt_key
+backbone.0.attn_pool.proj_1.weight
+backbone.0.attn_pool.proj_1.bias
+backbone.0.attn_pool.proj_2.weight
+backbone.0.attn_pool.proj_2.bias
+backbone.0.bclassifier.q.0.weight
+backbone.0.bclassifier.q.0.bias
+backbone.0.bclassifier.q.2.weight
+backbone.0.bclassifier.q.2.bias
+Total number of params in model:  5410816
+loading annotations into memory...
+Done (t=6.84s)
+creating index...
+index created!
+loading annotations into memory...
+Done (t=0.19s)
+creating index...
+index created!
+/opt/miniconda/envs/ovdq/lib/python3.10/site-packages/numpy/core/fromnumeric.py:3432: RuntimeWarning: Mean of empty slice.
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/opt/miniconda/envs/ovdq/lib/python3.10/site-packages/numpy/core/_methods.py:190: RuntimeWarning: invalid value encountered in double_scalars
+  ret = ret.dtype.type(ret / rcount)
+Test:  [   0/6736]  eta: 4:03:32    time: 2.1693  data: 0.7310  max mem: 7108
+Test:  [ 100/6736]  eta: 0:41:05    time: 0.3368  data: 0.0468  max mem: 9185
+Test:  [ 200/6736]  eta: 0:41:02    time: 0.4614  data: 0.0462  max mem: 9275
+Test:  [ 300/6736]  eta: 0:38:51    time: 0.3243  data: 0.0436  max mem: 9275
+Test:  [ 400/6736]  eta: 0:37:59    time: 0.3268  data: 0.0432  max mem: 9275
+Test:  [ 500/6736]  eta: 0:37:23    time: 0.3321  data: 0.0440  max mem: 9275
+Test:  [ 600/6736]  eta: 0:36:55    time: 0.3421  data: 0.0491  max mem: 9275
+Test:  [ 700/6736]  eta: 0:35:55    time: 0.3300  data: 0.0435  max mem: 9275
+Test:  [ 800/6736]  eta: 0:36:11    time: 0.4397  data: 0.0441  max mem: 9275
+Test:  [ 900/6736]  eta: 0:36:38    time: 0.4636  data: 0.0412  max mem: 9275
+Test:  [1000/6736]  eta: 0:37:20    time: 0.4753  data: 0.0412  max mem: 9275
+Test:  [1100/6736]  eta: 0:37:19    time: 0.5011  data: 0.0431  max mem: 9275
+Test:  [1200/6736]  eta: 0:37:40    time: 0.4374  data: 0.0427  max mem: 9275
+Test:  [1300/6736]  eta: 0:37:36    time: 0.5346  data: 0.0415  max mem: 9275
+Test:  [1400/6736]  eta: 0:37:29    time: 0.4506  data: 0.0429  max mem: 9275
+Test:  [1500/6736]  eta: 0:37:00    time: 0.4318  data: 0.0411  max mem: 9275
+Test:  [1600/6736]  eta: 0:36:49    time: 0.7513  data: 0.0406  max mem: 9275
+Test:  [1700/6736]  eta: 0:36:15    time: 0.4743  data: 0.0435  max mem: 9275
+Test:  [1800/6736]  eta: 0:35:39    time: 0.4473  data: 0.0413  max mem: 9275
+Test:  [1900/6736]  eta: 0:35:15    time: 0.7537  data: 0.0430  max mem: 9275
+Test:  [2000/6736]  eta: 0:34:39    time: 0.4604  data: 0.0398  max mem: 9275
+Test:  [2100/6736]  eta: 0:33:55    time: 0.3807  data: 0.0457  max mem: 9275
+Test:  [2200/6736]  eta: 0:33:16    time: 0.4677  data: 0.0404  max mem: 9275
+Test:  [2300/6736]  eta: 0:32:48    time: 0.4466  data: 0.0393  max mem: 9275
+Test:  [2400/6736]  eta: 0:32:04    time: 0.4577  data: 0.0410  max mem: 9275
+Test:  [2500/6736]  eta: 0:31:22    time: 0.4571  data: 0.0406  max mem: 9275
+Test:  [2600/6736]  eta: 0:30:52    time: 0.8534  data: 0.0425  max mem: 9275
+Test:  [2700/6736]  eta: 0:30:06    time: 0.4701  data: 0.0424  max mem: 9275
+Test:  [2800/6736]  eta: 0:29:22    time: 0.4487  data: 0.0411  max mem: 9275
+Test:  [2900/6736]  eta: 0:28:39    time: 0.4794  data: 0.0380  max mem: 9275
+Test:  [3000/6736]  eta: 0:27:53    time: 0.3782  data: 0.0379  max mem: 9275
+Test:  [3100/6736]  eta: 0:27:20    time: 0.4577  data: 0.0412  max mem: 9275
+Test:  [3200/6736]  eta: 0:26:36    time: 0.4632  data: 0.0412  max mem: 9275
+Test:  [3300/6736]  eta: 0:25:51    time: 0.4669  data: 0.0386  max mem: 9275
+Test:  [3400/6736]  eta: 0:25:04    time: 0.4544  data: 0.0387  max mem: 9275
+Test:  [3500/6736]  eta: 0:24:19    time: 0.4534  data: 0.0397  max mem: 9275
+Test:  [3600/6736]  eta: 0:23:43    time: 0.4612  data: 0.0419  max mem: 9275
+Test:  [3700/6736]  eta: 0:22:58    time: 0.4571  data: 0.0390  max mem: 9275
+Test:  [3800/6736]  eta: 0:22:11    time: 0.3697  data: 0.0399  max mem: 9275
+Test:  [3900/6736]  eta: 0:21:26    time: 0.4692  data: 0.0443  max mem: 9275
+Test:  [4000/6736]  eta: 0:20:41    time: 0.4599  data: 0.0382  max mem: 9275
+Test:  [4100/6736]  eta: 0:20:03    time: 0.4482  data: 0.0414  max mem: 9275
+Test:  [4200/6736]  eta: 0:19:17    time: 0.4598  data: 0.0446  max mem: 9275
+Test:  [4300/6736]  eta: 0:18:30    time: 0.4620  data: 0.0444  max mem: 9275
+Test:  [4400/6736]  eta: 0:17:44    time: 0.4554  data: 0.0446  max mem: 9275
+Test:  [4500/6736]  eta: 0:16:59    time: 0.4615  data: 0.0459  max mem: 9275
+Test:  [4600/6736]  eta: 0:16:14    time: 0.4660  data: 0.0405  max mem: 9275
+Test:  [4700/6736]  eta: 0:15:29    time: 0.4696  data: 0.0441  max mem: 9342
+Test:  [4800/6736]  eta: 0:14:48    time: 0.4082  data: 0.0463  max mem: 9342
+Test:  [4900/6736]  eta: 0:14:01    time: 0.4564  data: 0.0436  max mem: 9342
+Test:  [5000/6736]  eta: 0:13:16    time: 0.4575  data: 0.0449  max mem: 9342
+Test:  [5100/6736]  eta: 0:12:30    time: 0.4587  data: 0.0397  max mem: 9342
+Test:  [5200/6736]  eta: 0:11:44    time: 0.4575  data: 0.0468  max mem: 9342
+Test:  [5300/6736]  eta: 0:10:58    time: 0.4471  data: 0.0441  max mem: 9342
+Test:  [5400/6736]  eta: 0:10:12    time: 0.4603  data: 0.0409  max mem: 9342
+Test:  [5500/6736]  eta: 0:09:29    time: 0.4563  data: 0.0474  max mem: 9342
+Test:  [5600/6736]  eta: 0:08:43    time: 0.4662  data: 0.0429  max mem: 9342
+Test:  [5700/6736]  eta: 0:07:57    time: 0.4544  data: 0.0430  max mem: 9342
+Test:  [5800/6736]  eta: 0:07:11    time: 0.4558  data: 0.0444  max mem: 9342
+Test:  [5900/6736]  eta: 0:06:24    time: 0.4579  data: 0.0445  max mem: 9342
+Test:  [6000/6736]  eta: 0:05:38    time: 0.4606  data: 0.0456  max mem: 9342
+Test:  [6100/6736]  eta: 0:04:52    time: 0.4595  data: 0.0437  max mem: 9342
+Test:  [6200/6736]  eta: 0:04:06    time: 0.3384  data: 0.0387  max mem: 9342
+Test:  [6300/6736]  eta: 0:03:21    time: 0.4476  data: 0.0424  max mem: 9342
+Test:  [6400/6736]  eta: 0:02:35    time: 0.4541  data: 0.0442  max mem: 9342
+Test:  [6500/6736]  eta: 0:01:49    time: 0.4599  data: 0.0473  max mem: 9342
+Test:  [6600/6736]  eta: 0:01:02    time: 0.4603  data: 0.0443  max mem: 9342
+Test:  [6700/6736]  eta: 0:00:16    time: 0.4583  data: 0.0432  max mem: 9342
+Test:  [6735/6736]  eta: 0:00:00    time: 0.4453  data: 0.0426  max mem: 9342
+Test: Total time: 0:51:51 (0.4619 s / it)
+Usage count: [60381, 132593, 108348, 51846, 125112, 56967, 95244, 25740]
+Usage ratio: [0.09201180934906006, 0.20205232501029968, 0.16510649025440216, 0.07900571823120117, 0.19065237045288086, 0.08680936694145203, 0.14513792097568512, 0.039223991334438324]
+Normalized entropy: 0.9501871466636658
+Averaged stats: 
+Accumulating evaluation results...
+DONE (t=301.40s).
+IoU metric: bbox
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.817
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.817
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.817
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.678
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.831
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.778
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.497
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.954
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.987
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.950
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.991
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.995
+bbox AP base: 81.69478024464652
+bbox AP target: nan

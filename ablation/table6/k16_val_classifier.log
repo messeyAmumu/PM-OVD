@@ -1,0 +1,49 @@
+nohup: ignoring input
+Not using distributed mode
+Namespace(lr=0.0001, lr_backbone=0.0, lr_language=0.0, lr_prompt=0.0001, lr_linear_proj_names=[], lr_linear_proj_mult=0.1, weight_decay=0.0001, lr_drop=4, clip_max_norm=0.1, text_len=25, no_auto_resume=False, prior_prob=0.02, pseudo_box='', pseudo_threshold=0.2, no_overlapping_pseudo=False, remove_base_pseudo_label=False, base_sample_prob=1.0, frozen_weights=None, multiscale=False, skip_encoder=True, use_proposal=False, eval_box_from='GT', box_conditioned_pe=False, only_box_size=False, text_adapter=False, adapter_dim=256, image_adapter=False, region_prompt=True, pooling_prompt=False, text_prompt=False, pe_proj=-1, box_proj=128, pe_scaling=False, dilation=False, position_embedding='sine', ovd=True, no_clip_init=False, no_clip_init_text=False, no_clip_init_image=False, add_pooling_parameter=False, attn_pool=True, roi_feat='layer3', model_path='', export=False, label_type='', enc_layers=6, dec_layers=6, dim_feedforward=2048, hidden_dim=256, dropout=0.1, nheads=8, num_queries=300, label_version='', smca=True, masks=False, aux_loss=True, iou_modulation=False, iou_with_gt=False, set_cost_class=2.0, set_cost_bbox=5.0, set_cost_giou=2.0, giou_mask=False, mask_loss_coef=1.0, dice_loss_coef=1.0, cls_loss_coef=2.0, bbox_loss_coef=5.0, giou_loss_coef=2.0, focal_alpha=0.25, contrastive_loss_coef=1.0, region_prompt_path='', dataset_file='coco', batch_size=16, epochs=5, coco_path='/home/coco', lvis_path='', label_map=False, coco_panoptic_path=None, remove_difficult=False, repeat_factor_sampling=False, repeat_threshold=0.001, instancewise_sampling=False, balance_factor=0.5, output_dir='/home/third_paper/CORA-region/my_logs/k16_val_classifier', pool_size=16, visual_prompt_path='/home/zxu2-proj/PM-OVD/ablation/table6/k16.pth', prompt_key_path='/home/third_paper/clustered/routing_keys_k16.pt', prompt_key_init=None, topk=50, backbone='clip_RN50', device='cuda', seed=42, resume='', start_epoch=0, eval=True, eval_every_epoch=1, save_every_epoch=1, num_workers=2, use_caption=False, debug=False, clip_aug=False, world_size=1, dist_url='env://', distributed=False)
+backbone.0.attn_pool.visual_prompt.prompt
+backbone.0.attn_pool.visual_prompt.prompt_key
+backbone.0.attn_pool.proj_1.weight
+backbone.0.attn_pool.proj_1.bias
+backbone.0.attn_pool.proj_2.weight
+backbone.0.attn_pool.proj_2.bias
+backbone.0.bclassifier.q.0.weight
+backbone.0.bclassifier.q.0.bias
+backbone.0.bclassifier.q.2.weight
+backbone.0.bclassifier.q.2.bias
+Total number of params in model:  5836800
+loading annotations into memory...
+Done (t=0.35s)
+creating index...
+index created!
+loading annotations into memory...
+Done (t=0.31s)
+creating index...
+index created!
+Test:  [  0/303]  eta: 0:17:39    time: 3.4963  data: 0.7188  max mem: 7891
+Test:  [100/303]  eta: 0:01:46    time: 0.4996  data: 0.0403  max mem: 9289
+Test:  [200/303]  eta: 0:00:51    time: 0.3630  data: 0.0446  max mem: 9289
+Test:  [300/303]  eta: 0:00:01    time: 0.3785  data: 0.0488  max mem: 9289
+Test:  [302/303]  eta: 0:00:00    time: 0.3679  data: 0.0481  max mem: 9289
+Test: Total time: 0:02:16 (0.4519 s / it)
+Usage count: [2140, 2405, 3134, 1094, 1454, 1438, 2174, 1294, 1118, 2259, 2455, 1482, 1835, 2653, 2833, 2953]
+Usage ratio: [0.06540142744779587, 0.07350020110607147, 0.09577947109937668, 0.0334341861307621, 0.044436294585466385, 0.043947312980890274, 0.06644051522016525, 0.03954646736383438, 0.034167658537626266, 0.06903823465108871, 0.07502827048301697, 0.04529201611876488, 0.05608019232749939, 0.08107943087816238, 0.08658048510551453, 0.09024785459041595]
+Normalized entropy: 0.9812679290771484
+Averaged stats: 
+Accumulating evaluation results...
+DONE (t=7.11s).
+IoU metric: bbox
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.877
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.877
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.877
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.812
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.896
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.846
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.523
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.962
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.993
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.984
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.998
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 1.000
+bbox AP base: 88.17209799811218
+bbox AP target: 86.53203626691284
