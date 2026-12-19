@@ -37,25 +37,12 @@ Download each file independently and keep these names:
 | RN50 | [k8_rn50.pth](https://drive.google.com/file/d/1hasvZB-beTYcOgwqGv1IdDi7uCxfah3o/view) | [routing_keys_k8.pt](https://drive.google.com/file/d/1c7XoGSlz03WnGVR3XXML4iILNi43HbXm/view) | assets/ |
 | RN50x4 | [k8_rn50x4.pth](https://drive.google.com/file/d/1EksIHsVdDr4sekEC1zPbj1TaOIRSAF-0/view) | [routing_keys_k8_x4.pt](https://drive.google.com/file/d/1bi79b3su3XqQOwUkGCxgXPcDAwszshaR/view) | assets/ |
 
-    python tools/download_weights.py --group modules
-
-The downloader checks SHA-256 and preserves existing files. Drive files require the access granted by the folder owner; this code does not change sharing settings.
-
-The four detector checkpoints retain their official OV-DQUO provenance and are combined with the above ResNet module weights:
-
 | Backbone | Detector checkpoint |
 | --- | --- |
 | RN50 | [PM-OVD_RN50_COCO.pth](https://drive.google.com/file/d/1H2MiLcznuBg_GaEUXJZdG6glFDGF_kfO/view?usp=drive_link) |
 | RN50x4 | [PM-OVD_RN50x4_COCO.pth](https://drive.google.com/file/d/1DE_Y_NwjRtHR-UcVs2yZBKbwwoFzRrWC/view?usp=drive_link) |
 | ViT-B/16 | [PM-OVD_ViT-B16_LVIS.pth](https://drive.google.com/file/d/1L3Iyg-BWcA005ja_24TWsQzSUdG_f7wi/view?usp=drive_link) |
 | ViT-L/14 | [PM-OVD_ViT-L14_LVIS.pth](https://drive.google.com/file/d/1EcTzEZ8te2AbdmdhD_RX4-F8a3UnHFks/view?usp=drive_link) |
-
-    python tools/download_weights.py --group detectors
-
-Detector files go into checkpoints/. Additional backbone resources go into pretrained/: CORA region_prompt_R50.pth / region_prompt_R50x4.pth for ResNet; CLIPSelf EVA backbone weights, LVIS text embeddings, wildcard embeddings and lvis_v1_all_classes.json for ViT.
-Download these using the [OV-DQUO resource instructions](https://github.com/xiaomoguhz/OV-DQUO#quick-start). Original CLIP weights are downloaded to the normal CLIP cache when absent.
-
-On the existing server, resources under /home/ov_dquo_logs/ are reused as fallbacks. New machines can use repository-relative folders or set PAPER2_PRETRAINED_DIR, PAPER2_CHECKPOINTS_DIR and PAPER2_OW_LABELS_DIR.
 
 ## Datasets
 
@@ -66,15 +53,6 @@ The expected data root contains train2017/, val2017/ and annotations/. Set the r
     export PAPER2_DATA_ROOT=/path/to/coco
 
 Place OW_COCO_R2.json and OW_LVIS_R3.json in ow_labels/ for detector training. Each configuration lists the required resources. --data-root overrides PAPER2_DATA_ROOT.
-
-## Single-image detection
-
-    python run.py detect --backbone rn50 --image /path/to/image.jpg
-    python run.py detect --backbone rn50x4 --image /path/to/image.jpg
-    python run.py detect --backbone vitb16 --image /path/to/image.jpg
-    python run.py detect --backbone vitl14 --image /path/to/image.jpg
-
-Detections, scores, checkpoint provenance and module-loading checks are saved to outputs/detect_BACKBONE/detections.json. No GT boxes/labels or oracle guidance are used. These commands do not compute AP.
 
 ## Full evaluation
 
@@ -121,38 +99,6 @@ python run.py transfer --backbone vitl14 --checkpoint "$PM_L14_CHECKPOINT" \
   --batch-size 16 --max-size 896 --num-workers 0 \
   --output outputs/pm_l14_transfer_objects365
 ```
-
-COCO uses 65 categories and 4,836 images; Objects365 uses 365 categories and
-30,000 images. The default target annotations are
-`annotations/instances_val2017_basetarget.json` and `annotations/val.json`;
-image directories are `val2017/` and `val/`, respectively. Use `--annotation`
-and `--images-dir` when your layout differs.
-
-The entry automatically loads matching target text embeddings, disables the
-wildcard embedding and GT/oracle guidance, uses `target_class_factor=1`, and
-strictly loads EMA parameters. It uses PM-OVD's ViT validation preprocessing
-(ImageNet normalization and aspect-preserving resize/padding to the specified
-canvas). No source or import from SIP-OVD is required.
-
-Each run saves `transfer_config.json`, `predictions.json`, and
-`metrics.json`; the `metrics_percent` values are already percentages. Add
-`--dry-run` for path/category/image preflight only, or `--limit 2` for a
-diagnostic inference check. Omit both for a full evaluation. Run the two full
-evaluations sequentially after any active LVIS evaluation.
-
-Both target entries passed two-image inference/scoring checks. These diagnostic
-scores are not full-dataset transfer results; see
-[transfer-entry validation](docs/validation/transfer_entry_20261203.json).
-
-## Modules and validation scope
-
-- VDP: models/paper_modules/vdp.py, class VDP.
-- CGIM: models/paper_modules/cgim.py, class CGIM.
-- [Module map](MODULE_MAP.md) and [manuscript alignment notes](docs/MANUSCRIPT_ALIGNMENT.md).
-
-Legacy imports and parameter keys remain compatible; no checkpoint conversion is needed. Both extracted modules were checked for identical outputs against their pre-refactor implementations. Four-backbone single-image inference and training/evaluation command validation were completed; no new training or full-dataset benchmark was performed during this organization.
-
-The existing implementation has integration-position and token/grid-setting differences from the supplied manuscript. These are explicitly documented in the alignment notes. Renaming modules is not presented as proof of reproducing manuscript benchmark numbers.
 
 ## Acknowledgements
 
