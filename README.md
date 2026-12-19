@@ -28,8 +28,6 @@ On the existing server, the already validated sip-ovd-clean-20261130 environment
 
 ## Weights
 
-[PM-OVD module weights folder](https://drive.google.com/drive/folders/10PjxCsAny6J02IOC4bAvyy6VcgrVfhii)
-
 Download each file independently and keep these names:
 
 | Backbone | Module checkpoint | Fixed routing anchors | Destination |
